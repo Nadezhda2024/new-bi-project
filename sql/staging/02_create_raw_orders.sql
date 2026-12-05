@@ -10,13 +10,13 @@ CREATE TABLE IF NOT EXISTS staging.orders (
     oblast_okrug_name TEXT,             -- Округ/Область
     region_name TEXT,                   -- Регион доставки
     supplier_article TEXT,              -- Артикул продавца
-    nm_id INT,                          -- Номенклатура WB (id товара)
+    nm_id BIGINT,                          -- Номенклатура WB (id товара)
     barcode TEXT,                       -- Штрихкод товара
     category TEXT,                      -- Категория товара
     subject TEXT,                       -- Предмет товара
     brand TEXT,                         -- Бренд
     tech_size TEXT,                     -- Размер товара
-    income_id INT,                      -- ID поставки
+    income_id BIGINT,                      -- ID поставки
     is_supply BOOLEAN,                  -- Договор поставки
     is_realization BOOLEAN,             -- Договор реализации
     total_price NUMERIC(10, 2),         -- Цена до согласованных скидок

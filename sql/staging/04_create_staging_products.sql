@@ -1,8 +1,8 @@
 -- Создаем таблицу для сырых карточек товаров строго по актуальному гайду WB от 2026 года
 CREATE TABLE IF NOT EXISTS staging.products (
-    nm_id INT PRIMARY KEY,              -- nmID (Уникальный код карточки)
-    imt_id INT,                         -- imtID (ID объединения/группы карточек)
-    subject_id INT,                     -- subjectID (ID предмета)
+    nm_id BIGINT PRIMARY KEY,              -- nmID (Уникальный код карточки)
+    imt_id BIGINT,                         -- imtID (ID объединения/группы карточек)
+    subject_id BIGINT,                     -- subjectID (ID предмета)
     subject_name TEXT,                  -- subjectName (Название подкатегории)
     nm_uuid TEXT,                       -- nmUUID
     vendor_code TEXT,                   -- vendorCode (Артикул продавца)

@@ -11,19 +11,19 @@ CREATE TABLE IF NOT EXISTS staging.sales (
     oblast_okrug_name TEXT,             -- oblastOkrugName
     region_name TEXT,                   -- regionName
     supplier_article TEXT,              -- supplierArticle
-    nm_id INT,                          -- nmId
+    nm_id BIGINT,                          -- nmId
     barcode TEXT,                       -- barcode
     category TEXT,                      -- category
     subject TEXT,                       -- subject
     brand TEXT,                         -- brand
     tech_size TEXT,                     -- techSize
-    income_id INT,                      -- incomeID
+    income_id BIGINT,                      -- incomeID
     is_supply BOOLEAN,                  -- isSupply
     is_realization BOOLEAN,             -- isRealization
     total_price NUMERIC(10, 2),         -- totalPrice
     discount_percent INT,               -- discountPercent
     spp NUMERIC(10, 2),                 -- spp
-    payment_sale_amount INT,            -- paymentSaleAmount
+    payment_sale_amount NUMERIC(12, 2),            -- paymentSaleAmount
     for_pay NUMERIC(10, 2),             -- forPay
     finished_price NUMERIC(10, 2),      -- finishedPrice
     price_with_disc NUMERIC(10, 2),     -- priceWithDisc

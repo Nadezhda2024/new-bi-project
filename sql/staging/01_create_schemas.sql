@@ -11,10 +11,6 @@ CREATE SCHEMA IF NOT EXISTS mart;
 SELECT schema_name FROM information_schema.schemata 
 WHERE schema_name IN ('staging', 'core', 'mart');
 
--- Изменяем тип колонок на BIGINT, чтобы они вмещали любые большие ID от Wildberries
-ALTER TABLE staging.products ALTER COLUMN nm_id TYPE BIGINT;
-ALTER TABLE staging.products ALTER COLUMN imt_id TYPE BIGINT;
-ALTER TABLE staging.products ALTER COLUMN subject_id TYPE BIGINT;
 
 -- Проверяем, что типы успешно обновились
 SELECT column_name, data_type 

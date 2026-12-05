@@ -1,13 +1,20 @@
-import os
 import hashlib
 import json
 import logging
+import os
+import re
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
 import psycopg2
 import psycopg2.extras
 from dotenv import load_dotenv
+import pandas as pd
 
 load_dotenv()
 log = logging.getLogger(__name__)
+env_path = Path(__file__).resolve().parent / ".env"
+load_dotenv(dotenv_path=env_path)
 
 # Параметры подключения к локальной БД
 DB_HOST = os.getenv("DB_HOST", "localhost")
@@ -430,3 +437,211 @@ def get_catalog_ids_for_stocks():
     finally:
         conn.close()
     return list(set(nm_ids)), list(set(chrt_ids))
+def load_financial_reports_from_excel(base_dir="data/raw_reports"):
+    """Читает все Excel-отчеты из папок main и sales и загружает их в staging.raw_financial_reports."""
+    root_path = Path(base_dir)
+    if not root_path.exists():
+        log.error(f"Папка с отчетами не найдена: {root_path.resolve()}")
+        return
+
+    excel_columns = [
+        "№", "Номер поставки", "Предмет", "Код номенклатуры", "Бренд",
+        "Артикул поставщика", "Название", "Размер", "Баркод", "Тип документа",
+        "Обоснование для оплаты", "Дата заказа покупателем", "Дата продажи", "Кол-во",
+        "Цена розничная", "Вайлдберриз реализовал Товар (Пр)",
+        "Согласованный продуктовый дисконт, %", "Промокод, %",
+        "Итоговая согласованная скидка, %",
+        "Цена розничная с учетом согласованной скидки",
+        "Размер снижения кВВ из-за рейтинга, %",
+        "Размер изменения кВВ из-за акции, %", "Платформенные скидки, %",
+        "Размер кВВ, %", "Размер кВВ без НДС, % Базовый", "Итоговый кВВ без НДС, %",
+        "Вознаграждение с продаж до вычета услуг поверенного, без НДС",
+        "Возмещение за выдачу и возврат товаров на ПВЗ",
+        "Компенсация платёжных услуг/Комиссия за интеграцию платёжных сервисов",
+        "Размер компенсации платёжных услуг/Комиссии за интеграцию платёжных сервисов, %",
+        "Тип платежа: компенсация платёжных услуг/Комиссия за интеграцию платёжных сервисов",
+        "Вознаграждение Вайлдберриз (ВВ), без НДС",
+        "НДС с Вознаграждения Вайлдберриз",
+        "К перечислению Продавцу за реализованный Товар", "Количество доставок",
+        "Количество возврата", "Услуги по доставке товара покупателю",
+        "Дата начала действия фиксации", "Дата конца действия фиксации",
+        "Признак услуги платной доставки", "Общая сумма штрафов",
+        "Корректировка Вознаграждения Вайлдберриз (ВВ)",
+        "Виды доставок, штрафов и корректировок ВВ", "Стикер МП",
+        "Наименование банка-эквайера", "Номер офиса",
+        "Наименование офиса доставки", "ИНН партнера", "Партнер", "Склад",
+        "Страна", "Тип коробов", "Номер таможенной декларации",
+        "Номер сборочного задания", "Код маркировки", "ШК", "Srid",
+        "Возмещение издержек по перемещению и операционной обработке товара",
+        "Организатор перевозки", "Хранение", "Удержания",
+        "Услуга по обработке Товара",
+        "Фиксированный коэффициент склада по поставке",
+        "Признак продажи юридическому лицу",
+        "Номер короба для обработки товара",
+        "Скидка по программе софинансирования", "Скидка Wibes, %",
+        "Компенсация скидки по программе лояльности",
+        "Стоимость участия в программе лояльности",
+        "Сумма баллов, удержанных по программе лояльности", "Id корзины заказа",
+        "Разовое изменение срока перечисления денежных средств",
+        "Id собственной акции продавца с дополнительной скидкой",
+        "Размер дополнительной скидки по собственной акции продавца, %",
+        "Способы продажи и тип товара",
+        "Уникальный идентификатор скидки лояльности от продавца",
+        "Размер скидки лояльности от продавца, %", "Id промокода",
+        "Скидка за промокод, %", "Id подменного артикула",
+        "Скидка по подменному артикулу, %",
+        "Оптовая скидка для бизнеса, %", "ИНН покупателя-юрлица или ИП",
+        "Оплата социальным сертификатом", "Коэффициент доставки",
+        "КПП покупателя-юрлица", "Номер УПД или УКД", "Дата УПД или УКД"
+    ]
+
+    db_columns = [
+        "report_id", "report_type", "date_from", "date_to", "source_filename", "_row_hash",
+        "row_num", "gi_id", "subject_name", "nm_id", "brand_name", "supplier_article",
+        "title", "tech_size", "barcode", "doc_type_name", "supplier_oper_name",
+        "order_date", "sale_date", "quantity", "retail_price", "retail_amount",
+        "sale_percent", "promocode_percent", "total_agreed_discount_percent",
+        "retail_price_with_disc_rub", "rating_kvv_reduction_percent",
+        "promo_kvv_change_percent", "platform_discounts_percent", "commission_percent",
+        "base_kvv_no_vat_percent", "final_kvv_no_vat_percent",
+        "sales_reward_before_agent_no_vat", "pvz_delivery_return_compensation",
+        "acquiring_fee", "acquiring_percent", "payment_processing_type",
+        "ppvz_vw", "ppvz_vw_nds", "ppvz_for_pay", "delivery_amount", "return_amount",
+        "delivery_rub", "fix_tariff_date_from", "fix_tariff_date_to",
+        "paid_delivery_flag", "penalty_rub", "additional_payment", "bonus_type_name",
+        "sticker_id", "acquiring_bank", "office_id", "office_name", "partner_inn",
+        "partner_name", "warehouse_name", "site_country", "gi_box_type_name",
+        "declaration_number", "srid_task_number", "kiz", "shk", "srid",
+        "rebill_logistic_cost", "rebill_logistic_org", "storage_fee", "deduction",
+        "acceptance_fee", "fixed_warehouse_coeff", "is_legal_entity", "trbx_id",
+        "cashbacks_discount", "wibes_discount_percent",
+        "loyalty_discount_compensation", "loyalty_program_fee",
+        "loyalty_points_deducted", "order_basket_id",
+        "one_time_payout_term_change", "seller_promo_id",
+        "seller_promo_discount_percent", "sale_methods_and_item_type",
+        "seller_loyalty_discount_id", "seller_loyalty_discount_percent",
+        "promocode_id", "promocode_discount_percent", "substitute_article_id",
+        "substitute_article_discount_percent", "b2b_wholesale_discount_percent",
+        "buyer_inn", "social_certificate_payment", "dlv_prc", "buyer_kpp",
+        "upd_ukd_number", "upd_ukd_date"
+    ]
+
+    int_cols = {"№", "Код номенклатуры", "Кол-во", "Количество доставок", "Количество возврата", "Номер офиса"}
+    float_cols = {
+        "Цена розничная", "Вайлдберриз реализовал Товар (Пр)",
+        "Согласованный продуктовый дисконт, %", "Промокод, %",
+        "Итоговая согласованная скидка, %",
+        "Цена розничная с учетом согласованной скидки",
+        "Размер снижения кВВ из-за рейтинга, %",
+        "Размер изменения кВВ из-за акции, %", "Платформенные скидки, %",
+        "Размер кВВ, %", "Размер кВВ без НДС, % Базовый", "Итоговый кВВ без НДС, %",
+        "Вознаграждение с продаж до вычета услуг поверенного, без НДС",
+        "Возмещение за выдачу и возврат товаров на ПВЗ",
+        "Компенсация платёжных услуг/Комиссия за интеграцию платёжных сервисов",
+        "Размер компенсации платёжных услуг/Комиссии за интеграцию платёжных сервисов, %",
+        "Вознаграждение Вайлдберриз (ВВ), без НДС",
+        "НДС с Вознаграждения Вайлдберриз",
+        "К перечислению Продавцу за реализованный Товар",
+        "Услуги по доставке товара покупателю", "Общая сумма штрафов",
+        "Корректировка Вознаграждения Вайлдберриз (ВВ)",
+        "Возмещение издержек по перемещению и операционной обработке товара",
+        "Хранение", "Удержания", "Услуга по обработке Товара",
+        "Фиксированный коэффициент склада по поставке",
+        "Скидка по программе софинансирования", "Скидка Wibes, %",
+        "Компенсация скидки по программе лояльности",
+        "Стоимость участия в программе лояльности",
+        "Сумма баллов, удержанных по программе лояльности",
+        "Размер дополнительной скидки по собственной акции продавца, %",
+        "Размер скидки лояльности от продавца, %", "Скидка за промокод, %",
+        "Скидка по подменному артикулу, %", "Оптовая скидка для бизнеса, %",
+        "Коэффициент доставки"
+    }
+
+    def clean_val(col_name, val):
+        if pd.isna(val) or str(val).strip() in ("", "None", "nan", "NaT"):
+            return None
+
+        def parse_number():
+            value = "".join(str(val).split())
+            if "," in value and "." in value:
+                decimal_separator = "," if value.rfind(",") > value.rfind(".") else "."
+                grouping_separator = "." if decimal_separator == "," else ","
+                value = value.replace(grouping_separator, "")
+                value = value.replace(decimal_separator, ".")
+            elif "," in value:
+                value = value.replace(",", ".")
+            elif value.count(".") > 1:
+                value = value.replace(".", "")
+
+            try:
+                return Decimal(value)
+            except InvalidOperation as exc:
+                raise ValueError(
+                    f"Некорректное число в колонке {col_name!r}: {val!r}"
+                ) from exc
+
+        if col_name in int_cols:
+            number = parse_number()
+            if number != number.to_integral_value():
+                raise ValueError(
+                    f"Ожидалось целое число в колонке {col_name!r}: {val!r}"
+                )
+            return int(number)
+        if col_name in float_cols:
+            return round(float(parse_number()), 4)
+        s = str(val).strip()
+        if s.endswith(".0") and col_name in {"Номер поставки", "Баркод", "ИНН партнера", "ШК", "ИНН покупателя-юрлица или ИП", "КПП покупателя-юрлица"}:
+            return s[:-2]
+        return s
+
+    conn = get_db_connection()
+    total_loaded = 0
+    try:
+        with conn.cursor() as cur:
+            for report_type in ("main", "sales"):
+                folder = root_path / report_type
+                if not folder.exists():
+                    continue
+
+                for file_path in sorted(folder.glob("*.xlsx")):
+                    match = re.search(r"№(\d+)_(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})", file_path.name)
+                    report_id = int(match.group(1)) if match else None
+                    date_from = match.group(2) if match else None
+                    date_to = match.group(3) if match else None
+
+                    log.info(f"Чтение файла: {file_path.name} (тип: {report_type}, отчет №{report_id})")
+                    df = pd.read_excel(file_path, dtype=object)
+
+                    rows_to_insert = []
+                    for _, df_row in df.iterrows():
+                        cleaned_values = [clean_val(col, df_row.get(col)) for col in excel_columns]
+                        hash_payload = {
+                            "report_type": report_type,
+                            "report_id": report_id,
+                            "values": cleaned_values
+                        }
+                        row_hash = generate_row_hash(hash_payload)
+                        meta_values = [report_id, report_type, date_from, date_to, file_path.name, row_hash]
+                        rows_to_insert.append(tuple(meta_values + cleaned_values))
+
+                    if rows_to_insert:
+                        cols_sql = ", ".join(db_columns)
+                        psycopg2.extras.execute_values(
+                            cur,
+                            f"""
+                            INSERT INTO staging.raw_financial_reports ({cols_sql})
+                            VALUES %s
+                            ON CONFLICT (_row_hash) DO NOTHING
+                            """,
+                            rows_to_insert,
+                            page_size=500
+                        )
+                    total_loaded += len(rows_to_insert)
+        conn.commit()
+        log.info(f"Обработка всех финансовых отчетов завершена. Всего обработано строк: {total_loaded}")
+    except Exception as e:
+        conn.rollback()
+        log.error(f"Ошибка при загрузке финансовых отчетов: {e}")
+        raise
+    finally:
+        conn.close()
