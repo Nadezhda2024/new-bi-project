@@ -13,14 +13,11 @@ def init_db():
     host = os.getenv("DB_HOST", "localhost")
     port = os.getenv("DB_PORT", "5432")
     
-    # Теперь путь ведет в правильную архитектурную папку sql/staging/
-        # Прописываем точное имя файла с префиксом 06 из нашей новой структуры
-    sql_file_path = os.path.join(BASE_DIR, 'sql', 'staging', '06_create_staging_raw_financial_reports.sql')
-
-    
-    if not os.path.exists(sql_file_path):
-        print(f"Ошибка: SQL-файл не найден по пути {sql_file_path}")
-        return
+    sql_files = [
+        '04_create_staging_products.sql',
+        '06_create_staging_raw_financial_reports.sql',
+        '07_create_staging_cost_prices.sql',
+    ]
 
     try:
         conn = psycopg2.connect(
@@ -30,13 +27,20 @@ def init_db():
         
         print("Подключение к PostgreSQL успешно. Создаем схему staging...")
         cursor.execute("CREATE SCHEMA IF NOT EXISTS staging;")
-        
-        with open(sql_file_path, 'r', encoding='utf-8') as f:
-            sql_script = f.read()
-            
-        cursor.execute(sql_script)
+
+        for sql_file in sql_files:
+            sql_file_path = os.path.join(BASE_DIR, 'sql', 'staging', sql_file)
+            if not os.path.exists(sql_file_path):
+                print(f"Ошибка: SQL-файл не найден по пути {sql_file_path}")
+                return
+
+            with open(sql_file_path, 'r', encoding='utf-8') as f:
+                sql_script = f.read()
+
+            cursor.execute(sql_script)
+            print(f"SQL-скрипт {sql_file} успешно инициализирован.")
+
         conn.commit()
-        print("Структура staging.raw_financial_reports успешно инициализирована.")
         
     except Exception as e:
         print(f"Критическая ошибка при инициализации базы данных: {e}")

@@ -645,3 +645,137 @@ def load_financial_reports_from_excel(base_dir="data/raw_reports"):
         raise
     finally:
         conn.close()
+
+
+def load_cost_prices_from_google_sheet():
+    """Загружает себестоимость товаров из Google Sheets в staging.cost_prices."""
+    sheet_url = os.getenv("COST_PRICE_SHEET_URL")
+    if not sheet_url or not sheet_url.strip():
+        log.error("Переменная окружения COST_PRICE_SHEET_URL не задана.")
+        return
+    sheet_url = sheet_url.strip()
+
+    conn = None
+    try:
+        df = pd.read_csv(sheet_url, dtype=str)
+        columns = [
+            "Дата",
+            "supplier_article",
+            "subject_name",
+            "barcode",
+            "Себестоимость",
+            "Комментарий",
+        ]
+        missing_columns = [column for column in columns if column not in df.columns]
+        if missing_columns:
+            raise ValueError(
+                f"В таблице себестоимости отсутствуют колонки: {', '.join(missing_columns)}"
+            )
+
+        df = df[columns]
+        rows_to_insert = []
+
+        def clean_optional_text(value):
+            if pd.isna(value):
+                return None
+            text = str(value)
+            return None if not text.strip() else text
+
+        for date_value, article, subject, barcode_value, price_value, comment in df.itertuples(
+            index=False, name=None
+        ):
+            barcode = clean_optional_text(barcode_value)
+            if barcode is not None:
+                barcode = "".join(barcode.split())
+                if barcode.endswith(".0"):
+                    barcode = barcode[:-2]
+
+            price_text = clean_optional_text(price_value)
+            if price_text is None and barcode is None:
+                continue
+
+            valid_from = clean_optional_text(date_value)
+            if valid_from is not None:
+                valid_from = pd.to_datetime(valid_from, dayfirst=True).strftime("%Y-%m-%d")
+
+            cost_price = None
+            if price_text is not None:
+                normalized_price = "".join(price_text.split()).replace(",", ".")
+                try:
+                    cost_price = Decimal(normalized_price)
+                except InvalidOperation as exc:
+                    raise ValueError(
+                        f"Некорректная себестоимость: {price_value!r}"
+                    ) from exc
+                if not cost_price.is_finite():
+                    raise ValueError(f"Некорректная себестоимость: {price_value!r}")
+
+            supplier_article = clean_optional_text(article)
+            subject_name = clean_optional_text(subject)
+            comment = clean_optional_text(comment)
+            hash_payload = {
+                "valid_from": valid_from,
+                "supplier_article": supplier_article,
+                "subject_name": subject_name,
+                "barcode": barcode,
+                "cost_price": (
+                    format(cost_price.normalize(), "f") if cost_price is not None else None
+                ),
+                "comment": comment,
+            }
+            row_hash = generate_row_hash(hash_payload)
+            rows_to_insert.append(
+                (
+                    valid_from,
+                    supplier_article,
+                    subject_name,
+                    barcode,
+                    cost_price,
+                    comment,
+                    row_hash,
+                )
+            )
+
+        if not rows_to_insert:
+            log.info(
+                "Загрузка себестоимости завершена: загружено строк — 0 "
+                "(нет строк для загрузки)."
+            )
+            return
+
+        conn = get_db_connection()
+        with conn.cursor() as cur:
+            inserted_rows = psycopg2.extras.execute_values(
+                cur,
+                """
+                INSERT INTO staging.cost_prices (
+                    valid_from, supplier_article, subject_name, barcode,
+                    cost_price, comment, _row_hash
+                ) VALUES %s
+                ON CONFLICT (_row_hash) DO NOTHING
+                RETURNING _row_hash
+                """,
+                rows_to_insert,
+                page_size=500,
+                fetch=True,
+            )
+
+        conn.commit()
+        inserted_count = len(inserted_rows)
+        log.info(
+            "Загрузка себестоимости завершена: загружено строк — %d, "
+            "дубликатов пропущено — %d.",
+            inserted_count,
+            len(rows_to_insert) - inserted_count,
+        )
+    except Exception as exc:
+        if conn is not None:
+            conn.rollback()
+        log.error("Ошибка при загрузке себестоимости из Google Sheets: %s", exc)
+        raise
+    finally:
+        if conn is not None:
+            conn.close()
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    load_financial_reports_from_excel()

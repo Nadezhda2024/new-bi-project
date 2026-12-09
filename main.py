@@ -4,7 +4,6 @@ import os
 from datetime import date, timedelta
 
 # Имитируем заглушки функций базы данных для Этапа 1
-def insert_products_to_staging_mock(data): print(f"[DB MOCK] Отправлено в staging.products: {len(data)} строк")
 def insert_orders_to_staging_mock(data): print(f"[DB MOCK] Отправлено в staging.orders: {len(data)} строк")
 def insert_sales_to_staging_mock(data): print(f"[DB MOCK] Отправлено в staging.sales: {len(data)} строк")
 def insert_stocks_to_staging_mock(data, mode): print(f"[DB MOCK] Отправлено в staging.stocks ({mode}): {len(data)} строк")
@@ -22,6 +21,7 @@ from scripts.wb_client import (
     safe_request,
     WB_TOKEN_STAT
 )
+from scripts.db_loader import insert_products_to_staging
 
 def run_pipeline_optimized_test():
     pipeline_session_id = "pipeline-session-test"
@@ -32,7 +32,7 @@ def run_pipeline_optimized_test():
         # 1. Выгрузка каталога товаров (1 запрос)
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "CATALOG_START", message="Выгрузка карточек товаров")
         raw_cards = fetch_content_products_raw()
-        insert_products_to_staging_mock(raw_cards)
+        insert_products_to_staging(raw_cards)
         
         # Пересчитываем дату для Статистики (один запрос на 5 дней назад)
         start_date_str = f"{(date.today() - timedelta(days=5)).isoformat()}T00:00:00"
