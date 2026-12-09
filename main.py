@@ -78,6 +78,56 @@ def update_core_layer(pipeline_session_id):
         conn.close()
 
 
+def update_mart_layer(pipeline_session_id):
+    mart_sql_dir = os.path.join(ROOT_DIR, "sql", "mart")
+    sql_files = sorted(
+        file_name
+        for file_name in os.listdir(mart_sql_dir)
+        if file_name.endswith(".sql") and file_name != "00_init_mart_schema.sql"
+    )
+    if not sql_files:
+        raise FileNotFoundError(f"В каталоге {mart_sql_dir} не найдены SQL-скрипты mart")
+
+    conn = get_db_connection()
+    try:
+        for sql_file in sql_files:
+            write_json_log(
+                "INFO",
+                pipeline_session_id,
+                "PIPELINE",
+                "MART_SQL_START",
+                message=f"Запуск SQL-скрипта {sql_file}",
+            )
+            try:
+                sql_path = os.path.join(mart_sql_dir, sql_file)
+                with open(sql_path, "r", encoding="utf-8") as file:
+                    sql_script = file.read()
+
+                with conn:
+                    with conn.cursor() as cursor:
+                        cursor.execute(sql_script)
+            except Exception as e:
+                write_json_log(
+                    "ERROR",
+                    pipeline_session_id,
+                    "PIPELINE",
+                    "MART_SQL_FAILED",
+                    error=str(e),
+                    message=f"Ошибка выполнения SQL-скрипта {sql_file}",
+                )
+                raise
+
+            write_json_log(
+                "INFO",
+                pipeline_session_id,
+                "PIPELINE",
+                "MART_SQL_SUCCESS",
+                message=f"SQL-скрипт {sql_file} успешно выполнен",
+            )
+    finally:
+        conn.close()
+
+
 def run_pipeline_optimized_test():
     pipeline_session_id = "pipeline-session-test"
     write_json_log("INFO", pipeline_session_id, "PIPELINE", "START", message="Запуск оптимизированного пайплайна")
@@ -138,6 +188,7 @@ def run_pipeline_optimized_test():
             
         load_cost_prices_from_google_sheet()
         update_core_layer(pipeline_session_id)
+        update_mart_layer(pipeline_session_id)
 
         duration = time.time() - start_time
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "SUCCESS", message=f"Оптимизированный пайплайн выполнен за {duration:.2f} сек")

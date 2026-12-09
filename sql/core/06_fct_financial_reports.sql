@@ -16,6 +16,15 @@ CREATE TABLE IF NOT EXISTS core.fct_financial_reports (
     quantity INTEGER NOT NULL,
     retail_price NUMERIC(12, 2) NOT NULL,
     retail_amount NUMERIC(12, 2) NOT NULL,
+    retail_price_with_disc_rub NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    acquiring_fee NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    pvz_delivery_return_compensation NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    rebill_logistic_cost NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    loyalty_discount_compensation NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    loyalty_program_fee NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    loyalty_points_deducted NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    cashbacks_discount NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    return_amount INTEGER NOT NULL DEFAULT 0,
     ppvz_for_pay NUMERIC(12, 2) NOT NULL,
     delivery_rub NUMERIC(12, 2) NOT NULL,
     penalty NUMERIC(12, 2) NOT NULL,
@@ -25,6 +34,18 @@ CREATE TABLE IF NOT EXISTS core.fct_financial_reports (
     deduction NUMERIC(12, 2) NOT NULL,
     cost_price NUMERIC(12, 2)
 );
+
+-- Добавляем новые показатели в уже созданную таблицу.
+ALTER TABLE core.fct_financial_reports
+    ADD COLUMN IF NOT EXISTS retail_price_with_disc_rub NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS acquiring_fee NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS pvz_delivery_return_compensation NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS rebill_logistic_cost NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS loyalty_discount_compensation NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS loyalty_program_fee NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS loyalty_points_deducted NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS cashbacks_discount NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS return_amount INTEGER NOT NULL DEFAULT 0;
 
 -- Очищаем таблицу перед полной загрузкой.
 TRUNCATE TABLE core.fct_financial_reports;
@@ -46,6 +67,15 @@ INSERT INTO core.fct_financial_reports (
     quantity,
     retail_price,
     retail_amount,
+    retail_price_with_disc_rub,
+    acquiring_fee,
+    pvz_delivery_return_compensation,
+    rebill_logistic_cost,
+    loyalty_discount_compensation,
+    loyalty_program_fee,
+    loyalty_points_deducted,
+    cashbacks_discount,
+    return_amount,
     ppvz_for_pay,
     delivery_rub,
     penalty,
@@ -77,6 +107,19 @@ SELECT
     COALESCE(reports.quantity, 0)::INTEGER AS quantity,
     COALESCE(reports.retail_price, 0)::NUMERIC(12, 2) AS retail_price,
     COALESCE(reports.retail_amount, 0)::NUMERIC(12, 2) AS retail_amount,
+    COALESCE(reports.retail_price_with_disc_rub, 0)::NUMERIC(12, 2)
+        AS retail_price_with_disc_rub,
+    COALESCE(reports.acquiring_fee, 0)::NUMERIC(12, 2) AS acquiring_fee,
+    COALESCE(reports.pvz_delivery_return_compensation, 0)::NUMERIC(12, 2)
+        AS pvz_delivery_return_compensation,
+    COALESCE(reports.rebill_logistic_cost, 0)::NUMERIC(12, 2) AS rebill_logistic_cost,
+    COALESCE(reports.loyalty_discount_compensation, 0)::NUMERIC(12, 2)
+        AS loyalty_discount_compensation,
+    COALESCE(reports.loyalty_program_fee, 0)::NUMERIC(12, 2) AS loyalty_program_fee,
+    COALESCE(reports.loyalty_points_deducted, 0)::NUMERIC(12, 2)
+        AS loyalty_points_deducted,
+    COALESCE(reports.cashbacks_discount, 0)::NUMERIC(12, 2) AS cashbacks_discount,
+    COALESCE(reports.return_amount, 0)::INTEGER AS return_amount,
     COALESCE(reports.ppvz_for_pay, 0)::NUMERIC(12, 2) AS ppvz_for_pay,
     COALESCE(reports.delivery_rub, 0)::NUMERIC(12, 2) AS delivery_rub,
     COALESCE(reports.penalty_rub, 0)::NUMERIC(12, 2) AS penalty,
@@ -119,6 +162,15 @@ COMMENT ON COLUMN core.fct_financial_reports.supplier_oper_name IS 'Основа
 COMMENT ON COLUMN core.fct_financial_reports.quantity IS 'Количество товаров.';
 COMMENT ON COLUMN core.fct_financial_reports.retail_price IS 'Розничная цена.';
 COMMENT ON COLUMN core.fct_financial_reports.retail_amount IS 'Сумма продаж.';
+COMMENT ON COLUMN core.fct_financial_reports.retail_price_with_disc_rub IS 'Розничная цена с учётом скидки.';
+COMMENT ON COLUMN core.fct_financial_reports.acquiring_fee IS 'Комиссия за платёжные услуги.';
+COMMENT ON COLUMN core.fct_financial_reports.pvz_delivery_return_compensation IS 'Возмещение за выдачу и возврат на ПВЗ.';
+COMMENT ON COLUMN core.fct_financial_reports.rebill_logistic_cost IS 'Возмещение расходов на перемещение и обработку.';
+COMMENT ON COLUMN core.fct_financial_reports.loyalty_discount_compensation IS 'Компенсация скидки по программе лояльности.';
+COMMENT ON COLUMN core.fct_financial_reports.loyalty_program_fee IS 'Стоимость участия в программе лояльности.';
+COMMENT ON COLUMN core.fct_financial_reports.loyalty_points_deducted IS 'Сумма списанных баллов лояльности.';
+COMMENT ON COLUMN core.fct_financial_reports.cashbacks_discount IS 'Скидка по программе софинансирования.';
+COMMENT ON COLUMN core.fct_financial_reports.return_amount IS 'Количество возвратов.';
 COMMENT ON COLUMN core.fct_financial_reports.ppvz_for_pay IS 'Сумма к перечислению продавцу.';
 COMMENT ON COLUMN core.fct_financial_reports.delivery_rub IS 'Расходы на доставку.';
 COMMENT ON COLUMN core.fct_financial_reports.penalty IS 'Сумма штрафов.';
@@ -129,4 +181,5 @@ COMMENT ON COLUMN core.fct_financial_reports.deduction IS 'Прочие удер
 COMMENT ON COLUMN core.fct_financial_reports.cost_price IS 'Закупочная цена для продажи или возврата.';
 
 -- Выдаём пользователю права на таблицу.
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE core.fct_financial_reports TO wb_user;
+GRANT ALL PRIVILEGES ON TABLE core.fct_financial_reports TO wb_user;
+ALTER TABLE core.fct_financial_reports OWNER TO wb_user;
