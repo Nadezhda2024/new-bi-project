@@ -1,12 +1,6 @@
 import time
 import sys
 import os
-from datetime import date, timedelta
-
-# Имитируем заглушки функций базы данных для Этапа 1
-def insert_orders_to_staging_mock(data): print(f"[DB MOCK] Отправлено в staging.orders: {len(data)} строк")
-def insert_sales_to_staging_mock(data): print(f"[DB MOCK] Отправлено в staging.sales: {len(data)} строк")
-def insert_stocks_to_staging_mock(data, mode): print(f"[DB MOCK] Отправлено в staging.stocks ({mode}): {len(data)} строк")
 
 # Подключаем наш wb_client из папки scripts
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -21,7 +15,13 @@ from scripts.wb_client import (
     safe_request,
     WB_TOKEN_STAT
 )
-from scripts.db_loader import insert_products_to_staging
+from scripts.db_loader import (
+    insert_orders_to_staging,
+    insert_products_to_staging,
+    insert_sales_to_staging,
+    insert_stocks_to_staging,
+    load_cost_prices_from_google_sheet,
+)
 
 def run_pipeline_optimized_test():
     pipeline_session_id = "pipeline-session-test"
@@ -34,16 +34,15 @@ def run_pipeline_optimized_test():
         raw_cards = fetch_content_products_raw()
         insert_products_to_staging(raw_cards)
         
-        # Пересчитываем дату для Статистики (один запрос на 5 дней назад)
-        start_date_str = f"{(date.today() - timedelta(days=5)).isoformat()}T00:00:00"
+        start_date_str = "2026-11-02T00:00:00"
         headers_stat = {"Authorization": WB_TOKEN_STAT}
         
         # 2. Выгрузка ЗАКАЗОВ пакетом (1 запрос вместо 6)
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "ORDERS_START", message="Выгрузка заказов единым пакетом")
         url_orders = "https://statistics-api.wildberries.ru/api/v1/supplier/orders"
-        resp_orders = safe_request("GET", url_orders, headers=headers_stat, params={"dateFrom": start_date_str, "flag": 1}, timeout=120)
+        resp_orders = safe_request("GET", url_orders, headers=headers_stat, params={"dateFrom": start_date_str, "flag": 0}, timeout=120)
         raw_orders = resp_orders.json() if isinstance(resp_orders.json(), list) else []
-        insert_orders_to_staging_mock(raw_orders)
+        insert_orders_to_staging(raw_orders)
         
         # Ждем 60 секунд ОДИН раз, чтобы гарантированно очистить окно лимита для следующего метода статистики
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "WAIT_LIMIT", message="Пауза 60 сек для очистки лимита статистики перед продажами")
@@ -52,9 +51,9 @@ def run_pipeline_optimized_test():
         # 3. Выгрузка ПРОДАЖ пакетом (1 запрос вместо 6)
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "SALES_START", message="Выгрузка продаж единым пакетом")
         url_sales = "https://statistics-api.wildberries.ru/api/v1/supplier/sales"
-        resp_sales = safe_request("GET", url_sales, headers=headers_stat, params={"dateFrom": start_date_str, "flag": 1}, timeout=120)
+        resp_sales = safe_request("GET", url_sales, headers=headers_stat, params={"dateFrom": start_date_str, "flag": 0}, timeout=120)
         raw_sales = resp_sales.json() if isinstance(resp_sales.json(), list) else []
-        insert_sales_to_staging_mock(raw_sales)
+        insert_sales_to_staging(raw_sales)
         
         # 4. Выгрузка остатков и аналитики (FBO + FBS + Тренды v2)
         nm_ids = list(set([card.get("nmID") for card in raw_cards if card.get("nmID")]))
@@ -72,17 +71,19 @@ def run_pipeline_optimized_test():
             # Выгрузка FBO (Склады WB)
             write_json_log("INFO", pipeline_session_id, "PIPELINE", "STOCKS_FBO_START", message="Выгрузка остатков FBO")
             raw_wb = fetch_analytics_wb_stocks_raw(nm_ids, chrt_ids)
-            insert_stocks_to_staging_mock(raw_wb, "wb")
+            insert_stocks_to_staging(raw_wb, "wb")
             
             time.sleep(1.0)
             
             # Выгрузка FBS (Склады продавца)
             write_json_log("INFO", pipeline_session_id, "PIPELINE", "STOCKS_FBS_START", message="Выгрузка остатков FBS")
             raw_seller = fetch_analytics_seller_stocks_raw(nm_ids, chrt_ids)
-            insert_stocks_to_staging_mock(raw_seller, "seller")
+            insert_stocks_to_staging(raw_seller, "seller")
             
             time.sleep(1.0)
             
+        load_cost_prices_from_google_sheet()
+
         duration = time.time() - start_time
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "SUCCESS", message=f"Оптимизированный пайплайн выполнен за {duration:.2f} сек")
         

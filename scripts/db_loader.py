@@ -55,43 +55,34 @@ def insert_orders_to_staging(raw_orders):
                     log.error(f"❌ АНОМАЛИЯ: Обнаружен заказ без ID в ответе API WB: {o}")
                     continue  # Пропускаем только этот конкретный дефектный объект, чтобы не уронить весь батч
                 # -----------------------------------------------
-                                # --- ФИКС ОШИБКИ NULL VALUES ---
-                # 1. Извлекаем дату создания (приоритет полю "date", иначе "createdAt")
-                order_date = o.get("date") or o.get("createdAt")
-                
-                # 2. Безопасно извлекаем lastChangeDate. Если равен None/null, подставляем дату создания
-                last_change_date = o.get("lastChangeDate") or order_date
-                
-                converted_price = o.get("convertedPrice", 0) / 100 if o.get("convertedPrice") else 0
-                
                 row = (
-                    str(srid_key) if srid_key else None,                  # srid
-                    order_date,                                           # date
-                    last_change_date,                                     # last_change_date (ТЕПЕРЬ НИКОГДА НЕ NULL)
-                    o.get("warehouseName", "Склад FBS"),                 # warehouse_name
-                    "FBS",                                               # warehouse_type
-                    None,                                                # country_name (нет в этом методе)
-                    None,                                                # oblast_okrug_name
-                    None,                                                # region_name
+                    str(srid_key),                                       # srid
+                    o.get("date"),                                       # date
+                    o.get("lastChangeDate") or o.get("date"),            # last_change_date
+                    o.get("warehouseName"),                              # warehouse_name
+                    o.get("warehouseType"),                              # warehouse_type
+                    o.get("countryName"),                                # country_name
+                    o.get("oblastOkrugName"),                            # oblast_okrug_name
+                    o.get("regionName"),                                 # region_name
                     o.get("supplierArticle"),                            # supplier_article
                     o.get("nmId"),                                       # nm_id
-                    o.get("chrtId"),                                     # barcode (или штрихкод размера)
-                    None,                                                # category
-                    None,                                                # subject
-                    None,                                                # brand
-                    None,                                                # tech_size
-                    None,                                                # income_id
-                    None,                                                # is_supply
-                    None,                                                # is_realization
-                    converted_price,                                     # total_price
-                    0,                                                   # discount_percent
-                    0,                                                   # spp
-                    converted_price,                                     # finished_price
-                    converted_price,                                     # price_with_disc
-                    False,                                               # is_cancel
-                    None,                                                # cancel_date
-                    None,                                                # sticker
-                    str(o.get("gNumber") or srid_key),                   # g_number
+                    o.get("barcode"),                                    # barcode
+                    o.get("category"),                                   # category
+                    o.get("subject"),                                    # subject
+                    o.get("brand"),                                      # brand
+                    o.get("techSize"),                                   # tech_size
+                    o.get("incomeID"),                                   # income_id
+                    o.get("isSupply"),                                   # is_supply
+                    o.get("isRealization"),                              # is_realization
+                    o.get("totalPrice"),                                 # total_price
+                    o.get("discountPercent"),                            # discount_percent
+                    o.get("spp"),                                        # spp
+                    o.get("finishedPrice"),                              # finished_price
+                    o.get("priceWithDisc"),                              # price_with_disc
+                    o.get("isCancel", False),                            # is_cancel
+                    o.get("cancelDate"),                                 # cancel_date
+                    o.get("sticker"),                                    # sticker
+                    str(o.get("gNumber")) if o.get("gNumber") else None, # g_number
                     row_hash                                             # _row_hash
                 )
                 rows_to_insert.append(row)
@@ -776,6 +767,3 @@ def load_cost_prices_from_google_sheet():
     finally:
         if conn is not None:
             conn.close()
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO)
-    load_financial_reports_from_excel()
