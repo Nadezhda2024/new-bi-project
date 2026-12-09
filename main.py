@@ -2,6 +2,9 @@ import time
 import sys
 import os
 
+# Период зафиксирован под текущие финансовые отчёты.
+API_DATE_FROM = "2026-11-02T00:00:00"
+
 # Подключаем наш wb_client из папки scripts
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 if ROOT_DIR not in sys.path:
@@ -21,7 +24,59 @@ from scripts.db_loader import (
     insert_sales_to_staging,
     insert_stocks_to_staging,
     load_cost_prices_from_google_sheet,
+    get_db_connection,
 )
+
+
+def update_core_layer(pipeline_session_id):
+    core_sql_dir = os.path.join(ROOT_DIR, "sql", "core")
+    sql_files = sorted(
+        file_name
+        for file_name in os.listdir(core_sql_dir)
+        if file_name.endswith(".sql") and file_name != "00_init_core_schema.sql"
+    )
+    if not sql_files:
+        raise FileNotFoundError(f"В каталоге {core_sql_dir} не найдены SQL-скрипты core")
+
+    conn = get_db_connection()
+    try:
+        for sql_file in sql_files:
+            write_json_log(
+                "INFO",
+                pipeline_session_id,
+                "PIPELINE",
+                "CORE_SQL_START",
+                message=f"Запуск SQL-скрипта {sql_file}",
+            )
+            try:
+                sql_path = os.path.join(core_sql_dir, sql_file)
+                with open(sql_path, "r", encoding="utf-8") as file:
+                    sql_script = file.read()
+
+                with conn:
+                    with conn.cursor() as cursor:
+                        cursor.execute(sql_script)
+            except Exception as e:
+                write_json_log(
+                    "ERROR",
+                    pipeline_session_id,
+                    "PIPELINE",
+                    "CORE_SQL_FAILED",
+                    error=str(e),
+                    message=f"Ошибка выполнения SQL-скрипта {sql_file}",
+                )
+                raise
+
+            write_json_log(
+                "INFO",
+                pipeline_session_id,
+                "PIPELINE",
+                "CORE_SQL_SUCCESS",
+                message=f"SQL-скрипт {sql_file} успешно выполнен",
+            )
+    finally:
+        conn.close()
+
 
 def run_pipeline_optimized_test():
     pipeline_session_id = "pipeline-session-test"
@@ -34,13 +89,12 @@ def run_pipeline_optimized_test():
         raw_cards = fetch_content_products_raw()
         insert_products_to_staging(raw_cards)
         
-        start_date_str = "2026-11-02T00:00:00"
         headers_stat = {"Authorization": WB_TOKEN_STAT}
         
         # 2. Выгрузка ЗАКАЗОВ пакетом (1 запрос вместо 6)
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "ORDERS_START", message="Выгрузка заказов единым пакетом")
         url_orders = "https://statistics-api.wildberries.ru/api/v1/supplier/orders"
-        resp_orders = safe_request("GET", url_orders, headers=headers_stat, params={"dateFrom": start_date_str, "flag": 0}, timeout=120)
+        resp_orders = safe_request("GET", url_orders, headers=headers_stat, params={"dateFrom": API_DATE_FROM, "flag": 0}, timeout=120)
         raw_orders = resp_orders.json() if isinstance(resp_orders.json(), list) else []
         insert_orders_to_staging(raw_orders)
         
@@ -51,7 +105,7 @@ def run_pipeline_optimized_test():
         # 3. Выгрузка ПРОДАЖ пакетом (1 запрос вместо 6)
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "SALES_START", message="Выгрузка продаж единым пакетом")
         url_sales = "https://statistics-api.wildberries.ru/api/v1/supplier/sales"
-        resp_sales = safe_request("GET", url_sales, headers=headers_stat, params={"dateFrom": start_date_str, "flag": 0}, timeout=120)
+        resp_sales = safe_request("GET", url_sales, headers=headers_stat, params={"dateFrom": API_DATE_FROM, "flag": 0}, timeout=120)
         raw_sales = resp_sales.json() if isinstance(resp_sales.json(), list) else []
         insert_sales_to_staging(raw_sales)
         
@@ -83,6 +137,7 @@ def run_pipeline_optimized_test():
             time.sleep(1.0)
             
         load_cost_prices_from_google_sheet()
+        update_core_layer(pipeline_session_id)
 
         duration = time.time() - start_time
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "SUCCESS", message=f"Оптимизированный пайплайн выполнен за {duration:.2f} сек")
