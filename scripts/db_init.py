@@ -7,7 +7,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 load_dotenv(dotenv_path=os.path.join(BASE_DIR, 'scripts', '.env'))
 
 def init_db():
-    dbname = os.getenv("DB_NAME")
+    dbname = "wb_analytics"
     user = os.getenv("DB_USER")
     password = os.getenv("DB_PASSWORD")
     host = os.getenv("DB_HOST", "localhost")
@@ -17,6 +17,7 @@ def init_db():
         '04_create_staging_products.sql',
         '06_create_staging_raw_financial_reports.sql',
         '07_create_staging_cost_prices.sql',
+        '08_create_raw_wb_api_tables.sql',
     ]
 
     try:

@@ -84,7 +84,6 @@ sales_fin_cte AS (
         ), 0) AS penalties,
         COALESCE(SUM(
             CASE WHEN supplier_oper_name = 'Удержание' THEN deduction ELSE 0 END
-            + acquiring_fee
             + loyalty_program_fee
             + loyalty_points_deducted
             + cashbacks_discount
@@ -232,7 +231,7 @@ COMMENT ON COLUMN mart.sales_dynamics_daily.logistics_cost IS 'Расходы н
 COMMENT ON COLUMN mart.sales_dynamics_daily.storage_cost IS 'Расходы на хранение.';
 COMMENT ON COLUMN mart.sales_dynamics_daily.acceptance_cost IS 'Расходы на приёмку.';
 COMMENT ON COLUMN mart.sales_dynamics_daily.penalties IS 'Штрафы.';
-COMMENT ON COLUMN mart.sales_dynamics_daily.other_deductions IS 'Прочие удержания и комиссии.';
+COMMENT ON COLUMN mart.sales_dynamics_daily.other_deductions IS 'Прочие удержания без комиссии эквайринга.';
 COMMENT ON COLUMN mart.sales_dynamics_daily.additional_payments IS 'Дополнительные выплаты.';
 COMMENT ON COLUMN mart.sales_dynamics_daily.loyalty_compensation IS 'Компенсация скидки по программе лояльности.';
 COMMENT ON COLUMN mart.sales_dynamics_daily.pvz_compensation IS 'Возмещение за выдачу и возврат на ПВЗ.';

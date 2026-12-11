@@ -37,7 +37,6 @@ WITH financial_lines AS (
         COALESCE(acceptance, 0) AS acceptance,
         COALESCE(penalty, 0) AS penalty,
         COALESCE(deduction, 0) AS deduction,
-        COALESCE(acquiring_fee, 0) AS acquiring_fee,
         COALESCE(loyalty_program_fee, 0) AS loyalty_program_fee,
         COALESCE(loyalty_points_deducted, 0) AS loyalty_points_deducted,
         COALESCE(cashbacks_discount, 0) AS cashbacks_discount,
@@ -77,7 +76,6 @@ period_components AS (
         ), 0) AS penalties,
         COALESCE(SUM(
             CASE WHEN supplier_oper_name = 'Удержание' THEN deduction ELSE 0 END
-            + acquiring_fee
             + loyalty_program_fee
             + loyalty_points_deducted
             + cashbacks_discount
@@ -187,7 +185,7 @@ COMMENT ON COLUMN mart.pnl_summary.logistics_cost IS 'Расходы на лог
 COMMENT ON COLUMN mart.pnl_summary.storage_cost IS 'Расходы на хранение.';
 COMMENT ON COLUMN mart.pnl_summary.acceptance_cost IS 'Расходы на приёмку.';
 COMMENT ON COLUMN mart.pnl_summary.penalties IS 'Штрафы.';
-COMMENT ON COLUMN mart.pnl_summary.other_deductions IS 'Прочие удержания и комиссии.';
+COMMENT ON COLUMN mart.pnl_summary.other_deductions IS 'Прочие удержания без комиссии эквайринга.';
 COMMENT ON COLUMN mart.pnl_summary.additional_payments IS 'Дополнительные выплаты.';
 COMMENT ON COLUMN mart.pnl_summary.loyalty_compensation IS 'Компенсация скидки по программе лояльности.';
 COMMENT ON COLUMN mart.pnl_summary.pvz_compensation IS 'Возмещение за выдачу и возврат на ПВЗ.';

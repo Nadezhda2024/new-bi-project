@@ -49,9 +49,8 @@ WITH financial_lines AS (
         COALESCE(acceptance, 0) AS acceptance,
         COALESCE(penalty, 0) AS penalty,
         COALESCE(deduction, 0) AS deduction,
-        COALESCE(acquiring_fee, 0) + COALESCE(loyalty_program_fee, 0)
-            + COALESCE(loyalty_points_deducted, 0) + COALESCE(cashbacks_discount, 0)
-            AS payment_deductions,
+        COALESCE(loyalty_program_fee, 0) + COALESCE(loyalty_points_deducted, 0)
+            + COALESCE(cashbacks_discount, 0) AS loyalty_deductions,
         COALESCE(additional_payment, 0) AS additional_payment,
         COALESCE(loyalty_discount_compensation, 0) AS loyalty_compensation,
         COALESCE(pvz_delivery_return_compensation, 0) AS pvz_compensation,
@@ -94,7 +93,7 @@ sales_fin_cte AS (
         COALESCE(SUM(acceptance), 0) AS acceptance_cost,
         COALESCE(SUM(penalty) FILTER (WHERE supplier_oper_name = 'Штраф'), 0) AS penalties,
         COALESCE(SUM(deduction) FILTER (WHERE supplier_oper_name = 'Удержание'), 0)
-            + COALESCE(SUM(payment_deductions), 0) AS other_deductions,
+            + COALESCE(SUM(loyalty_deductions), 0) AS other_deductions,
         COALESCE(SUM(additional_payment), 0) AS additional_payments,
         COALESCE(SUM(loyalty_compensation) FILTER (
             WHERE supplier_oper_name = 'Компенсация скидки по программе лояльности'
@@ -119,7 +118,7 @@ shared_costs_cte AS (
         COALESCE(SUM(acceptance), 0) AS acceptance_cost,
         COALESCE(SUM(penalty) FILTER (WHERE supplier_oper_name = 'Штраф'), 0) AS penalties,
         COALESCE(SUM(deduction) FILTER (WHERE supplier_oper_name = 'Удержание'), 0)
-            + COALESCE(SUM(payment_deductions), 0) AS other_deductions
+            + COALESCE(SUM(loyalty_deductions), 0) AS other_deductions
     FROM financial_lines
     WHERE barcode IS NULL
 ),
@@ -306,7 +305,7 @@ COMMENT ON COLUMN mart.unit_economics_sku.logistics_cost IS 'Расходы на
 COMMENT ON COLUMN mart.unit_economics_sku.storage_cost IS 'Расходы на хранение.';
 COMMENT ON COLUMN mart.unit_economics_sku.acceptance_cost IS 'Расходы на приёмку.';
 COMMENT ON COLUMN mart.unit_economics_sku.penalties IS 'Штрафы.';
-COMMENT ON COLUMN mart.unit_economics_sku.other_deductions IS 'Прочие удержания и комиссии.';
+COMMENT ON COLUMN mart.unit_economics_sku.other_deductions IS 'Прочие удержания без комиссии эквайринга.';
 COMMENT ON COLUMN mart.unit_economics_sku.additional_payments IS 'Дополнительные выплаты.';
 COMMENT ON COLUMN mart.unit_economics_sku.loyalty_compensation IS 'Компенсация скидки по программе лояльности.';
 COMMENT ON COLUMN mart.unit_economics_sku.pvz_compensation IS 'Возмещение за выдачу и возврат на ПВЗ.';
