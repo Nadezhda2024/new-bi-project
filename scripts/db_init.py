@@ -19,6 +19,26 @@ def init_db():
         '07_create_staging_cost_prices.sql',
         '08_create_raw_wb_api_tables.sql',
     ]
+    core_sql_files = [
+        '00_init_core_schema.sql',
+        '01_dim_products.sql',
+        '02_dim_cost_prices.sql',
+        '03_fct_orders.sql',
+        '04_fct_sales.sql',
+        '05_fct_stocks.sql',
+        '06_fct_financial_reports.sql',
+        '07_dim_content_cards.sql',
+        '08_fct_feedbacks.sql',
+        '09_fct_questions.sql',
+    ]
+    mart_sql_files = [
+        '00_init_mart_schema.sql',
+        '01_unit_economics_sku.sql',
+        '02_sales_dynamics_daily.sql',
+        '03_stocks_and_turnover.sql',
+        '04_pnl_summary.sql',
+        '05_content_and_feedback_analysis.sql',
+    ]
 
     try:
         conn = psycopg2.connect(
@@ -28,6 +48,7 @@ def init_db():
         
         print("Подключение к PostgreSQL успешно. Создаем схему staging...")
         cursor.execute("CREATE SCHEMA IF NOT EXISTS staging;")
+        cursor.execute("CREATE SCHEMA IF NOT EXISTS core;")
 
         for sql_file in sql_files:
             sql_file_path = os.path.join(BASE_DIR, 'sql', 'staging', sql_file)
@@ -40,6 +61,32 @@ def init_db():
 
             cursor.execute(sql_script)
             print(f"SQL-скрипт {sql_file} успешно инициализирован.")
+
+        for sql_file in core_sql_files:
+            sql_file_path = os.path.join(BASE_DIR, 'sql', 'core', sql_file)
+            if not os.path.exists(sql_file_path):
+                print(f"Ошибка: SQL-файл не найден по пути {sql_file_path}")
+                return
+
+            with open(sql_file_path, 'r', encoding='utf-8') as f:
+                sql_script = f.read()
+
+            cursor.execute(sql_script)
+            print(f"SQL-скрипт core/{sql_file} успешно инициализирован.")
+
+        cursor.execute("CREATE SCHEMA IF NOT EXISTS mart;")
+
+        for sql_file in mart_sql_files:
+            sql_file_path = os.path.join(BASE_DIR, 'sql', 'mart', sql_file)
+            if not os.path.exists(sql_file_path):
+                print(f"Ошибка: SQL-файл не найден по пути {sql_file_path}")
+                return
+
+            with open(sql_file_path, 'r', encoding='utf-8') as f:
+                sql_script = f.read()
+
+            cursor.execute(sql_script)
+            print(f"SQL-скрипт mart/{sql_file} успешно инициализирован.")
 
         conn.commit()
         

@@ -15,6 +15,9 @@ from scripts.wb_client import (
     fetch_content_products_raw,
     fetch_analytics_wb_stocks_raw,
     fetch_analytics_seller_stocks_raw,
+    load_raw_content_cards,
+    load_raw_feedbacks,
+    load_raw_questions,
     safe_request,
     WB_TOKEN_STAT
 )
@@ -138,6 +141,72 @@ def run_pipeline_optimized_test():
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "CATALOG_START", message="Выгрузка карточек товаров")
         raw_cards = fetch_content_products_raw()
         insert_products_to_staging(raw_cards)
+
+        # Сырой слой WB API: карточки товаров
+        write_json_log("INFO", pipeline_session_id, "PIPELINE", "RAW_CONTENT_CARDS_START", message="Выгрузка сырых карточек товаров")
+        try:
+            raw_content_cards_count = load_raw_content_cards()
+            write_json_log(
+                "INFO",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_CONTENT_CARDS_SUCCESS",
+                message=f"Сырые карточки товаров загружены: {raw_content_cards_count} строк",
+            )
+        except Exception as e:
+            write_json_log(
+                "ERROR",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_CONTENT_CARDS_FAILED",
+                error=str(e),
+                message="Ошибка выгрузки сырых карточек товаров",
+            )
+            raise
+
+        # Сырой слой WB API: отзывы
+        write_json_log("INFO", pipeline_session_id, "PIPELINE", "RAW_FEEDBACKS_START", message="Выгрузка сырых отзывов")
+        try:
+            raw_feedbacks_count = load_raw_feedbacks()
+            write_json_log(
+                "INFO",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_FEEDBACKS_SUCCESS",
+                message=f"Сырые отзывы загружены: {raw_feedbacks_count} строк",
+            )
+        except Exception as e:
+            write_json_log(
+                "ERROR",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_FEEDBACKS_FAILED",
+                error=str(e),
+                message="Ошибка выгрузки сырых отзывов",
+            )
+            raise
+
+        # Сырой слой WB API: вопросы
+        write_json_log("INFO", pipeline_session_id, "PIPELINE", "RAW_QUESTIONS_START", message="Выгрузка сырых вопросов")
+        try:
+            raw_questions_count = load_raw_questions()
+            write_json_log(
+                "INFO",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_QUESTIONS_SUCCESS",
+                message=f"Сырые вопросы загружены: {raw_questions_count} строк",
+            )
+        except Exception as e:
+            write_json_log(
+                "ERROR",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_QUESTIONS_FAILED",
+                error=str(e),
+                message="Ошибка выгрузки сырых вопросов",
+            )
+            raise
         
         headers_stat = {"Authorization": WB_TOKEN_STAT}
         
