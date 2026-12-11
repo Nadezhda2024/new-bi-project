@@ -9,13 +9,17 @@ CREATE TABLE IF NOT EXISTS mart.stocks_and_turnover (
     in_way_to_client BIGINT NOT NULL,
     in_way_from_client BIGINT NOT NULL,
     quantity_full BIGINT NOT NULL,
-    cost_price NUMERIC(12, 2),
+    cost_price NUMERIC(14, 2),
     capitalization_at_cost NUMERIC(16, 2) NOT NULL,
     average_daily_orders NUMERIC(16, 4) NOT NULL,
     stock_days NUMERIC(16, 2),
     projected_stockout_date DATE,
     recommended_supply_30d BIGINT NOT NULL
 );
+
+ALTER TABLE mart.stocks_and_turnover
+ALTER COLUMN cost_price TYPE NUMERIC(14, 2)
+USING cost_price::NUMERIC(14, 2);
 
 -- Пересобираем витрину полностью.
 TRUNCATE TABLE mart.stocks_and_turnover;

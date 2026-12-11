@@ -32,8 +32,12 @@ CREATE TABLE IF NOT EXISTS core.fct_financial_reports (
     storage_fee NUMERIC(12, 2) NOT NULL,
     acceptance NUMERIC(12, 2) NOT NULL,
     deduction NUMERIC(12, 2) NOT NULL,
-    cost_price NUMERIC(12, 2)
+    cost_price NUMERIC(14, 2)
 );
+
+ALTER TABLE core.fct_financial_reports
+ALTER COLUMN cost_price TYPE NUMERIC(14, 2)
+USING cost_price::NUMERIC(14, 2);
 
 -- Добавляем новые показатели в уже созданную таблицу.
 ALTER TABLE core.fct_financial_reports

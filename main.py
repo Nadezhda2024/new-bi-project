@@ -27,6 +27,7 @@ from scripts.db_loader import (
     insert_sales_to_staging,
     insert_stocks_to_staging,
     load_cost_prices_from_google_sheet,
+    load_financial_reports_from_excel,
     get_db_connection,
 )
 
@@ -255,6 +256,9 @@ def run_pipeline_optimized_test():
             
             time.sleep(1.0)
             
+        load_financial_reports_from_excel(
+            base_dir=os.path.join(ROOT_DIR, "data", "raw_reports")
+        )
         load_cost_prices_from_google_sheet()
         update_core_layer(pipeline_session_id)
         update_mart_layer(pipeline_session_id)

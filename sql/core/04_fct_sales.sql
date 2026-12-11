@@ -17,8 +17,12 @@ CREATE TABLE IF NOT EXISTS core.fct_sales (
     finished_price NUMERIC(12, 2),
     for_pay NUMERIC(12, 2),
     is_return BOOLEAN,
-    cost_price NUMERIC(12, 2)
+    cost_price NUMERIC(14, 2)
 );
+
+ALTER TABLE core.fct_sales
+ALTER COLUMN cost_price TYPE NUMERIC(14, 2)
+USING cost_price::NUMERIC(14, 2);
 
 -- Очищаем таблицу перед полной загрузкой.
 TRUNCATE TABLE core.fct_sales;

@@ -1,11 +1,15 @@
 -- Создаём таблицу истории закупочных цен.
 CREATE TABLE IF NOT EXISTS core.dim_cost_prices (
     barcode TEXT NOT NULL,
-    cost_price NUMERIC(12, 2) NOT NULL,
+    cost_price NUMERIC(14, 2) NOT NULL,
     valid_from DATE NOT NULL,
     valid_to DATE NOT NULL,
     PRIMARY KEY (barcode, valid_from)
 );
+
+ALTER TABLE core.dim_cost_prices
+ALTER COLUMN cost_price TYPE NUMERIC(14, 2)
+USING cost_price::NUMERIC(14, 2);
 
 -- Очищаем таблицу перед полной загрузкой.
 TRUNCATE TABLE core.dim_cost_prices;

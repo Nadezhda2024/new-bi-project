@@ -16,8 +16,12 @@ CREATE TABLE IF NOT EXISTS core.fct_orders (
     finished_price NUMERIC(12, 2),
     is_cancel BOOLEAN,
     cancel_date TIMESTAMP,
-    cost_price NUMERIC(12, 2)
+    cost_price NUMERIC(14, 2)
 );
+
+ALTER TABLE core.fct_orders
+ALTER COLUMN cost_price TYPE NUMERIC(14, 2)
+USING cost_price::NUMERIC(14, 2);
 
 -- Очищаем таблицу перед полной загрузкой.
 TRUNCATE TABLE core.fct_orders;

@@ -1,6 +1,7 @@
 import hashlib
 import json
 import logging
+import math
 import os
 import re
 from decimal import Decimal, InvalidOperation
@@ -693,12 +694,12 @@ def load_cost_prices_from_google_sheet():
             if price_text is not None:
                 normalized_price = "".join(price_text.split()).replace(",", ".")
                 try:
-                    cost_price = Decimal(normalized_price)
-                except InvalidOperation as exc:
+                    cost_price = float(normalized_price)
+                except (TypeError, ValueError) as exc:
                     raise ValueError(
                         f"Некорректная себестоимость: {price_value!r}"
                     ) from exc
-                if not cost_price.is_finite():
+                if not math.isfinite(cost_price):
                     raise ValueError(f"Некорректная себестоимость: {price_value!r}")
 
             supplier_article = clean_optional_text(article)
@@ -710,7 +711,7 @@ def load_cost_prices_from_google_sheet():
                 "subject_name": subject_name,
                 "barcode": barcode,
                 "cost_price": (
-                    format(cost_price.normalize(), "f") if cost_price is not None else None
+                    format(cost_price, ".15g") if cost_price is not None else None
                 ),
                 "comment": comment,
             }

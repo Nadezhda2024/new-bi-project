@@ -14,9 +14,13 @@ CREATE TABLE IF NOT EXISTS core.fct_stocks (
     quantity_full INTEGER,
     price NUMERIC(12, 2),
     discount INTEGER,
-    cost_price NUMERIC(12, 2),
+    cost_price NUMERIC(14, 2),
     PRIMARY KEY (chrt_id, warehouse_id, snapshot_date)
 );
+
+ALTER TABLE core.fct_stocks
+ALTER COLUMN cost_price TYPE NUMERIC(14, 2)
+USING cost_price::NUMERIC(14, 2);
 
 -- Очищаем таблицу перед полной загрузкой.
 TRUNCATE TABLE core.fct_stocks;
