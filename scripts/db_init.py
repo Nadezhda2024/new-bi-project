@@ -38,6 +38,8 @@ def init_db():
         '03_stocks_and_turnover.sql',
         '04_pnl_summary.sql',
         '05_content_and_feedback_analysis.sql',
+        '06_fct_sales_pnl_daily_sku.sql',
+        '07_dim_sku.sql',
     ]
 
     try:

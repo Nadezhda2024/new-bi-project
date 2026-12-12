@@ -91,6 +91,8 @@ def update_mart_layer(pipeline_session_id):
     )
     if not sql_files:
         raise FileNotFoundError(f"В каталоге {mart_sql_dir} не найдены SQL-скрипты mart")
+    if "07_dim_sku.sql" not in sql_files:
+        raise FileNotFoundError("В каталоге mart отсутствует SQL-скрипт 07_dim_sku.sql")
 
     conn = get_db_connection()
     try:
