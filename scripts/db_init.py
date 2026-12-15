@@ -40,6 +40,11 @@ def init_db():
         '05_content_and_feedback_analysis.sql',
         '06_fct_sales_pnl_daily_sku.sql',
         '07_dim_sku.sql',
+        '08_dim_geography.sql',
+        '09_dim_date.sql',
+        '10_dim_times.sql',
+        '11_fct_orders.sql',
+        '12_dim_content_seo.sql',
     ]
 
     try:
