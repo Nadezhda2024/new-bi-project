@@ -1,6 +1,10 @@
 -- Создаём схему core, если её ещё нет.
 CREATE SCHEMA IF NOT EXISTS core;
 
+-- Удаляем устаревшие справочники до пересборки новой модели core.
+DROP TABLE IF EXISTS core.dim_products CASCADE;
+DROP TABLE IF EXISTS core.dim_content_cards CASCADE;
+
 -- Разрешаем пользователю работать со схемой и создавать в ней объекты.
 GRANT USAGE, CREATE ON SCHEMA core TO wb_user;
 

@@ -1,119 +1,97 @@
+import argparse
 import os
+from pathlib import Path
+
 import psycopg2
 from dotenv import load_dotenv
 
-# Корректно находим .env в папке scripts/
-BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-load_dotenv(dotenv_path=os.path.join(BASE_DIR, 'scripts', '.env'))
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(dotenv_path=BASE_DIR / "scripts" / ".env")
 
-def init_db():
-    dbname = "wb_analytics"
-    user = os.getenv("DB_USER")
-    password = os.getenv("DB_PASSWORD")
-    host = os.getenv("DB_HOST", "localhost")
-    port = os.getenv("DB_PORT", "5432")
-    
-    sql_files = [
-        '04_create_staging_products.sql',
-        '06_create_staging_raw_financial_reports.sql',
-        '07_create_staging_cost_prices.sql',
-        '08_create_raw_content_cards.sql',
-        '09_create_raw_feedbacks.sql',
-        '10_create_raw_questions.sql',
-        '11_create_raw_sales_funnel_products.sql',
-        '12_create_raw_sales_funnel_products_history.sql',
-        '13_create_raw_advert_promotion_count.sql',
-        '14_create_raw_advert_v3_adverts.sql',
-        '15_create_raw_advert_v4_fullstats.sql',
-        '16_create_raw_advert_v0_positions.sql',
-    ]
-    core_sql_files = [
-        '00_init_core_schema.sql',
-        '01_dim_products.sql',
-        '02_dim_cost_prices.sql',
-        '03_fct_orders.sql',
-        '04_fct_sales.sql',
-        '05_fct_stocks.sql',
-        '06_fct_financial_reports.sql',
-        '07_dim_content_cards.sql',
-        '08_fct_feedbacks.sql',
-        '09_fct_questions.sql',
-    ]
-    mart_sql_files = [
-        '00_init_mart_schema.sql',
-        '01_unit_economics_sku.sql',
-        '02_sales_dynamics_daily.sql',
-        '03_stocks_and_turnover.sql',
-        '04_pnl_summary.sql',
-        '05_content_and_feedback_analysis.sql',
-        '06_fct_sales_pnl_daily_sku.sql',
-        '07_dim_sku.sql',
-        '08_dim_geography.sql',
-        '09_dim_date.sql',
-        '10_dim_times.sql',
-        '11_fct_orders.sql',
-        '12_dim_content_seo.sql',
-    ]
+CORE_SQL_FILES = [
+    "00_init_core_schema.sql",
+    "01_dim_cards.sql",
+    "02_dim_sku.sql",
+    "03_dim_cost_prices.sql",
+    "04_dim_adverts.sql",
+    "05_fct_orders.sql",
+    "06_fct_sales.sql",
+    "07_fct_stocks.sql",
+    "08_fct_financial_reports.sql",
+    "09_fct_feedbacks.sql",
+    "10_fct_questions.sql",
+    "11_fct_sales_funnel.sql",
+    "12_fct_advert_stats.sql",
+    "13_fct_advert_positions.sql",
+]
+MART_SQL_FILES = [
+    "00_init_mart_schema.sql",
+    "01_dim_date.sql",
+    "02_dim_times.sql",
+    "03_dim_warehouses.sql",
+    "04_dim_cards.sql",
+    "05_dim_sku.sql",
+    "06_dim_adverts.sql",
+    "07_fct_sales_pnl_daily_sku.sql",
+    "08_fct_orders_daily_sku.sql",
+    "09_fct_stocks_daily_sku.sql",
+    "10_fct_funnel_cards.sql",
+    "11_fct_advert_daily_cards.sql",
+    "12_fct_feedbacks_daily_cards.sql",
+]
 
+
+def init_db(mart_only=False):
+    sql_paths = []
+    if not mart_only:
+        sql_paths.extend(
+            (BASE_DIR / "sql" / "core" / name, "core") for name in CORE_SQL_FILES
+        )
+    sql_paths.extend(
+        (BASE_DIR / "sql" / "mart" / name, "mart") for name in MART_SQL_FILES
+    )
+    missing_files = [
+        str(path) for path, _schema in sql_paths if not path.is_file()
+    ]
+    if missing_files:
+        raise FileNotFoundError(
+            "SQL-файлы не найдены: " + ", ".join(missing_files)
+        )
+
+    conn = None
     try:
         conn = psycopg2.connect(
-            dbname=dbname, user=user, password=password, host=host, port=port
+            dbname=os.getenv("DB_NAME", "wb_analytics"),
+            user=os.getenv("DB_USER"),
+            password=os.getenv("DB_PASSWORD"),
+            host=os.getenv("DB_HOST", "localhost"),
+            port=os.getenv("DB_PORT", "5432"),
         )
-        cursor = conn.cursor()
-        
-        print("Подключение к PostgreSQL успешно. Создаем схему staging...")
-        cursor.execute("CREATE SCHEMA IF NOT EXISTS staging;")
-        cursor.execute("CREATE SCHEMA IF NOT EXISTS core;")
-
-        for sql_file in sql_files:
-            sql_file_path = os.path.join(BASE_DIR, 'sql', 'staging', sql_file)
-            if not os.path.exists(sql_file_path):
-                print(f"Ошибка: SQL-файл не найден по пути {sql_file_path}")
-                return
-
-            with open(sql_file_path, 'r', encoding='utf-8') as f:
-                sql_script = f.read()
-
-            cursor.execute(sql_script)
-            print(f"SQL-скрипт {sql_file} успешно инициализирован.")
-
-        for sql_file in core_sql_files:
-            sql_file_path = os.path.join(BASE_DIR, 'sql', 'core', sql_file)
-            if not os.path.exists(sql_file_path):
-                print(f"Ошибка: SQL-файл не найден по пути {sql_file_path}")
-                return
-
-            with open(sql_file_path, 'r', encoding='utf-8') as f:
-                sql_script = f.read()
-
-            cursor.execute(sql_script)
-            print(f"SQL-скрипт core/{sql_file} успешно инициализирован.")
-
-        cursor.execute("CREATE SCHEMA IF NOT EXISTS mart;")
-
-        for sql_file in mart_sql_files:
-            sql_file_path = os.path.join(BASE_DIR, 'sql', 'mart', sql_file)
-            if not os.path.exists(sql_file_path):
-                print(f"Ошибка: SQL-файл не найден по пути {sql_file_path}")
-                return
-
-            with open(sql_file_path, 'r', encoding='utf-8') as f:
-                sql_script = f.read()
-
-            cursor.execute(sql_script)
-            print(f"SQL-скрипт mart/{sql_file} успешно инициализирован.")
+        with conn.cursor() as cursor:
+            for sql_path, schema in sql_paths:
+                cursor.execute(sql_path.read_text(encoding="utf-8"))
+                print(f"SQL-скрипт {schema}/{sql_path.name} успешно выполнен.")
 
         conn.commit()
-        
-    except Exception as e:
-        print(f"Критическая ошибка при инициализации базы данных: {e}")
-        if 'conn' in locals():
+        print(
+            "Пересборка слоя mart завершена."
+            if mart_only
+            else "Пересборка слоёв core и mart завершена."
+        )
+    except Exception:
+        if conn is not None:
             conn.rollback()
+        raise
     finally:
-        if 'cursor' in locals():
-            cursor.close()
-        if 'conn' in locals():
+        if conn is not None:
             conn.close()
 
+
 if __name__ == "__main__":
-    init_db()
+    parser = argparse.ArgumentParser(description="Инициализация слоёв DWH.")
+    parser.add_argument(
+        "--mart-only",
+        action="store_true",
+        help="Пересобрать только mart, не запуская SQL core.",
+    )
+    init_db(mart_only=parser.parse_args().mart_only)

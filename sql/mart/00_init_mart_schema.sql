@@ -1,6 +1,14 @@
 -- Создаём схему витрин, если её ещё нет.
 CREATE SCHEMA IF NOT EXISTS mart;
 
+DROP TABLE IF EXISTS mart.pnl_summary CASCADE;
+DROP TABLE IF EXISTS mart.unit_economics_sku CASCADE;
+DROP TABLE IF EXISTS mart.sales_dynamics_daily CASCADE;
+DROP TABLE IF EXISTS mart.stocks_and_turnover CASCADE;
+DROP TABLE IF EXISTS mart.content_and_feedback_analysis CASCADE;
+DROP TABLE IF EXISTS mart.dim_content_seo CASCADE;
+DROP TABLE IF EXISTS mart.fct_orders CASCADE;
+
 -- Передаём владение схемой пользователю wb_user.
 ALTER SCHEMA mart OWNER TO wb_user;
 
