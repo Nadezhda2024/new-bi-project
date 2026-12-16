@@ -20,12 +20,12 @@ CREATE TABLE IF NOT EXISTS core.fct_feedbacks (
 TRUNCATE TABLE core.fct_feedbacks;
 
 WITH unique_feedbacks AS (
-    SELECT DISTINCT ON (TRIM(feedbacks.feedback_id))
+    SELECT DISTINCT ON (TRIM(feedbacks.id))
         feedbacks.*
     FROM staging.raw_feedbacks AS feedbacks
-    WHERE feedbacks.feedback_id IS NOT NULL
-      AND TRIM(feedbacks.feedback_id) <> ''
-    ORDER BY TRIM(feedbacks.feedback_id),
+    WHERE feedbacks.id IS NOT NULL
+      AND TRIM(feedbacks.id) <> ''
+    ORDER BY TRIM(feedbacks.id),
              feedbacks.created_date DESC NULLS LAST,
              feedbacks._loaded_at DESC NULLS LAST
 )
@@ -47,12 +47,15 @@ INSERT INTO core.fct_feedbacks (
     state
 )
 SELECT
-    TRIM(feedbacks.feedback_id) AS feedback_id,
-    feedbacks.nm_id,
-    feedbacks.imt_id,
-    NULLIF(TRIM(feedbacks.supplier_article), ''),
-    NULLIF(TRIM(feedbacks.subject_name), ''),
-    NULLIF(TRIM(feedbacks.brand_name), ''),
+    TRIM(feedbacks.id) AS feedback_id,
+    NULLIF(feedbacks.product_details->>'nmId', '')::BIGINT,
+    NULLIF(feedbacks.product_details->>'imtId', '')::BIGINT,
+    NULLIF(TRIM(feedbacks.product_details->>'supplierArticle'), ''),
+    COALESCE(
+        NULLIF(TRIM(feedbacks.subject_name), ''),
+        NULLIF(TRIM(feedbacks.product_details->>'subjectName'), '')
+    ),
+    NULLIF(TRIM(feedbacks.product_details->>'brandName'), ''),
     feedbacks.product_valuation,
     NULLIF(TRIM(feedbacks.text), ''),
     NULLIF(TRIM(feedbacks.pros), ''),
@@ -63,11 +66,11 @@ SELECT
     END,
     feedbacks.created_date,
     (
-        NULLIF(TRIM(feedbacks.answer_text), '') IS NOT NULL
-        OR NULLIF(TRIM(feedbacks.answer_state), '') IS NOT NULL
+        NULLIF(TRIM(feedbacks.answer->>'text'), '') IS NOT NULL
+        OR NULLIF(TRIM(feedbacks.answer->>'state'), '') IS NOT NULL
         OR LOWER(COALESCE(feedbacks.state, '')) = 'answered'
     ) AS is_answered,
-    NULLIF(TRIM(feedbacks.answer_text), ''),
+    NULLIF(TRIM(feedbacks.answer->>'text'), ''),
     NULLIF(TRIM(feedbacks.state), '')
 FROM unique_feedbacks AS feedbacks;
 

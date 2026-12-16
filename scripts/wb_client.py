@@ -386,65 +386,34 @@ def load_raw_content_cards() -> int:
 
     rows = []
     for nm_id, card in cards_by_nm_id.items():
-        dimensions = card.get("dimensions") or {}
-        length_mm = dimensions.get("length")
-        width_mm = dimensions.get("width")
-        height_mm = dimensions.get("height")
-
-        def mm_to_cm(value):
-            if value is None:
-                return None
-            try:
-                return round(float(value) / 10.0, 2)
-            except (TypeError, ValueError):
-                return None
-
-        length_cm = mm_to_cm(length_mm)
-        width_cm = mm_to_cm(width_mm)
-        height_cm = mm_to_cm(height_mm)
-
-        try:
-            volume_liters = (
-                float(length_mm) * float(width_mm) * float(height_mm) / 1_000_000
-                if length_mm is not None and width_mm is not None and height_mm is not None
-                else None
-            )
-            if volume_liters is not None:
-                volume_liters = round(volume_liters, 3)
-        except (TypeError, ValueError):
-            volume_liters = None
-
-        photos = card.get("photos") or []
-        if not isinstance(photos, list):
-            photos = []
-        has_video = bool(
-            card.get("hasVideo")
-            or card.get("video")
-            or any(
-                isinstance(photo, dict) and photo.get("type") in ("video", "VIDEO")
-                for photo in photos
-            )
-        )
-
         rows.append(
             (
                 nm_id,
                 card.get("imtID"),
-                card.get("vendorCode"),
+                card.get("nmUUID"),
                 card.get("subjectID"),
                 card.get("subjectName"),
+                card.get("vendorCode"),
                 card.get("brand"),
                 card.get("title"),
                 card.get("description"),
-                length_cm,
-                width_cm,
-                height_cm,
-                volume_liters,
-                len(photos),
-                has_video,
-                json.dumps(card.get("characteristics") or [], ensure_ascii=False),
-                json.dumps(card.get("tags") or [], ensure_ascii=False),
-                json.dumps(card.get("sizes") or [], ensure_ascii=False),
+                card.get("needKiz"),
+                json.dumps(card.get("photos"), ensure_ascii=False, default=str)
+                if card.get("photos") is not None
+                else None,
+                card.get("video"),
+                json.dumps(card.get("dimensions"), ensure_ascii=False, default=str)
+                if card.get("dimensions") is not None
+                else None,
+                json.dumps(card.get("characteristics"), ensure_ascii=False, default=str)
+                if card.get("characteristics") is not None
+                else None,
+                json.dumps(card.get("sizes"), ensure_ascii=False, default=str)
+                if card.get("sizes") is not None
+                else None,
+                json.dumps(card.get("tags"), ensure_ascii=False, default=str)
+                if card.get("tags") is not None
+                else None,
                 card.get("createdAt"),
                 card.get("updatedAt"),
                 json.dumps(card, ensure_ascii=False, default=str),
@@ -459,31 +428,29 @@ def load_raw_content_cards() -> int:
                 cursor,
                 """
                 INSERT INTO staging.raw_content_cards (
-                    nm_id, imt_id, vendor_code, subject_id, subject_name,
-                    brand, title, description, length_cm, width_cm, height_cm,
-                    volume_liters, photos_count, has_video, characteristics,
-                    tags, sizes, created_at_wb, updated_at_wb, raw_payload,
-                    _row_hash
+                    nm_id, imt_id, nm_uuid, subject_id, subject_name,
+                    vendor_code, brand, title, description, need_kiz, photos,
+                    video, dimensions, characteristics, sizes, tags, created_at,
+                    updated_at, raw_payload, _row_hash
                 ) VALUES %s
                 ON CONFLICT (nm_id) DO UPDATE SET
                     imt_id = EXCLUDED.imt_id,
-                    vendor_code = EXCLUDED.vendor_code,
+                    nm_uuid = EXCLUDED.nm_uuid,
                     subject_id = EXCLUDED.subject_id,
                     subject_name = EXCLUDED.subject_name,
+                    vendor_code = EXCLUDED.vendor_code,
                     brand = EXCLUDED.brand,
                     title = EXCLUDED.title,
                     description = EXCLUDED.description,
-                    length_cm = EXCLUDED.length_cm,
-                    width_cm = EXCLUDED.width_cm,
-                    height_cm = EXCLUDED.height_cm,
-                    volume_liters = EXCLUDED.volume_liters,
-                    photos_count = EXCLUDED.photos_count,
-                    has_video = EXCLUDED.has_video,
+                    need_kiz = EXCLUDED.need_kiz,
+                    photos = EXCLUDED.photos,
+                    video = EXCLUDED.video,
+                    dimensions = EXCLUDED.dimensions,
                     characteristics = EXCLUDED.characteristics,
-                    tags = EXCLUDED.tags,
                     sizes = EXCLUDED.sizes,
-                    created_at_wb = EXCLUDED.created_at_wb,
-                    updated_at_wb = EXCLUDED.updated_at_wb,
+                    tags = EXCLUDED.tags,
+                    created_at = EXCLUDED.created_at,
+                    updated_at = EXCLUDED.updated_at,
                     raw_payload = EXCLUDED.raw_payload,
                     _row_hash = EXCLUDED._row_hash,
                     _loaded_at = CURRENT_TIMESTAMP
@@ -563,29 +530,46 @@ def load_raw_feedbacks(take: int = 100) -> int:
 
     rows = []
     for feedback_id, feedback in feedbacks_by_id.items():
-        product = feedback.get("productDetails") or {}
-        answer = feedback.get("answer") or {}
         rows.append(
             (
                 feedback_id,
-                feedback.get("nmId") or feedback.get("nmID") or product.get("nmId") or product.get("nmID"),
-                feedback.get("imtId") or feedback.get("imtID") or product.get("imtId") or product.get("imtID"),
-                feedback.get("supplierArticle") or product.get("supplierArticle"),
-                feedback.get("subjectName") or product.get("subjectName"),
-                feedback.get("brandName") or feedback.get("brand") or product.get("brandName"),
-                feedback.get("productName") or product.get("productName"),
-                feedback.get("userName"),
-                feedback.get("productValuation"),
                 feedback.get("text"),
                 feedback.get("pros"),
                 feedback.get("cons"),
-                json.dumps(feedback.get("bables") or [], ensure_ascii=False),
-                feedback.get("wasViewed"),
-                feedback.get("isAbleReturnProductOrders"),
+                feedback.get("productValuation"),
                 feedback.get("createdDate"),
-                answer.get("text") if isinstance(answer, dict) else None,
-                answer.get("state") if isinstance(answer, dict) else None,
+                json.dumps(feedback.get("answer"), ensure_ascii=False, default=str)
+                if feedback.get("answer") is not None
+                else None,
                 feedback.get("state"),
+                json.dumps(feedback.get("productDetails"), ensure_ascii=False, default=str)
+                if feedback.get("productDetails") is not None
+                else None,
+                json.dumps(feedback.get("photoLinks"), ensure_ascii=False, default=str)
+                if feedback.get("photoLinks") is not None
+                else None,
+                json.dumps(feedback.get("video"), ensure_ascii=False, default=str)
+                if feedback.get("video") is not None
+                else None,
+                feedback.get("wasViewed"),
+                feedback.get("userName"),
+                feedback.get("matchingSize"),
+                feedback.get("isAbleSupplierFeedbackValuation"),
+                feedback.get("supplierFeedbackValuation"),
+                feedback.get("isAbleSupplierProductValuation"),
+                feedback.get("supplierProductValuation"),
+                feedback.get("isAbleReturnProductOrders"),
+                feedback.get("returnProductOrdersDate"),
+                json.dumps(feedback.get("bables"), ensure_ascii=False, default=str)
+                if feedback.get("bables") is not None
+                else None,
+                feedback.get("lastOrderShkId"),
+                feedback.get("lastOrderCreatedAt"),
+                feedback.get("color"),
+                feedback.get("subjectId"),
+                feedback.get("subjectName"),
+                feedback.get("parentFeedbackId"),
+                feedback.get("childFeedbackId"),
                 json.dumps(feedback, ensure_ascii=False, default=str),
                 generate_row_hash(feedback),
             )
@@ -598,31 +582,45 @@ def load_raw_feedbacks(take: int = 100) -> int:
                 cursor,
                 """
                 INSERT INTO staging.raw_feedbacks (
-                    feedback_id, nm_id, imt_id, supplier_article, subject_name,
-                    brand_name, product_name, user_name, product_valuation, text,
-                    pros, cons, bables, was_viewed, is_able_return_product_orders,
-                    created_date, answer_text, answer_state, state, raw_payload,
-                    _row_hash
+                    id, text, pros, cons, product_valuation, created_date,
+                    answer, state, product_details, photo_links, video,
+                    was_viewed, user_name, matching_size,
+                    is_able_supplier_feedback_valuation,
+                    supplier_feedback_valuation,
+                    is_able_supplier_product_valuation,
+                    supplier_product_valuation, is_able_return_product_orders,
+                    return_product_orders_date, bables, last_order_shk_id,
+                    last_order_created_at, color, subject_id, subject_name,
+                    parent_feedback_id, child_feedback_id, raw_payload, _row_hash
                 ) VALUES %s
-                ON CONFLICT (feedback_id) DO UPDATE SET
-                    nm_id = EXCLUDED.nm_id,
-                    imt_id = EXCLUDED.imt_id,
-                    supplier_article = EXCLUDED.supplier_article,
-                    subject_name = EXCLUDED.subject_name,
-                    brand_name = EXCLUDED.brand_name,
-                    product_name = EXCLUDED.product_name,
-                    user_name = EXCLUDED.user_name,
-                    product_valuation = EXCLUDED.product_valuation,
+                ON CONFLICT (id) DO UPDATE SET
                     text = EXCLUDED.text,
                     pros = EXCLUDED.pros,
                     cons = EXCLUDED.cons,
-                    bables = EXCLUDED.bables,
-                    was_viewed = EXCLUDED.was_viewed,
-                    is_able_return_product_orders = EXCLUDED.is_able_return_product_orders,
+                    product_valuation = EXCLUDED.product_valuation,
                     created_date = EXCLUDED.created_date,
-                    answer_text = EXCLUDED.answer_text,
-                    answer_state = EXCLUDED.answer_state,
+                    answer = EXCLUDED.answer,
                     state = EXCLUDED.state,
+                    product_details = EXCLUDED.product_details,
+                    photo_links = EXCLUDED.photo_links,
+                    video = EXCLUDED.video,
+                    was_viewed = EXCLUDED.was_viewed,
+                    user_name = EXCLUDED.user_name,
+                    matching_size = EXCLUDED.matching_size,
+                    is_able_supplier_feedback_valuation = EXCLUDED.is_able_supplier_feedback_valuation,
+                    supplier_feedback_valuation = EXCLUDED.supplier_feedback_valuation,
+                    is_able_supplier_product_valuation = EXCLUDED.is_able_supplier_product_valuation,
+                    supplier_product_valuation = EXCLUDED.supplier_product_valuation,
+                    is_able_return_product_orders = EXCLUDED.is_able_return_product_orders,
+                    return_product_orders_date = EXCLUDED.return_product_orders_date,
+                    bables = EXCLUDED.bables,
+                    last_order_shk_id = EXCLUDED.last_order_shk_id,
+                    last_order_created_at = EXCLUDED.last_order_created_at,
+                    color = EXCLUDED.color,
+                    subject_id = EXCLUDED.subject_id,
+                    subject_name = EXCLUDED.subject_name,
+                    parent_feedback_id = EXCLUDED.parent_feedback_id,
+                    child_feedback_id = EXCLUDED.child_feedback_id,
                     raw_payload = EXCLUDED.raw_payload,
                     _row_hash = EXCLUDED._row_hash,
                     _loaded_at = CURRENT_TIMESTAMP
@@ -706,22 +704,20 @@ def load_raw_questions(take: int = 100) -> int:
 
     rows = []
     for question_id, question in questions_by_id.items():
-        product = question.get("productDetails") or {}
-        answer = question.get("answer") or {}
         rows.append(
             (
                 question_id,
-                question.get("nmId") or question.get("nmID") or product.get("nmId") or product.get("nmID"),
-                question.get("imtId") or question.get("imtID") or product.get("imtId") or product.get("imtID"),
-                question.get("supplierArticle") or product.get("supplierArticle"),
-                question.get("subjectName") or product.get("subjectName"),
-                question.get("brandName") or question.get("brand") or product.get("brandName"),
-                question.get("productName") or product.get("productName"),
                 question.get("text"),
                 question.get("createdDate"),
-                question.get("wasViewed"),
-                answer.get("text") if isinstance(answer, dict) else None,
                 question.get("state"),
+                json.dumps(question.get("answer"), ensure_ascii=False, default=str)
+                if question.get("answer") is not None
+                else None,
+                json.dumps(question.get("productDetails"), ensure_ascii=False, default=str)
+                if question.get("productDetails") is not None
+                else None,
+                question.get("wasViewed"),
+                question.get("isWarned"),
                 json.dumps(question, ensure_ascii=False, default=str),
                 generate_row_hash(question),
             )
@@ -734,22 +730,17 @@ def load_raw_questions(take: int = 100) -> int:
                 cursor,
                 """
                 INSERT INTO staging.raw_questions (
-                    question_id, nm_id, imt_id, supplier_article, subject_name,
-                    brand_name, product_name, text, created_date, was_viewed,
-                    answer_text, state, raw_payload, _row_hash
+                    id, text, created_date, state, answer, product_details,
+                    was_viewed, is_warned, raw_payload, _row_hash
                 ) VALUES %s
-                ON CONFLICT (question_id) DO UPDATE SET
-                    nm_id = EXCLUDED.nm_id,
-                    imt_id = EXCLUDED.imt_id,
-                    supplier_article = EXCLUDED.supplier_article,
-                    subject_name = EXCLUDED.subject_name,
-                    brand_name = EXCLUDED.brand_name,
-                    product_name = EXCLUDED.product_name,
+                ON CONFLICT (id) DO UPDATE SET
                     text = EXCLUDED.text,
                     created_date = EXCLUDED.created_date,
-                    was_viewed = EXCLUDED.was_viewed,
-                    answer_text = EXCLUDED.answer_text,
                     state = EXCLUDED.state,
+                    answer = EXCLUDED.answer,
+                    product_details = EXCLUDED.product_details,
+                    was_viewed = EXCLUDED.was_viewed,
+                    is_warned = EXCLUDED.is_warned,
                     raw_payload = EXCLUDED.raw_payload,
                     _row_hash = EXCLUDED._row_hash,
                     _loaded_at = CURRENT_TIMESTAMP
@@ -772,3 +763,208 @@ def load_raw_questions(take: int = 100) -> int:
         message=f"Upsert вопросов завершен: {len(rows)} строк.",
     )
     return len(rows)
+
+
+def load_raw_sales_funnel_products(period_start: str, period_end: str) -> int:
+    """Загружает сырую аналитику воронки продаж WB с пагинацией по offset."""
+    if not inspect_wb_token(WB_TOKEN_ANALYTICS, "WB_TOKEN_ANALYTICS"):
+        raise ValueError("Префлай-валидация токена аналитики провалена.")
+
+    url = "https://seller-analytics-api.wildberries.ru/api/analytics/v3/sales-funnel/products"
+    headers = {"Authorization": WB_TOKEN_ANALYTICS, "Content-Type": "application/json"}
+    limit = 1000
+    offset = 0
+    rows = []
+
+    while True:
+        payload = {
+            "selectedPeriod": {"start": period_start, "end": period_end},
+            "nmIds": [],
+            "brandNames": [],
+            "subjectIds": [],
+            "tagIds": [],
+            "skipDeletedNm": True,
+            "limit": limit,
+            "offset": offset,
+        }
+        response = safe_request(
+            "POST", url, headers=headers, json_data=payload, timeout=120
+        )
+        if response.status_code != 200:
+            raise RuntimeError(
+                f"Ошибка Sales Funnel API: HTTP {response.status_code}: {response.text}"
+            )
+
+        response_data = response.json().get("data") or {}
+        products = response_data.get("products") or []
+        if not isinstance(products, list):
+            raise RuntimeError("Некорректный формат ответа Sales Funnel API: data.products")
+
+        for item in products:
+            product = item.get("product") or {}
+            selected = (
+                (item.get("statistic") or {}).get("selected") or {}
+            )
+            stocks = product.get("stocks") or {}
+            conversions = selected.get("conversions") or {}
+            nm_id = product.get("nmId")
+            if nm_id is None:
+                raise RuntimeError("В ответе Sales Funnel API отсутствует product.nmId")
+
+            rows.append(
+                (
+                    period_start,
+                    period_end,
+                    nm_id,
+                    product.get("title"),
+                    product.get("vendorCode"),
+                    product.get("brandName"),
+                    product.get("subjectId"),
+                    product.get("subjectName"),
+                    json.dumps(product.get("tags"), ensure_ascii=False, default=str)
+                    if product.get("tags") is not None
+                    else None,
+                    product.get("productRating"),
+                    product.get("feedbackRating"),
+                    stocks.get("stocksWb"),
+                    stocks.get("stocksMp"),
+                    product.get("stocksBalanceSum"),
+                    selected.get("currency"),
+                    selected.get("openCount"),
+                    selected.get("cartCount"),
+                    selected.get("orderCount"),
+                    selected.get("orderSum"),
+                    selected.get("buyoutCount"),
+                    selected.get("buyoutSum"),
+                    selected.get("cancelCount"),
+                    selected.get("cancelSum"),
+                    selected.get("avgPrice"),
+                    selected.get("avgOrdersCountPerDay"),
+                    selected.get("shareOrderPercent"),
+                    selected.get("addToWishlist"),
+                    json.dumps(selected.get("timeToReady"), ensure_ascii=False, default=str)
+                    if selected.get("timeToReady") is not None
+                    else None,
+                    selected.get("localizationPercent"),
+                    json.dumps(selected.get("wbClub"), ensure_ascii=False, default=str)
+                    if selected.get("wbClub") is not None
+                    else None,
+                    conversions.get("addToCartPercent"),
+                    conversions.get("cartToOrderPercent"),
+                    conversions.get("buyoutPercent"),
+                    json.dumps(item, ensure_ascii=False, default=str),
+                    generate_row_hash(item),
+                )
+            )
+
+        has_next_page = response_data.get("isNextPage")
+        if has_next_page is None:
+            has_next_page = len(products) == limit
+        if not has_next_page:
+            break
+
+        offset += limit
+        time.sleep(21.0)
+
+    if not rows:
+        write_json_log(
+            "WARNING",
+            "pipeline_raw_sales_funnel_products",
+            "POST",
+            url,
+            message="Данные воронки продаж не получены.",
+        )
+        return 0
+
+    connection = get_db_connection()
+    try:
+        with connection.cursor() as cursor:
+            psycopg2.extras.execute_values(
+                cursor,
+                """
+                INSERT INTO staging.raw_sales_funnel_products (
+                    period_start, period_end, nm_id, title, vendor_code,
+                    brand_name, subject_id, subject_name, tags, product_rating,
+                    feedback_rating, stocks_wb, stocks_mp, stocks_balance_sum,
+                    currency, open_count, cart_count, order_count, order_sum,
+                    buyout_count, buyout_sum, cancel_count, cancel_sum,
+                    avg_price, avg_orders_count_per_day, share_order_percent,
+                    add_to_wishlist, time_to_ready, localization_percent,
+                    wb_club, add_to_cart_percent, cart_to_order_percent,
+                    buyout_percent, raw_payload, _row_hash
+                ) VALUES %s
+                ON CONFLICT (period_start, period_end, nm_id) DO UPDATE SET
+                    title = EXCLUDED.title,
+                    vendor_code = EXCLUDED.vendor_code,
+                    brand_name = EXCLUDED.brand_name,
+                    subject_id = EXCLUDED.subject_id,
+                    subject_name = EXCLUDED.subject_name,
+                    tags = EXCLUDED.tags,
+                    product_rating = EXCLUDED.product_rating,
+                    feedback_rating = EXCLUDED.feedback_rating,
+                    stocks_wb = EXCLUDED.stocks_wb,
+                    stocks_mp = EXCLUDED.stocks_mp,
+                    stocks_balance_sum = EXCLUDED.stocks_balance_sum,
+                    currency = EXCLUDED.currency,
+                    open_count = EXCLUDED.open_count,
+                    cart_count = EXCLUDED.cart_count,
+                    order_count = EXCLUDED.order_count,
+                    order_sum = EXCLUDED.order_sum,
+                    buyout_count = EXCLUDED.buyout_count,
+                    buyout_sum = EXCLUDED.buyout_sum,
+                    cancel_count = EXCLUDED.cancel_count,
+                    cancel_sum = EXCLUDED.cancel_sum,
+                    avg_price = EXCLUDED.avg_price,
+                    avg_orders_count_per_day = EXCLUDED.avg_orders_count_per_day,
+                    share_order_percent = EXCLUDED.share_order_percent,
+                    add_to_wishlist = EXCLUDED.add_to_wishlist,
+                    time_to_ready = EXCLUDED.time_to_ready,
+                    localization_percent = EXCLUDED.localization_percent,
+                    wb_club = EXCLUDED.wb_club,
+                    add_to_cart_percent = EXCLUDED.add_to_cart_percent,
+                    cart_to_order_percent = EXCLUDED.cart_to_order_percent,
+                    buyout_percent = EXCLUDED.buyout_percent,
+                    raw_payload = EXCLUDED.raw_payload,
+                    _row_hash = EXCLUDED._row_hash,
+                    _loaded_at = CURRENT_TIMESTAMP
+                """,
+                rows,
+                page_size=500,
+            )
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
+    write_json_log(
+        "INFO",
+        "pipeline_raw_sales_funnel_products",
+        "POST",
+        url,
+        message=f"Upsert данных воронки продаж завершен: {len(rows)} строк.",
+    )
+    return len(rows)
+
+
+def load_raw_sales_funnel_products_history_stub(enabled: bool = False) -> int:
+    """Логирует отключенную загрузку истории воронки продаж."""
+    if not enabled:
+        write_json_log(
+            "INFO",
+            "pipeline_raw_sales_funnel_products_history",
+            "POST",
+            "https://seller-analytics-api.wildberries.ru/api/analytics/v3/sales-funnel/products/history",
+            message="Загрузка истории воронки продаж отключена.",
+        )
+        return 0
+
+    write_json_log(
+        "WARNING",
+        "pipeline_raw_sales_funnel_products_history",
+        "POST",
+        "https://seller-analytics-api.wildberries.ru/api/analytics/v3/sales-funnel/products/history",
+        message="Загрузка истории воронки продаж пока не реализована.",
+    )
+    return 0

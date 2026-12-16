@@ -17,7 +17,11 @@ def init_db():
         '04_create_staging_products.sql',
         '06_create_staging_raw_financial_reports.sql',
         '07_create_staging_cost_prices.sql',
-        '08_create_raw_wb_api_tables.sql',
+        '08_create_raw_content_cards.sql',
+        '09_create_raw_feedbacks.sql',
+        '10_create_raw_questions.sql',
+        '11_create_raw_sales_funnel_products.sql',
+        '12_create_raw_sales_funnel_products_history.sql',
     ]
     core_sql_files = [
         '00_init_core_schema.sql',

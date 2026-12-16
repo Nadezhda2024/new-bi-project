@@ -18,6 +18,8 @@ from scripts.wb_client import (
     load_raw_content_cards,
     load_raw_feedbacks,
     load_raw_questions,
+    load_raw_sales_funnel_products,
+    load_raw_sales_funnel_products_history_stub,
     safe_request,
     WB_TOKEN_STAT
 )
@@ -257,6 +259,41 @@ def run_pipeline_optimized_test():
             insert_stocks_to_staging(raw_seller, "seller")
             
             time.sleep(1.0)
+
+        write_json_log(
+            "INFO",
+            pipeline_session_id,
+            "PIPELINE",
+            "RAW_SALES_FUNNEL_PRODUCTS_START",
+            message="Выгрузка аналитики воронки продаж",
+        )
+        try:
+            raw_sales_funnel_products_count = load_raw_sales_funnel_products(
+                period_start=API_DATE_FROM[:10],
+                period_end="2026-11-30",
+            )
+            write_json_log(
+                "INFO",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_SALES_FUNNEL_PRODUCTS_SUCCESS",
+                message=(
+                    "Данные воронки продаж загружены: "
+                    f"{raw_sales_funnel_products_count} строк"
+                ),
+            )
+        except Exception as e:
+            write_json_log(
+                "ERROR",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_SALES_FUNNEL_PRODUCTS_FAILED",
+                error=str(e),
+                message="Ошибка выгрузки аналитики воронки продаж",
+            )
+            raise
+
+        load_raw_sales_funnel_products_history_stub(enabled=False)
             
         load_financial_reports_from_excel(
             base_dir=os.path.join(ROOT_DIR, "data", "raw_reports")

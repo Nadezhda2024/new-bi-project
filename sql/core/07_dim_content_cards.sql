@@ -33,7 +33,7 @@ WITH latest_cards AS (
     FROM staging.raw_content_cards AS cards
     WHERE cards.nm_id IS NOT NULL
     ORDER BY cards.nm_id,
-             cards.updated_at_wb DESC NULLS LAST,
+             cards.updated_at DESC NULLS LAST,
              cards._loaded_at DESC NULLS LAST
 )
 INSERT INTO core.dim_content_cards (
@@ -64,12 +64,35 @@ SELECT
     NULLIF(TRIM(cards.brand), ''),
     NULLIF(TRIM(cards.title), ''),
     NULLIF(TRIM(cards.description), ''),
-    cards.length_cm,
-    cards.width_cm,
-    cards.height_cm,
-    cards.volume_liters,
-    cards.photos_count,
-    cards.has_video,
+    ROUND(NULLIF(cards.dimensions->>'length', '')::NUMERIC / 10.0, 2),
+    ROUND(NULLIF(cards.dimensions->>'width', '')::NUMERIC / 10.0, 2),
+    ROUND(NULLIF(cards.dimensions->>'height', '')::NUMERIC / 10.0, 2),
+    ROUND(
+        (
+            NULLIF(cards.dimensions->>'length', '')::NUMERIC
+            * NULLIF(cards.dimensions->>'width', '')::NUMERIC
+            * NULLIF(cards.dimensions->>'height', '')::NUMERIC
+        ) / 1000000.0,
+        3
+    ),
+    CASE
+        WHEN jsonb_typeof(cards.photos) = 'array'
+        THEN jsonb_array_length(cards.photos)
+        ELSE 0
+    END,
+    (
+        NULLIF(TRIM(cards.video), '') IS NOT NULL
+        OR EXISTS (
+            SELECT 1
+            FROM jsonb_array_elements(
+                CASE
+                    WHEN jsonb_typeof(cards.photos) = 'array' THEN cards.photos
+                    ELSE '[]'::JSONB
+                END
+            ) AS p
+            WHERE p->>'type' IN ('video', 'VIDEO')
+        )
+    ),
     CASE
         WHEN jsonb_typeof(cards.characteristics) = 'object'
           OR jsonb_typeof(cards.characteristics) = 'array'
@@ -80,7 +103,7 @@ SELECT
         WHEN jsonb_typeof(cards.tags) = 'array' THEN cards.tags
         ELSE '[]'::JSONB
     END,
-    cards.updated_at_wb
+    cards.updated_at
 FROM latest_cards AS cards;
 
 ALTER TABLE core.dim_content_cards OWNER TO wb_user;
