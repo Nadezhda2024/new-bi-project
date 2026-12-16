@@ -22,6 +22,10 @@ def init_db():
         '10_create_raw_questions.sql',
         '11_create_raw_sales_funnel_products.sql',
         '12_create_raw_sales_funnel_products_history.sql',
+        '13_create_raw_advert_promotion_count.sql',
+        '14_create_raw_advert_v3_adverts.sql',
+        '15_create_raw_advert_v4_fullstats.sql',
+        '16_create_raw_advert_v0_positions.sql',
     ]
     core_sql_files = [
         '00_init_core_schema.sql',

@@ -968,3 +968,403 @@ def load_raw_sales_funnel_products_history_stub(enabled: bool = False) -> int:
         message="Загрузка истории воронки продаж пока не реализована.",
     )
     return 0
+
+
+def load_raw_advert_data(date_from: str, date_to: str) -> dict:
+    """Загружает сырые данные рекламного кабинета WB в staging."""
+    if not inspect_wb_token(WB_TOKEN_STAT, "WB_TOKEN_STATISTICS"):
+        raise ValueError("Префлай-валидация токена статистики провалена.")
+
+    start_date = date.fromisoformat(date_from)
+    end_date = date.fromisoformat(date_to)
+    if start_date > end_date:
+        raise ValueError("date_from не может быть позже date_to.")
+
+    headers = {"Authorization": WB_TOKEN_STAT}
+    pipeline_id = "pipeline_raw_advert_data"
+    endpoints = {
+        "promotion_count": "https://advert-api.wildberries.ru/adv/v1/promotion/count",
+        "adverts": "https://advert-api.wildberries.ru/api/advert/v3/adverts",
+        "fullstats": "https://advert-api.wildberries.ru/api/advert/v4/fullstats",
+        "positions": "https://advert-api.wildberries.ru/api/advert/v0/positions",
+    }
+    counts = {
+        "raw_advert_promotion_count": 0,
+        "raw_advert_v3_adverts": 0,
+        "raw_advert_v4_fullstats": 0,
+        "raw_advert_v0_positions": 0,
+    }
+
+    def upsert_rows(query: str, rows: list) -> None:
+        if not rows:
+            return
+        connection = get_db_connection()
+        try:
+            with connection.cursor() as cursor:
+                psycopg2.extras.execute_values(cursor, query, rows, page_size=500)
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
+
+    def response_records(payload, key: str = None) -> list:
+        if isinstance(payload, list):
+            return payload
+        if isinstance(payload, dict):
+            records = payload.get(key) if key else None
+            if records is None:
+                records = payload.get("data")
+            if isinstance(records, list):
+                return records
+            if isinstance(records, dict) and isinstance(records.get(key or "rows"), list):
+                return records.get(key or "rows")
+        raise RuntimeError(f"Некорректный формат ответа рекламного API ({key or 'list'}).")
+
+    def api_value(record: dict, *keys, default=None):
+        for key in keys:
+            value = record.get(key)
+            if value is not None:
+                return value
+        return default
+
+    def json_value(value):
+        return json.dumps(value, ensure_ascii=False, default=str) if value is not None else None
+
+    def request_json(url: str, params: dict = None, max_retries: int = 4):
+        response = safe_request(
+            "GET",
+            url,
+            headers=headers,
+            params=params,
+            timeout=120,
+            max_retries=max_retries,
+        )
+        if response.status_code != 200:
+            raise RuntimeError(
+                f"Ошибка рекламного API: HTTP {response.status_code}: {response.text}"
+            )
+        try:
+            return response.json()
+        except ValueError as error:
+            raise RuntimeError(f"Некорректный JSON от рекламного API: {error}") from error
+
+    # Шаг A: список кампаний и их статусов.
+    promotion_payload = request_json(endpoints["promotion_count"])
+    promotion_groups = promotion_payload.get("adverts") if isinstance(promotion_payload, dict) else None
+    if not isinstance(promotion_groups, list):
+        raise RuntimeError("Некорректный формат promotion/count: отсутствует массив adverts.")
+
+    promotion_rows_by_id = {}
+    eligible_advert_ids = set()
+    active_statuses = {4, 7, 9, 11}
+    for group in promotion_groups:
+        if not isinstance(group, dict):
+            continue
+        advert_list = group.get("advert_list") or []
+        if not isinstance(advert_list, list):
+            raise RuntimeError("Некорректный формат promotion/count: advert_list должен быть массивом.")
+        for advert in advert_list:
+            if not isinstance(advert, dict) or advert.get("advertId") is None:
+                raise RuntimeError("В advert_list отсутствует advertId.")
+            advert_id = int(advert["advertId"])
+            status = group.get("status")
+            row_payload = group
+            promotion_rows_by_id[advert_id] = (
+                advert_id,
+                group.get("type"),
+                status,
+                advert.get("changeTime"),
+                json_value(row_payload),
+                generate_row_hash(row_payload),
+            )
+            if status is not None and int(status) in active_statuses:
+                eligible_advert_ids.add(advert_id)
+
+    promotion_rows = list(promotion_rows_by_id.values())
+    upsert_rows(
+        """
+        INSERT INTO staging.raw_advert_promotion_count (
+            advert_id, type, status, change_time, raw_payload, _row_hash
+        ) VALUES %s
+        ON CONFLICT (advert_id) DO UPDATE SET
+            type = EXCLUDED.type,
+            status = EXCLUDED.status,
+            change_time = EXCLUDED.change_time,
+            raw_payload = EXCLUDED.raw_payload,
+            _row_hash = EXCLUDED._row_hash,
+            _loaded_at = CURRENT_TIMESTAMP
+        """,
+        promotion_rows,
+    )
+    counts["raw_advert_promotion_count"] = len(promotion_rows)
+
+    advert_ids = sorted(eligible_advert_ids)
+    if not advert_ids:
+        write_json_log(
+            "INFO",
+            pipeline_id,
+            "GET",
+            endpoints["promotion_count"],
+            message="Нет рекламных кампаний с рабочими статусами для загрузки.",
+        )
+        return counts
+
+    id_batches = [advert_ids[index:index + 50] for index in range(0, len(advert_ids), 50)]
+
+    # Шаг Б: метаданные кампаний.
+    advert_rows_by_id = {}
+    for batch_index, batch in enumerate(id_batches):
+        payload = request_json(endpoints["adverts"], {"ids": ",".join(map(str, batch))})
+        records = response_records(payload, "adverts")
+        for advert in records:
+            if not isinstance(advert, dict):
+                raise RuntimeError("Некорректная запись в ответе advert/v3/adverts.")
+            advert_id_raw = (
+                advert.get("advertId")
+                if advert.get("advertId") is not None
+                else advert.get("id")
+            )
+            if advert_id_raw is None:
+                raise RuntimeError("В ответе advert/v3/adverts отсутствует id кампании.")
+            advert_id = int(advert_id_raw)
+            advert_rows_by_id[advert_id] = (
+                advert_id,
+                advert.get("status"),
+                api_value(advert, "paymentType", "payment_type"),
+                api_value(advert, "bidType", "bid_type"),
+                json_value(advert.get("settings")),
+                json_value(advert.get("nms")),
+                json_value(advert.get("timestamps")),
+                json_value(advert),
+                generate_row_hash(advert),
+            )
+        if batch_index < len(id_batches) - 1:
+            time.sleep(1.0)
+
+    advert_rows = list(advert_rows_by_id.values())
+    upsert_rows(
+        """
+        INSERT INTO staging.raw_advert_v3_adverts (
+            advert_id, status, payment_type, bid_type, settings, nms,
+            timestamps, raw_payload, _row_hash
+        ) VALUES %s
+        ON CONFLICT (advert_id) DO UPDATE SET
+            status = EXCLUDED.status,
+            payment_type = EXCLUDED.payment_type,
+            bid_type = EXCLUDED.bid_type,
+            settings = EXCLUDED.settings,
+            nms = EXCLUDED.nms,
+            timestamps = EXCLUDED.timestamps,
+            raw_payload = EXCLUDED.raw_payload,
+            _row_hash = EXCLUDED._row_hash,
+            _loaded_at = CURRENT_TIMESTAMP
+        """,
+        advert_rows,
+    )
+    counts["raw_advert_v3_adverts"] = len(advert_rows)
+
+    date_windows = []
+    window_start = start_date
+    while window_start <= end_date:
+        window_end = min(window_start + timedelta(days=30), end_date)
+        date_windows.append((window_start, window_end))
+        window_start = window_end + timedelta(days=1)
+
+    # Шаг В: статистика кампаний. 21 секунда между запросами держит лимит ниже 3/мин.
+    fullstats_jobs = [
+        (batch, window_start, window_end)
+        for window_start, window_end in date_windows
+        for batch in id_batches
+    ]
+    fullstats_rows_by_key = {}
+    for job_index, (batch, window_start, window_end) in enumerate(fullstats_jobs):
+        payload = request_json(
+            endpoints["fullstats"],
+            {
+                "advertIds": ",".join(map(str, batch)),
+                "beginDate": window_start.isoformat(),
+                "endDate": window_end.isoformat(),
+            },
+            max_retries=1,
+        )
+        records = response_records(payload, "rows")
+        for item in records:
+            if not isinstance(item, dict):
+                raise RuntimeError("Некорректная запись rows в advert/v4/fullstats.")
+            advert_id = api_value(item, "advertId", "advert_id")
+            nm_id = api_value(item, "nmId", "nm_id")
+            item_date = item.get("date")
+            if advert_id is None or nm_id is None or item_date is None:
+                raise RuntimeError("В строке fullstats отсутствует advertId, nmId или date.")
+            placement = api_value(item, "placement") or "unknown"
+            conversion_type = api_value(
+                item, "conversionType", "conversion_type", default="unknown"
+            ) or "unknown"
+            key = (int(advert_id), int(nm_id), str(item_date)[:10], placement, conversion_type)
+            fullstats_rows_by_key[key] = (
+                key[0],
+                key[1],
+                key[2],
+                placement,
+                conversion_type,
+                item.get("currency"),
+                item.get("views"),
+                item.get("clicks"),
+                item.get("ctr"),
+                item.get("cpc"),
+                item.get("sum"),
+                item.get("atbs"),
+                item.get("orders"),
+                item.get("cr"),
+                item.get("shks"),
+                api_value(item, "sumPrice", "sum_price"),
+                item.get("canceled"),
+                api_value(item, "avgPos", "avg_pos"),
+                json_value(item),
+                generate_row_hash(item),
+            )
+        if job_index < len(fullstats_jobs) - 1:
+            time.sleep(21.0)
+
+    fullstats_rows = list(fullstats_rows_by_key.values())
+    upsert_rows(
+        """
+        INSERT INTO staging.raw_advert_v4_fullstats (
+            advert_id, nm_id, date, placement, conversion_type, currency,
+            views, clicks, ctr, cpc, sum, atbs, orders, cr, shks, sum_price,
+            canceled, avg_pos, raw_payload, _row_hash
+        ) VALUES %s
+        ON CONFLICT (advert_id, nm_id, date, placement, conversion_type) DO UPDATE SET
+            currency = EXCLUDED.currency,
+            views = EXCLUDED.views,
+            clicks = EXCLUDED.clicks,
+            ctr = EXCLUDED.ctr,
+            cpc = EXCLUDED.cpc,
+            sum = EXCLUDED.sum,
+            atbs = EXCLUDED.atbs,
+            orders = EXCLUDED.orders,
+            cr = EXCLUDED.cr,
+            shks = EXCLUDED.shks,
+            sum_price = EXCLUDED.sum_price,
+            canceled = EXCLUDED.canceled,
+            avg_pos = EXCLUDED.avg_pos,
+            raw_payload = EXCLUDED.raw_payload,
+            _row_hash = EXCLUDED._row_hash,
+            _loaded_at = CURRENT_TIMESTAMP
+        """,
+        fullstats_rows,
+    )
+    counts["raw_advert_v4_fullstats"] = len(fullstats_rows)
+
+    # Шаг Г: позиции кампаний.
+    position_rows_by_key = {}
+
+    position_jobs = [
+        (batch, window_start, window_end)
+        for window_start, window_end in date_windows
+        for batch in id_batches
+    ]
+    for job_index, (batch, window_start, window_end) in enumerate(position_jobs):
+        position_params = {
+            "advertIds": ",".join(map(str, batch)),
+            "beginDate": window_start.isoformat(),
+            "endDate": window_end.isoformat(),
+        }
+        response = safe_request(
+            "GET",
+            endpoints["positions"],
+            headers=headers,
+            params=position_params,
+            timeout=120,
+            max_retries=4,
+        )
+        if response.status_code == 404:
+            write_json_log(
+                "WARNING",
+                pipeline_id,
+                "GET",
+                endpoints["positions"],
+                status_code=404,
+                message=(
+                    "Для кампаний/периода нет данных positions; "
+                    f"пропуск: {window_start} .. {window_end}."
+                ),
+            )
+        elif response.status_code != 200:
+            raise RuntimeError(
+                f"Ошибка advert/v0/positions: HTTP {response.status_code}: {response.text}"
+            )
+        else:
+            try:
+                positions_payload = response.json()
+            except ValueError as error:
+                raise RuntimeError(f"Некорректный JSON от advert/v0/positions: {error}") from error
+            if not positions_payload:
+                write_json_log(
+                    "WARNING",
+                    pipeline_id,
+                    "GET",
+                    endpoints["positions"],
+                    message=(
+                        "Пустой ответ positions; "
+                        f"пропуск: {window_start} .. {window_end}."
+                    ),
+                )
+            else:
+                records = response_records(positions_payload, "rows")
+                for item in records:
+                    if not isinstance(item, dict):
+                        raise RuntimeError("Некорректная запись rows в advert/v0/positions.")
+                    advert_id = item.get("advertId")
+                    nm_id = item.get("nmId")
+                    item_date = item.get("date")
+                    if advert_id is None or nm_id is None or item_date is None:
+                        raise RuntimeError(
+                            "В строке positions отсутствует advertId, nmId или date."
+                        )
+                    date_value = str(item_date)[:10]
+                    try:
+                        date.fromisoformat(date_value)
+                    except ValueError as error:
+                        raise RuntimeError(
+                            f"Некорректная date в строке positions: {item_date}"
+                        ) from error
+                    advert_id = int(advert_id)
+                    nm_id = int(nm_id)
+                    key = (date_value, advert_id, nm_id)
+                    position_rows_by_key[key] = (
+                        date_value,
+                        advert_id,
+                        nm_id,
+                        item.get("posMedian"),
+                        item.get("posNoboostMedian"),
+                        item.get("posMedianDiff"),
+                        json_value(item.get("ranges")),
+                        json_value(item),
+                        generate_row_hash(item),
+                    )
+        if job_index < len(position_jobs) - 1:
+            time.sleep(7.0)
+
+    position_rows = list(position_rows_by_key.values())
+    upsert_rows(
+        """
+        INSERT INTO staging.raw_advert_v0_positions (
+            date, advert_id, nm_id, pos_median, pos_noboost_median,
+            pos_median_diff, ranges, raw_payload, _row_hash
+        ) VALUES %s
+        ON CONFLICT (date, advert_id, nm_id) DO UPDATE SET
+            pos_median = EXCLUDED.pos_median,
+            pos_noboost_median = EXCLUDED.pos_noboost_median,
+            pos_median_diff = EXCLUDED.pos_median_diff,
+            ranges = EXCLUDED.ranges,
+            raw_payload = EXCLUDED.raw_payload,
+            _row_hash = EXCLUDED._row_hash,
+            _loaded_at = CURRENT_TIMESTAMP
+        """,
+        position_rows,
+    )
+    counts["raw_advert_v0_positions"] = len(position_rows)
+    return counts

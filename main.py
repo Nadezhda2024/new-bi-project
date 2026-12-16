@@ -20,6 +20,7 @@ from scripts.wb_client import (
     load_raw_questions,
     load_raw_sales_funnel_products,
     load_raw_sales_funnel_products_history_stub,
+    load_raw_advert_data,
     safe_request,
     WB_TOKEN_STAT
 )
@@ -290,6 +291,36 @@ def run_pipeline_optimized_test():
                 "RAW_SALES_FUNNEL_PRODUCTS_FAILED",
                 error=str(e),
                 message="Ошибка выгрузки аналитики воронки продаж",
+            )
+            raise
+
+        write_json_log(
+            "INFO",
+            pipeline_session_id,
+            "PIPELINE",
+            "RAW_ADVERT_DATA_START",
+            message="Выгрузка сырых данных рекламного кабинета",
+        )
+        try:
+            raw_advert_data_counts = load_raw_advert_data(
+                date_from=API_DATE_FROM[:10],
+                date_to="2026-11-30",
+            )
+            write_json_log(
+                "INFO",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_ADVERT_DATA_SUCCESS",
+                message=f"Сырые данные рекламного кабинета загружены: {raw_advert_data_counts}",
+            )
+        except Exception as e:
+            write_json_log(
+                "ERROR",
+                pipeline_session_id,
+                "PIPELINE",
+                "RAW_ADVERT_DATA_FAILED",
+                error=str(e),
+                message="Ошибка выгрузки сырых данных рекламного кабинета",
             )
             raise
 
