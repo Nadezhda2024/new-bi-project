@@ -23,6 +23,9 @@ CREATE TABLE mart.fct_funnel_cards (
     feedback_rating NUMERIC,
     stocks_wb INTEGER,
     stocks_mp INTEGER,
+    avg_orders_count_per_day NUMERIC,
+    days_of_stock NUMERIC(12, 2),
+    is_low_localization BOOLEAN,
     PRIMARY KEY (report_date, period_start, period_end, nm_id)
 );
 
@@ -32,7 +35,8 @@ INSERT INTO mart.fct_funnel_cards (
     report_date, period_start, period_end, nm_id, open_count, cart_count,
     order_count, order_sum, buyout_count, buyout_sum, cancel_count, cancel_sum,
     cr_to_cart, cr_to_order, cr_buyout, avg_price, add_to_wishlist,
-    localization_percent, product_rating, feedback_rating, stocks_wb, stocks_mp
+    localization_percent, product_rating, feedback_rating, stocks_wb, stocks_mp,
+    avg_orders_count_per_day, days_of_stock, is_low_localization
 )
 SELECT
     funnel.period_end,
@@ -56,5 +60,14 @@ SELECT
     funnel.product_rating,
     funnel.feedback_rating,
     funnel.stocks_wb,
-    funnel.stocks_mp
+    funnel.stocks_mp,
+    funnel.avg_orders_count_per_day,
+    ROUND(
+        (
+            COALESCE(funnel.stocks_wb, 0)
+            + COALESCE(funnel.stocks_mp, 0)
+        ) / NULLIF(funnel.avg_orders_count_per_day, 0),
+        2
+    ),
+    COALESCE(funnel.localization_percent < 70, FALSE)
 FROM core.fct_sales_funnel AS funnel;
