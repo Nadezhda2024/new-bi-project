@@ -58,7 +58,7 @@
 
 ## Структура репозитория
 
-- [ER-диаграмма витрины (модель Снежинка)](docs/mart_snowflake_schema.png)
+- [ER-диаграмма витрины (модель Снежинка)](https://github.com/Nadezhda2024/new-bi-project/blob/main/docs/mart_snowflake_schema.png)
 - [SQL сырого слоя — загрузка из API и отчетов](sql/staging/)
 - [SQL нормализованного слоя — очистка и дедупликация](sql/core/)
 - [SQL витрин — расчет метрик](sql/mart/)
