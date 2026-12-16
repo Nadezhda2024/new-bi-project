@@ -1,6 +1,4 @@
-DROP TABLE IF EXISTS staging.raw_questions CASCADE;
-
-CREATE TABLE staging.raw_questions (
+CREATE TABLE IF NOT EXISTS staging.raw_questions (
     id TEXT NOT NULL,
     text TEXT,
     created_date TIMESTAMPTZ,

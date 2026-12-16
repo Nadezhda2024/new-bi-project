@@ -1,6 +1,4 @@
-DROP TABLE IF EXISTS staging.raw_content_cards CASCADE;
-
-CREATE TABLE staging.raw_content_cards (
+CREATE TABLE IF NOT EXISTS staging.raw_content_cards (
     nm_id BIGINT NOT NULL,
     imt_id BIGINT,
     nm_uuid TEXT,

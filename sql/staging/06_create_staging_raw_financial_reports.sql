@@ -1,9 +1,7 @@
 -- Скрипт создания таблицы сырых финансовых отчетов в схеме staging
 -- Совместим с ручными Excel-отчетами (88 колонок) и актуальным WB Finance API
 
-DROP TABLE IF EXISTS staging.raw_financial_reports CASCADE;
-
-CREATE TABLE staging.raw_financial_reports (
+CREATE TABLE IF NOT EXISTS staging.raw_financial_reports (
     raw_id BIGSERIAL PRIMARY KEY,
 
     -- Шапка отчета и служебные поля (из имени файла или из WB API)

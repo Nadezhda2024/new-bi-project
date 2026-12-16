@@ -1,6 +1,4 @@
-DROP TABLE IF EXISTS staging.raw_feedbacks CASCADE;
-
-CREATE TABLE staging.raw_feedbacks (
+CREATE TABLE IF NOT EXISTS staging.raw_feedbacks (
     id TEXT NOT NULL,
     text TEXT,
     pros TEXT,

@@ -1,6 +1,4 @@
-DROP TABLE IF EXISTS staging.raw_sales_funnel_products_history CASCADE;
-
-CREATE TABLE staging.raw_sales_funnel_products_history (
+CREATE TABLE IF NOT EXISTS staging.raw_sales_funnel_products_history (
     nm_id BIGINT NOT NULL,
     date DATE NOT NULL,
     title TEXT,
