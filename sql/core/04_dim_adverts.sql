@@ -19,8 +19,8 @@ SELECT
     adverts.advert_id,
     promotions.type,
     COALESCE(adverts.status, promotions.status),
-    adverts.payment_type,
-    adverts.bid_type,
+    NULLIF(BTRIM(adverts.payment_type), ''),
+    NULLIF(BTRIM(adverts.bid_type), ''),
     adverts.settings ->> 'name',
     ARRAY(
         SELECT value::BIGINT
