@@ -18,6 +18,10 @@ WITH warehouse_names AS (
     SELECT NULLIF(BTRIM(warehouse_name), '')
     FROM core.fct_stocks
     WHERE NULLIF(BTRIM(warehouse_name), '') IS NOT NULL
+    UNION
+    SELECT NULLIF(BTRIM(warehouse_name), '')
+    FROM core.fct_stock_history_daily
+    WHERE NULLIF(BTRIM(warehouse_name), '') IS NOT NULL
 ),
 numbered_warehouses AS (
     SELECT

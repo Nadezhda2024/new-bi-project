@@ -34,6 +34,267 @@ def generate_row_hash(order_dict):
     encoded = json.dumps(order_dict, sort_keys=True).encode('utf-8')
     return hashlib.md5(encoded).hexdigest()
 
+
+def load_stock_history_from_excel():
+    """Загружает исторические остатки из строго заданного Excel-файла."""
+    file_path = (
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "stocs_histoty"
+        / "Остатки по складу за ноябрь с 02-11-2026 по 30-11-2026.xlsx"
+    )
+    if not file_path.exists():
+        raise FileNotFoundError(f"Файл исторических остатков не найден: {file_path}")
+
+    daily_headers = [
+        "Артикул продавца",
+        "Название",
+        "Артикул WB",
+        "Предмет",
+        "Бренд",
+        "Размер",
+        "Склад",
+    ]
+    metrics_headers = daily_headers + [
+        "Доступность",
+        "Заказали, шт",
+        "Заказали на сумму, ₽",
+        "Выкупили, шт",
+        "Выкупили на сумму, ₽",
+        "Процент выкупа",
+        "Заказы в среднем за ноябрь, шт",
+        "Общее среднее кол-во заказов, шт",
+        "Остатки на текущий день, шт",
+        "Стоимость остатков на текущий день, ₽",
+        "Остатки впервые зафиксированы на складе WB",
+        "Оборачиваемость текущих остатков",
+        "Оборачиваемость средних остатков",
+        "В пути к покупателю, шт",
+        "В пути от покупателя, шт",
+        "Текущая цена с учетом скидок, ₽",
+        "Время отсутствия товара на складе",
+    ]
+
+    def find_table(raw_sheet, headers):
+        for row_index in range(len(raw_sheet)):
+            values = raw_sheet.iloc[row_index, :len(headers)].tolist()
+            if values == headers:
+                return row_index
+        return None
+
+    def find_daily_table(raw_sheet):
+        for row_index in range(len(raw_sheet)):
+            values = raw_sheet.iloc[row_index, :len(daily_headers)].tolist()
+            if values != daily_headers:
+                continue
+            date_values = raw_sheet.iloc[row_index, len(daily_headers):].tolist()
+            date_values = [
+                value for value in date_values
+                if not pd.isna(value)
+            ]
+            if len(date_values) == 29 and all(
+                re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", str(value))
+                for value in date_values
+            ):
+                return row_index
+        return None
+
+    def clean_optional_text(value):
+        if pd.isna(value):
+            return None
+        text = str(value).strip()
+        return text or None
+
+    def clean_int(value):
+        if pd.isna(value) or str(value).strip() in ("", "nan", "NaT"):
+            return None
+        number = Decimal(str(value).strip().replace(" ", "").replace(",", "."))
+        if number != number.to_integral_value():
+            raise ValueError(f"Ожидалось целое число: {value!r}")
+        return int(number)
+
+    def clean_decimal(value):
+        if pd.isna(value) or str(value).strip() in ("", "nan", "NaT"):
+            return None
+        normalized = str(value).strip().replace(" ", "").replace(",", ".")
+        try:
+            return Decimal(normalized)
+        except InvalidOperation as exc:
+            raise ValueError(f"Некорректное число: {value!r}") from exc
+
+    def make_hash(table_name, values):
+        hash_payload = {
+            "table": table_name,
+            "source_filename": file_path.name,
+            "values": [str(value) if value is not None else None for value in values],
+        }
+        return generate_row_hash(hash_payload)
+
+    workbooks = pd.read_excel(file_path, sheet_name=None, header=None, dtype=object)
+    daily_header_row = None
+    metrics_header_row = None
+    daily_sheet = None
+    metrics_sheet = None
+
+    for sheet_name, raw_sheet in workbooks.items():
+        if daily_header_row is None:
+            row_index = find_daily_table(raw_sheet)
+            if row_index is not None:
+                daily_header_row = row_index
+                daily_sheet = raw_sheet
+        if metrics_header_row is None:
+            row_index = find_table(raw_sheet, metrics_headers)
+            if row_index is not None:
+                metrics_header_row = row_index
+                metrics_sheet = raw_sheet
+
+    if daily_sheet is None:
+        raise ValueError("На листах файла не найдена таблица «Остатки по дням»")
+    if metrics_sheet is None:
+        raise ValueError("На листах файла не найдена таблица «Остатки по КТ по размерам»")
+
+    daily_header = daily_sheet.iloc[daily_header_row].tolist()
+    date_columns = daily_header[len(daily_headers):]
+    if len(date_columns) != 29:
+        raise ValueError(
+            f"Ожидалось 29 колонок дат, найдено {len(date_columns)}"
+        )
+
+    daily_df = daily_sheet.iloc[daily_header_row + 1:].copy()
+    daily_df.columns = daily_header
+    daily_df = daily_df.dropna(how="all")
+
+    daily_rows = []
+    for _, source_row in daily_df.iterrows():
+        supplier_article = clean_optional_text(source_row.iloc[0])
+        title = clean_optional_text(source_row.iloc[1])
+        nm_id = clean_int(source_row.iloc[2])
+        subject_name = clean_optional_text(source_row.iloc[3])
+        brand_name = clean_optional_text(source_row.iloc[4])
+        tech_size = clean_optional_text(source_row.iloc[5])
+        warehouse_name = clean_optional_text(source_row.iloc[6])
+
+        for date_column in date_columns:
+            snapshot_date = pd.to_datetime(
+                date_column, format="%d.%m.%Y"
+            ).date()
+            quantity = clean_int(source_row.loc[date_column])
+            values = (
+                snapshot_date,
+                supplier_article,
+                title,
+                nm_id,
+                subject_name,
+                brand_name,
+                tech_size,
+                warehouse_name,
+                quantity,
+            )
+            daily_rows.append(
+                values + (file_path.name, make_hash("daily", values))
+            )
+
+    metrics_header = metrics_sheet.iloc[metrics_header_row].tolist()
+    if metrics_header != metrics_headers:
+        raise ValueError("Заголовки таблицы «Остатки по КТ по размерам» не совпадают")
+
+    metrics_df = metrics_sheet.iloc[metrics_header_row + 1:].copy()
+    metrics_df.columns = metrics_header
+    metrics_df = metrics_df.dropna(how="all")
+
+    period_start = pd.Timestamp("2026-11-02").date()
+    period_end = pd.Timestamp("2026-11-30").date()
+    metrics_rows = []
+    for _, source_row in metrics_df.iterrows():
+        values = (
+            clean_optional_text(source_row.iloc[0]),
+            clean_optional_text(source_row.iloc[1]),
+            clean_int(source_row.iloc[2]),
+            clean_optional_text(source_row.iloc[3]),
+            clean_optional_text(source_row.iloc[4]),
+            clean_optional_text(source_row.iloc[5]),
+            clean_optional_text(source_row.iloc[6]),
+            clean_optional_text(source_row.iloc[7]),
+            clean_int(source_row.iloc[8]),
+            clean_decimal(source_row.iloc[9]),
+            clean_int(source_row.iloc[10]),
+            clean_decimal(source_row.iloc[11]),
+            clean_decimal(source_row.iloc[12]),
+            clean_decimal(source_row.iloc[13]),
+            clean_decimal(source_row.iloc[14]),
+            clean_int(source_row.iloc[15]),
+            clean_decimal(source_row.iloc[16]),
+            clean_optional_text(source_row.iloc[17]),
+            clean_optional_text(source_row.iloc[18]),
+            clean_optional_text(source_row.iloc[19]),
+            clean_int(source_row.iloc[20]),
+            clean_int(source_row.iloc[21]),
+            clean_decimal(source_row.iloc[22]),
+            clean_optional_text(source_row.iloc[23]),
+        )
+        row_values = (period_start, period_end) + values
+        metrics_rows.append(
+            row_values + (file_path.name, make_hash("metrics", row_values))
+        )
+
+    if not daily_rows or not metrics_rows:
+        raise ValueError("В Excel-файле не найдено данных для загрузки")
+
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cur:
+            inserted_daily = psycopg2.extras.execute_values(
+                cur,
+                """
+                INSERT INTO staging.raw_stock_history_daily (
+                    snapshot_date, supplier_article, title, nm_id, subject_name,
+                    brand_name, tech_size, warehouse_name, quantity,
+                    source_filename, _row_hash
+                ) VALUES %s
+                ON CONFLICT (_row_hash) DO NOTHING
+                RETURNING _row_hash
+                """,
+                daily_rows,
+                page_size=500,
+                fetch=True,
+            )
+            inserted_metrics = psycopg2.extras.execute_values(
+                cur,
+                """
+                INSERT INTO staging.raw_stock_history_metrics (
+                    period_start, period_end, supplier_article, title, nm_id,
+                    subject_name, brand_name, tech_size, warehouse_name,
+                    availability, order_count, order_sum, buyout_count,
+                    buyout_sum, buyout_percent, avg_orders_count_per_day,
+                    avg_orders_count_total, quantity, stock_amount,
+                    stock_first_fixed_date, current_stock_turnover,
+                    average_stock_turnover, in_way_to_client,
+                    in_way_from_client, current_price_with_discount,
+                    stock_absence_time, source_filename, _row_hash
+                ) VALUES %s
+                ON CONFLICT (_row_hash) DO NOTHING
+                RETURNING _row_hash
+                """,
+                metrics_rows,
+                page_size=500,
+                fetch=True,
+            )
+        conn.commit()
+        log.info(
+            "Исторические остатки загружены: daily=%d (дубликатов=%d), "
+            "metrics=%d (дубликатов=%d)",
+            len(inserted_daily),
+            len(daily_rows) - len(inserted_daily),
+            len(inserted_metrics),
+            len(metrics_rows) - len(inserted_metrics),
+        )
+    except Exception as exc:
+        conn.rollback()
+        log.error("Ошибка при загрузке исторических остатков: %s", exc)
+        raise
+    finally:
+        conn.close()
+
 def insert_orders_to_staging(raw_orders):
     """Трансформирует ключи JSON в lowercase_with_underscores и делает пакетный upsert."""
     if not raw_orders:

@@ -16,8 +16,34 @@ TRUNCATE TABLE mart.fct_stocks_daily_sku CASCADE;
 
 WITH normalized_stocks AS (
     SELECT
+        history.snapshot_date,
+        sku.barcode,
+        warehouse.warehouse_id,
+        'FBO' AS model,
+        COALESCE(history.quantity, 0) AS quantity,
+        0 AS in_way_to_client,
+        0 AS in_way_from_client,
+        COALESCE(sku.current_cost_price, 0) AS current_cost_price
+    FROM core.fct_stock_history_daily AS history
+    JOIN mart.dim_sku AS sku
+        ON sku.barcode = history.barcode
+       AND sku.barcode <> 'UNKNOWN'
+    JOIN mart.dim_warehouses AS warehouse
+        ON warehouse.warehouse_name =
+            NULLIF(BTRIM(history.warehouse_name), '')
+    WHERE COALESCE(history.in_way_to_client, 0) = 0
+      AND COALESCE(history.in_way_from_client, 0) = 0
+      AND NOT EXISTS (
+          SELECT 1
+          FROM core.fct_stocks AS operational
+          WHERE operational.snapshot_date = history.snapshot_date
+      )
+
+    UNION ALL
+
+    SELECT
         stocks.snapshot_date,
-        COALESCE(sku.barcode, 'UNKNOWN') AS barcode,
+        sku.barcode,
         warehouse.warehouse_id AS warehouse_id,
         CASE LOWER(BTRIM(stocks.stock_type))
             WHEN 'wb' THEN 'FBO'
@@ -29,9 +55,10 @@ WITH normalized_stocks AS (
         COALESCE(stocks.in_way_from_client, 0) AS in_way_from_client,
         COALESCE(sku.current_cost_price, 0) AS current_cost_price
     FROM core.fct_stocks AS stocks
-    LEFT JOIN mart.dim_sku AS sku
+    JOIN mart.dim_sku AS sku
         ON sku.barcode = NULLIF(BTRIM(stocks.barcode), '')
-    LEFT JOIN mart.dim_warehouses AS warehouse
+       AND sku.barcode <> 'UNKNOWN'
+    JOIN mart.dim_warehouses AS warehouse
         ON warehouse.warehouse_name =
             NULLIF(BTRIM(stocks.warehouse_name), '')
 )

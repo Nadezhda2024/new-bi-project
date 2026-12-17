@@ -41,11 +41,13 @@ MART_SQL_FILES = [
 ]
 
 
-def init_db(mart_only=False):
+def init_db(mart_only=False, core_sql_files=None):
     sql_paths = []
     if not mart_only:
+        selected_core_sql_files = core_sql_files or CORE_SQL_FILES
         sql_paths.extend(
-            (BASE_DIR / "sql" / "core" / name, "core") for name in CORE_SQL_FILES
+            (BASE_DIR / "sql" / "core" / name, "core")
+            for name in selected_core_sql_files
         )
     sql_paths.extend(
         (BASE_DIR / "sql" / "mart" / name, "mart") for name in MART_SQL_FILES
