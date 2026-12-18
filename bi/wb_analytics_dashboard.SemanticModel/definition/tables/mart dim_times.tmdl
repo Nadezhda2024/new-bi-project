@@ -1,0 +1,40 @@
+table 'mart dim_times'
+	lineageTag: 9a19d08a-c996-4cdc-b7b1-c373f51eea46
+
+	column hour_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 34a1f512-ec7b-43f5-99f8-6a9eb8545459
+		summarizeBy: none
+		sourceColumn: hour_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_bucket
+		dataType: string
+		lineageTag: 777e82a9-6883-492d-98b4-dbd715cd4b4e
+		summarizeBy: none
+		sourceColumn: time_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_peak_hour
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a078188a-6dc0-4efc-aeb8-7b824f8cb0eb
+		summarizeBy: none
+		sourceColumn: is_peak_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_times' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "dim_times"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

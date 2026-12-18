@@ -1,0 +1,31 @@
+table 'mart dim_warehouses'
+	lineageTag: 7546caf7-5551-4806-92df-3e25e8275475
+
+	column warehouse_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ca06db4-74c9-46ca-b65f-f30a454e516a
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_name
+		dataType: string
+		lineageTag: b19a0997-9fff-46ad-8353-2c30ddb97bf1
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_warehouses' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "dim_warehouses"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,274 @@
+table 'mart fct_advert_daily_cards'
+	lineageTag: b89b813b-29a9-49ab-8704-c16d0efc5cd1
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f2e6787-22f8-4914-bcbd-5e59016ed3d8
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column advert_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 301acff2-3a46-4beb-a9af-26e9ccfec53c
+		summarizeBy: none
+		sourceColumn: advert_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nm_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 467a05c0-3632-4a70-ac48-600617ebaa73
+		summarizeBy: none
+		sourceColumn: nm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column views
+		dataType: int64
+		formatString: 0
+		lineageTag: 42401874-6557-42a9-9819-13dd671fdf68
+		summarizeBy: sum
+		sourceColumn: views
+
+		annotation SummarizationSetBy = Automatic
+
+	column clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 52d76a55-3a27-4ed9-be82-71d2e0a24009
+		summarizeBy: sum
+		sourceColumn: clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ctr
+		dataType: double
+		lineageTag: 6880423e-7fab-44ee-b2c7-5226906aa3b5
+		summarizeBy: sum
+		sourceColumn: ctr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cpc
+		dataType: double
+		lineageTag: e385d772-d132-45a6-9a8a-1b81d4de78dc
+		summarizeBy: sum
+		sourceColumn: cpc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ad_spend
+		dataType: double
+		lineageTag: 440d7df9-8b56-459c-89ee-cf5f63f3c0cc
+		summarizeBy: sum
+		sourceColumn: ad_spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column direct_atbs
+		dataType: int64
+		formatString: 0
+		lineageTag: add74fa7-a640-48b1-b5d2-2eb7900132e0
+		summarizeBy: sum
+		sourceColumn: direct_atbs
+
+		annotation SummarizationSetBy = Automatic
+
+	column multicard_atbs
+		dataType: int64
+		formatString: 0
+		lineageTag: 65dd4711-7570-42fa-b140-e33ae16b49fd
+		summarizeBy: sum
+		sourceColumn: multicard_atbs
+
+		annotation SummarizationSetBy = Automatic
+
+	column associated_atbs
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f573079-77b0-4ae6-8f40-431aebac1ca0
+		summarizeBy: sum
+		sourceColumn: associated_atbs
+
+		annotation SummarizationSetBy = Automatic
+
+	column direct_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 26bd0d88-0d78-48c9-ad69-645a050f3175
+		summarizeBy: sum
+		sourceColumn: direct_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column multicard_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: d4a6d1fa-e89f-41e1-8e7f-ce41e9a92d2e
+		summarizeBy: sum
+		sourceColumn: multicard_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column associated_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a3e96f8-efdd-43a4-a99b-5eb4b45ff506
+		summarizeBy: sum
+		sourceColumn: associated_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_attributed_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 419adc4a-790b-467a-86e9-57ceb659e707
+		summarizeBy: sum
+		sourceColumn: total_attributed_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column ad_orders_sum
+		dataType: double
+		lineageTag: b921ac07-5d95-4c26-8b3b-a362acef3234
+		summarizeBy: sum
+		sourceColumn: ad_orders_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column direct_sum_price
+		dataType: double
+		lineageTag: f62e60a4-0d03-4d0b-8fa2-d7e830ee3e93
+		summarizeBy: sum
+		sourceColumn: direct_sum_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column multicard_sum_price
+		dataType: double
+		lineageTag: b2a33da0-6815-48ad-99f7-99dd9fa2546f
+		summarizeBy: sum
+		sourceColumn: multicard_sum_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column associated_sum_price
+		dataType: double
+		lineageTag: a496e647-fcaa-4447-bf42-fa108aa22f20
+		summarizeBy: sum
+		sourceColumn: associated_sum_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pos_median
+		dataType: double
+		lineageTag: aae28f39-196b-4cd9-b232-d9efacecb8bc
+		summarizeBy: sum
+		sourceColumn: pos_median
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pos_noboost_median
+		dataType: double
+		lineageTag: 16a80fdb-d771-49be-b54a-6a9ee6aa2e04
+		summarizeBy: sum
+		sourceColumn: pos_noboost_median
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pos_lift
+		dataType: double
+		lineageTag: 6f9fb51f-793a-489a-92ec-f44a8a261215
+		summarizeBy: sum
+		sourceColumn: pos_lift
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column drr_orders_percent
+		dataType: double
+		lineageTag: 7365a32c-a7be-4103-91a1-0b53a5c1ea9a
+		summarizeBy: sum
+		sourceColumn: drr_orders_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column drr_buyout_percent
+		dataType: double
+		lineageTag: 8d3cb7ac-e40e-4ea7-8de6-85764c173eca
+		summarizeBy: sum
+		sourceColumn: drr_buyout_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column attributed_roas
+		dataType: double
+		lineageTag: 502286c8-257f-44a0-90bf-6e7f08973832
+		summarizeBy: sum
+		sourceColumn: attributed_roas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column breakeven_roas
+		dataType: double
+		lineageTag: bf1e8f0e-887e-4a31-871c-6177f89d0800
+		summarizeBy: sum
+		sourceColumn: breakeven_roas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_cpo_rub
+		dataType: double
+		lineageTag: 0b8ab6ae-672c-4a19-b12c-bbb770ef9fb3
+		summarizeBy: sum
+		sourceColumn: max_cpo_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart fct_advert_daily_cards' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "fct_advert_daily_cards"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

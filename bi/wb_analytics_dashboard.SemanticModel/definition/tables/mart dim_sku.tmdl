@@ -1,0 +1,58 @@
+table 'mart dim_sku'
+	lineageTag: 0ae174e6-6999-4270-bc02-8b8efc0c86d3
+
+	column barcode
+		dataType: string
+		lineageTag: f7c365f7-b4c6-406c-a394-352af9697021
+		summarizeBy: none
+		sourceColumn: barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column nm_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f173c575-c5ec-404f-9360-e0802043980a
+		summarizeBy: none
+		sourceColumn: nm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column chrt_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f6424c22-9ede-47dd-9651-b166de739cce
+		summarizeBy: sum
+		sourceColumn: chrt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column tech_size
+		dataType: string
+		lineageTag: 7adb98f9-e339-44a7-969f-f1bba1e25629
+		summarizeBy: none
+		sourceColumn: tech_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_cost_price
+		dataType: double
+		lineageTag: 9336cb70-2b73-4c1f-9f12-9e2637d8de89
+		summarizeBy: sum
+		sourceColumn: current_cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart dim_sku' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "dim_sku"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

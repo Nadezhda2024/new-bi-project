@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6027cf95b0da55887963",
+  "position": {
+    "x": 1623.9478851728329,
+    "y": 241.2941433157747,
+    "z": 2009,
+    "height": 243,
+    "width": 220,
+    "tabOrder": 2009
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Остаток на конец периода шт"
+                }
+              },
+              "queryRef": "_Меры.Остаток на конец периода шт",
+              "nativeQueryRef": "Остаток на конец периода шт"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

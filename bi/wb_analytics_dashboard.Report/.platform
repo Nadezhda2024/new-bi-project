@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "wb_analytics_dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8e29e127-551f-4aa6-9e39-cbfab7a7bd11"
+  }
+}

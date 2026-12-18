@@ -1,0 +1,100 @@
+table 'mart dim_date'
+	lineageTag: e001dd9f-b7ec-4d4f-a493-9404106e853a
+
+	column date_id
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3b419847-77b5-40c3-9aeb-d0c5c4449f07
+		summarizeBy: none
+		sourceColumn: date_id
+
+		variation Variation
+			isDefault
+			relationship: e71459bd-4ae8-43af-a973-8a6d5123dc7e
+			defaultHierarchy: LocalDateTable_4324652f-71d7-4abc-8d56-0933e72e8ce1.'Иерархия дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 90c7cfdc-cc0c-4f3b-bd93-98b8e43b682c
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: c89a867f-271f-4e4a-a186-670aefa7abd7
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: a6ace16a-ea6c-4e30-aa12-782cdc42c483
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 9a34ba01-365b-46e6-b376-3d7752dd0e1a
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 99ca2893-64e4-4bc6-acf5-f90504427c97
+		summarizeBy: sum
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: d5c34022-188e-4bdc-9b1a-482b23362d79
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: b1528c5d-f89a-4fec-8ccd-790da1730bba
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8f365468-3902-47c2-8e68-651813e70a0e
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_date' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "dim_date"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

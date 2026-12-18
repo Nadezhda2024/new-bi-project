@@ -1,0 +1,65 @@
+table 'mart dim_adverts'
+	lineageTag: db1d0e44-d824-47e5-8c1c-e437e2c03306
+
+	column advert_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b3c6a487-b19d-4fa9-a31d-feea0d812ca3
+		summarizeBy: none
+		sourceColumn: advert_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column advert_name
+		dataType: string
+		lineageTag: 1e349b28-5943-4c44-ae2c-4a2be292628a
+		summarizeBy: none
+		sourceColumn: advert_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column advert_type
+		dataType: int64
+		formatString: 0
+		lineageTag: 62e0f2e1-6f43-4dd4-8b66-33a48e3157a0
+		summarizeBy: none
+		sourceColumn: advert_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: int64
+		formatString: 0
+		lineageTag: e8cb0ffa-1bef-49f4-b1da-7db5d27a267a
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: 73aa5557-bdf0-4d4d-9060-802228ee89c3
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column bid_type
+		dataType: string
+		lineageTag: bde572b5-2d8e-404c-b0e3-5b4dc5b4abb6
+		summarizeBy: none
+		sourceColumn: bid_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_adverts' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "dim_adverts"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

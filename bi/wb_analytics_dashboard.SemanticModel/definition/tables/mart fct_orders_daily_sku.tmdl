@@ -1,0 +1,121 @@
+table 'mart fct_orders_daily_sku'
+	lineageTag: 6ca04b4b-fa09-471c-a7c2-5ece016d6fe2
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 32038d83-781e-4865-b15a-2404daf86ddc
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hour_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 18be0f56-97d6-4ff4-96ad-43c0f857faec
+		summarizeBy: none
+		sourceColumn: hour_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column barcode
+		dataType: string
+		lineageTag: 65ecbe3c-b6c9-4dba-aa1b-a1bd7df9ea82
+		summarizeBy: none
+		sourceColumn: barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bd1ea7af-afbd-4c2b-bf88-9e434283fb1f
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: dc4526b9-c3b5-4727-96c1-f60002c4ff8c
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: 64bc09d4-31b5-4b59-87df-103a918a16e8
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column oblast_okrug_name
+		dataType: string
+		lineageTag: 1c44b099-3083-4a4e-99d6-5c34dda9504f
+		summarizeBy: none
+		sourceColumn: oblast_okrug_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: 7471cd9c-c13e-4b62-8341-bc5b7299ae8d
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: c9345a30-606c-4b63-a947-494e29673994
+		summarizeBy: sum
+		sourceColumn: orders_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders_sum
+		dataType: double
+		lineageTag: 07abd325-89fa-4ee2-add1-6d499c960063
+		summarizeBy: sum
+		sourceColumn: orders_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cancels_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: af7a9116-c200-4dcc-a36c-fa38241b23a9
+		summarizeBy: sum
+		sourceColumn: cancels_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancels_sum
+		dataType: double
+		lineageTag: 82df70b9-3ef2-4d9a-903c-d3f35a8d15fc
+		summarizeBy: sum
+		sourceColumn: cancels_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart fct_orders_daily_sku' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "fct_orders_daily_sku"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

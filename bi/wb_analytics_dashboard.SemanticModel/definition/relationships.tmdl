@@ -1,0 +1,117 @@
+relationship e71459bd-4ae8-43af-a973-8a6d5123dc7e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'mart dim_date'.date_id
+	toColumn: LocalDateTable_4324652f-71d7-4abc-8d56-0933e72e8ce1.Date
+
+relationship ea5aa727-e865-448e-b8c0-f8c8eb271c1e
+	fromColumn: 'mart dim_sku'.nm_id
+	toColumn: 'mart dim_cards'.nm_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2579c0bb-5db4-4d87-8c8b-dbcf76d7cdc5
+	fromColumn: 'mart fct_advert_daily_cards'.advert_id
+	toColumn: 'mart dim_adverts'.advert_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5854b21c-dbf7-4e2d-94bb-6c698d8e7389
+	fromColumn: 'mart fct_advert_daily_cards'.nm_id
+	toColumn: 'mart dim_cards'.nm_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2a950cc0-160f-447c-8596-4496acdc333f
+	fromColumn: 'mart fct_advert_daily_cards'.date
+	toColumn: 'mart dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 64b419e6-e244-4df6-b4dd-99f18824105f
+	fromColumn: 'mart fct_feedbacks_daily_cards'.nm_id
+	toColumn: 'mart dim_cards'.nm_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1d938304-bbb3-4915-9ec3-acc2b2b7bbaf
+	fromColumn: 'mart fct_feedbacks_daily_cards'.date
+	toColumn: 'mart dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2faf7788-a491-4ab0-bd40-87d886561b8f
+	fromColumn: 'mart fct_funnel_cards'.nm_id
+	toColumn: 'mart dim_cards'.nm_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship cd93d862-dc3d-44dd-8a45-2d83564ec6fa
+	fromColumn: 'mart fct_funnel_cards'.report_date
+	toColumn: 'mart dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 787659df-2f63-409e-8e3a-82c35299df4c
+	fromColumn: 'mart fct_orders_daily_sku'.order_date
+	toColumn: 'mart dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship c0c27c04-c8cc-4ebb-822a-a5f8c35c1582
+	fromColumn: 'mart fct_orders_daily_sku'.barcode
+	toColumn: 'mart dim_sku'.barcode
+
+	annotation PBI_IsFromSource = FS
+
+relationship 81084458-4b15-4dfe-8cca-6429233073f8
+	fromColumn: 'mart fct_orders_daily_sku'.hour_id
+	toColumn: 'mart dim_times'.hour_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 47b9dbed-65cb-413a-8f76-cbd2d35a1589
+	fromColumn: 'mart fct_orders_daily_sku'.warehouse_id
+	toColumn: 'mart dim_warehouses'.warehouse_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0d993a4a-908c-47e8-b2ca-074357ba94c7
+	fromColumn: 'mart fct_sales_pnl_daily_sku'.sale_date
+	toColumn: 'mart dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship f6d7f201-d851-4364-8837-5632a1b5dc2f
+	fromColumn: 'mart fct_sales_pnl_daily_sku'.barcode
+	toColumn: 'mart dim_sku'.barcode
+
+	annotation PBI_IsFromSource = FS
+
+relationship bc7bcdde-f5c4-44ea-91e5-3d00b6aeed54
+	fromColumn: 'mart fct_stocks_daily_sku'.snapshot_date
+	toColumn: 'mart dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0fd9f965-b25f-4435-9764-bf63f763de79
+	fromColumn: 'mart fct_stocks_daily_sku'.barcode
+	toColumn: 'mart dim_sku'.barcode
+
+	annotation PBI_IsFromSource = FS
+
+relationship a6cf9d7c-9cf2-4957-b4e9-e10a64081a22
+	fromColumn: 'mart fct_stocks_daily_sku'.warehouse_id
+	toColumn: 'mart dim_warehouses'.warehouse_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1553552d-c601-4d78-95f5-a47056b5b6d2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'mart fct_funnel_cards'.period_end
+	toColumn: LocalDateTable_589e1074-e740-47d6-b903-2b84e5efb69c.Date
+
+relationship 492092d6-6b31-4853-96c9-b8d94ee086a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'mart fct_funnel_cards'.period_start
+	toColumn: LocalDateTable_2680cca5-d98d-4842-9062-63d20b85dee7.Date
+

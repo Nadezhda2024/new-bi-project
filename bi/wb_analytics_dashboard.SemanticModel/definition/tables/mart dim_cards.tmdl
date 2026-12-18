@@ -1,0 +1,148 @@
+table 'mart dim_cards'
+	lineageTag: d9b2122a-18ad-4173-97e5-2838f7d62faa
+
+	column nm_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 19c945e6-422d-4747-bd33-077ecb8e36d9
+		summarizeBy: none
+		sourceColumn: nm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active_card
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b4f91b39-a399-4b69-9a6e-05625f82fcd4
+		summarizeBy: none
+		sourceColumn: is_active_card
+
+		annotation SummarizationSetBy = Automatic
+
+	column imt_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 01b7adcf-a4d4-44c1-9983-e546a8ad5bfb
+		summarizeBy: sum
+		sourceColumn: imt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_code
+		dataType: string
+		lineageTag: d841d2e1-0c5d-404e-be2a-05f7ea366afd
+		summarizeBy: none
+		sourceColumn: vendor_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column subject_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 92152ac6-fb14-48cd-8a82-45493b192631
+		summarizeBy: sum
+		sourceColumn: subject_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column subject_name
+		dataType: string
+		lineageTag: ed632976-bf0e-41b9-8377-7d53611120df
+		summarizeBy: none
+		sourceColumn: subject_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 4d73414e-7220-4af8-9dfb-b70b8929a386
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: bf933236-6de6-4f76-90b5-20fd3250dc79
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column length_cm
+		dataType: double
+		lineageTag: ba5e1be3-6156-44b6-a906-52e6fb7d87f7
+		summarizeBy: sum
+		sourceColumn: length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column width_cm
+		dataType: double
+		lineageTag: 7eb68e64-dc3f-4906-8c82-4c6667e88a3c
+		summarizeBy: sum
+		sourceColumn: width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column height_cm
+		dataType: double
+		lineageTag: cc2e85a9-64ff-43fa-b70f-1fb9b03a0f5c
+		summarizeBy: sum
+		sourceColumn: height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_liters
+		dataType: double
+		lineageTag: 2ba6d0d4-b035-4268-bba2-1a62bb2cc900
+		summarizeBy: sum
+		sourceColumn: volume_liters
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column photos_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e95d265-690d-4444-bf19-4c4e88f4f605
+		summarizeBy: sum
+		sourceColumn: photos_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_video
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7eabedeb-f75e-4e67-aded-88841e1940a7
+		summarizeBy: none
+		sourceColumn: has_video
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_photo_url
+		dataType: string
+		lineageTag: c646ef83-66d2-4b12-8220-3ec2c930fe39
+		summarizeBy: none
+		sourceColumn: main_photo_url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_cards' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "dim_cards"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

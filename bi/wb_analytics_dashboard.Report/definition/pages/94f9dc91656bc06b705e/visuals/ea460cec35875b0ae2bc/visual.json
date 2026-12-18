@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ea460cec35875b0ae2bc",
+  "position": {
+    "x": 781.94431955732318,
+    "y": 242.23275116721425,
+    "z": 2006,
+    "height": 244.35759986166349,
+    "width": 767.07037869617841,
+    "tabOrder": 2006
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Остаток на начало периода шт"
+                }
+              },
+              "queryRef": "_Меры.Остаток на начало периода шт",
+              "nativeQueryRef": "Остаток на начало периода шт"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Процент выкупа воронка"
+                }
+              },
+              "queryRef": "_Меры.Средний процент выкупа воронка",
+              "nativeQueryRef": "Процент выкупа воронка"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

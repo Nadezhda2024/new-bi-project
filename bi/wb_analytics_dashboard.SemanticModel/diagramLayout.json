@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 837.70765712634682,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 149.207416,
+            "y": 952.5325338915568
+          },
+          "nodeIndex": "mart dim_adverts",
+          "nodeLineageTag": "db1d0e44-d824-47e5-8c1c-e437e2c03306",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 458.28742017664945,
+            "y": 903.15288360533054
+          },
+          "nodeIndex": "mart dim_cards",
+          "nodeLineageTag": "d9b2122a-18ad-4173-97e5-2838f7d62faa",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1028.7116174444368,
+            "y": 0
+          },
+          "nodeIndex": "mart dim_date",
+          "nodeLineageTag": "e001dd9f-b7ec-4d4f-a493-9404106e853a",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1168.9808054236564,
+            "y": 931.66968879742569
+          },
+          "nodeIndex": "mart dim_sku",
+          "nodeLineageTag": "0ae174e6-6999-4270-bc02-8b8efc0c86d3",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1500.2356152994769,
+            "y": 949.55669600000022
+          },
+          "nodeIndex": "mart dim_times",
+          "nodeLineageTag": "9a19d08a-c996-4cdc-b7b1-c373f51eea46",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 2099.3946235876656,
+            "y": 898.18964815977984
+          },
+          "nodeIndex": "mart dim_warehouses",
+          "nodeLineageTag": "7546caf7-5551-4806-92df-3e25e8275475",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 138.69998023246526,
+            "y": 463.76816115394746
+          },
+          "nodeIndex": "mart fct_advert_daily_cards",
+          "nodeLineageTag": "b89b813b-29a9-49ab-8704-c16d0efc5cd1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 831.80826798253736,
+            "y": 432.43273768933784
+          },
+          "nodeIndex": "mart fct_feedbacks_daily_cards",
+          "nodeLineageTag": "61523d9d-d998-4440-9f74-c9598cf89f2a",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 499.21803827342205,
+            "y": 438.02792232415834
+          },
+          "nodeIndex": "mart fct_funnel_cards",
+          "nodeLineageTag": "a5cde332-4c7f-413c-ba04-add6a55134cb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1499.6978268218684,
+            "y": 401.514897352126
+          },
+          "nodeIndex": "mart fct_orders_daily_sku",
+          "nodeLineageTag": "6ca04b4b-fa09-471c-a7c2-5ece016d6fe2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1184.4415006614677,
+            "y": 416.03082408404293
+          },
+          "nodeIndex": "mart fct_sales_pnl_daily_sku",
+          "nodeLineageTag": "93357bae-2a13-4f9c-a50e-26b3cfbc61c4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1917.784060984075,
+            "y": 407.59806480271845
+          },
+          "nodeIndex": "mart fct_stocks_daily_sku",
+          "nodeLineageTag": "aea6bbe4-4ddd-4a93-b492-fb5f0280c62b",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1692.2360496375534,
+            "y": 0
+          },
+          "nodeIndex": "_Меры",
+          "nodeLineageTag": "f1dc2e7c-f344-4b51-91b7-d94e8f0ceee0",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 13
+        }
+      ],
+      "name": "Все таблицы",
+      "zoomValue": 70.955543900968834,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Все таблицы",
+  "defaultDiagram": "Все таблицы"
+}

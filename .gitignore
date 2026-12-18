@@ -5,3 +5,6 @@ scripts/.env
 *.pyc
 *.xlsx
 export_fastboard/
+**/.pbi/
+*.abf
+*.pbix

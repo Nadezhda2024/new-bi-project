@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "eb41c3b6d99927e6932b",
+  "displayName": "Детализация товара",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "643f4bf1e6e4335124a6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mart dim_cards"
+              }
+            },
+            "Property": "nm_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "fa45d2e13b85a4d53ab0",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "7791b62baad0cc9a041c",
+        "boundFilter": "643f4bf1e6e4335124a6",
+        "asAggregation": false,
+        "qnaSingleSelectRequired": false,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mart dim_cards"
+              }
+            },
+            "Property": "nm_id"
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode"
+}

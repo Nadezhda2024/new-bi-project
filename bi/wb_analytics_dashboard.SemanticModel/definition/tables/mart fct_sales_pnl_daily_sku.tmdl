@@ -1,0 +1,141 @@
+table 'mart fct_sales_pnl_daily_sku'
+	lineageTag: 93357bae-2a13-4f9c-a50e-26b3cfbc61c4
+
+	column sale_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2cbc13d5-0592-4107-b1ee-d2ed06e84ab0
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column barcode
+		dataType: string
+		lineageTag: 9463ae7d-4c72-4265-9443-7febe130639e
+		summarizeBy: none
+		sourceColumn: barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column buyout_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: e4478274-7705-4e15-98b9-29362a368b8e
+		summarizeBy: sum
+		sourceColumn: buyout_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: b6a18834-9f53-48f4-961b-33902e918657
+		summarizeBy: sum
+		sourceColumn: return_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_revenue
+		dataType: double
+		lineageTag: 2c33975c-231e-45b2-a434-fb8b19a80868
+		summarizeBy: sum
+		sourceColumn: net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cogs_rub
+		dataType: double
+		lineageTag: f56bf2e5-773d-49a6-802e-9063ad334c1c
+		summarizeBy: sum
+		sourceColumn: cogs_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column commission_rub
+		dataType: double
+		lineageTag: c1c82212-7a68-4788-a602-d3096bbbfb2a
+		summarizeBy: sum
+		sourceColumn: commission_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column logistics_rub
+		dataType: double
+		lineageTag: 83b3a1ee-06a1-4900-bb7c-005c656741a2
+		summarizeBy: sum
+		sourceColumn: logistics_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column storage_rub
+		dataType: double
+		lineageTag: 1fb9e1da-ce8b-429f-9bf5-f63a816caf24
+		summarizeBy: sum
+		sourceColumn: storage_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column penalty_rub
+		dataType: double
+		lineageTag: 77034660-dacd-4f1e-a7b9-366b6ab7ba92
+		summarizeBy: sum
+		sourceColumn: penalty_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column acceptance_rub
+		dataType: double
+		lineageTag: 77d0d92e-a45f-4d50-84f7-21ea775bfc26
+		summarizeBy: sum
+		sourceColumn: acceptance_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column marginal_profit
+		dataType: double
+		lineageTag: 426cc860-9006-44c1-868a-5d99d9e18caa
+		summarizeBy: sum
+		sourceColumn: marginal_profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margin_percent
+		dataType: double
+		lineageTag: 4e4d65d5-8917-446b-97ba-c8be5423aba7
+		summarizeBy: sum
+		sourceColumn: margin_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart fct_sales_pnl_daily_sku' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "fct_sales_pnl_daily_sku"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

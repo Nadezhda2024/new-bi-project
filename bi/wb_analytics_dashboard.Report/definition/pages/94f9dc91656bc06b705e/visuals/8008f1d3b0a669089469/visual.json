@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "8008f1d3b0a669089469",
+  "position": {
+    "x": 318.14901420237771,
+    "y": 294.33037142786816,
+    "z": 2003,
+    "height": 243,
+    "width": 220,
+    "tabOrder": 2003
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "CR из корзины в заказ"
+                }
+              },
+              "queryRef": "_Меры.CR из корзины в заказ",
+              "nativeQueryRef": "CR из корзины в заказ"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

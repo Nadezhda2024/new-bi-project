@@ -1,0 +1,89 @@
+table 'mart fct_feedbacks_daily_cards'
+	lineageTag: 61523d9d-d998-4440-9f74-c9598cf89f2a
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d3bfc419-3aae-424d-89c4-07d393e44714
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nm_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ceeb9e13-7ba7-4bc4-8d0e-bf113d8efcac
+		summarizeBy: none
+		sourceColumn: nm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column feedbacks_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d614fb3-63c6-4466-864f-42d22a7f290b
+		summarizeBy: sum
+		sourceColumn: feedbacks_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_valuation
+		dataType: double
+		lineageTag: df6c2029-f7ce-47ec-8798-9ab2350ea30e
+		summarizeBy: sum
+		sourceColumn: avg_valuation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column negative_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 79050cea-375d-4769-ae22-50f70cc79a9c
+		summarizeBy: sum
+		sourceColumn: negative_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column answered_feedbacks_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 73d41a77-6b49-4548-aa75-31e79dbf38cb
+		summarizeBy: sum
+		sourceColumn: answered_feedbacks_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column questions_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e95800ca-5116-4d0b-816b-0de86ec8d5d3
+		summarizeBy: sum
+		sourceColumn: questions_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column answered_questions_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b755dac-0bf3-47c5-afdb-86e82276f694
+		summarizeBy: sum
+		sourceColumn: answered_questions_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart fct_feedbacks_daily_cards' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "fct_feedbacks_daily_cards"]}[Data]
+				in
+				  #"Переходы 1"
+
+	annotation PBI_ResultType = Table
+

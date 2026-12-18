@@ -1,0 +1,37 @@
+model Model
+	culture: ru-RU
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ru-RU
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["mart dim_adverts","mart dim_cards","mart dim_date","mart dim_sku","mart dim_times","mart dim_warehouses","mart fct_advert_daily_cards","mart fct_feedbacks_daily_cards","mart fct_funnel_cards","mart fct_orders_daily_sku","mart fct_sales_pnl_daily_sku","mart fct_stocks_daily_sku","_Меры"]
+
+annotation PBI_RemovedChildren = [{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"a5cde332-4c7f-413c-ba04-add6a55134cb","fromColumnLocalLineageTag":"0beccd9c-aba2-4d35-a198-057ba869a2c4","toTableLocalLineageTag":"e001dd9f-b7ec-4d4f-a493-9404106e853a","toColumnLocalLineageTag":"3b419847-77b5-40c3-9aeb-d0c5c4449f07"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"a5cde332-4c7f-413c-ba04-add6a55134cb","fromColumnLocalLineageTag":"db09cfb5-3dc7-4611-9462-7440b00883bb","toTableLocalLineageTag":"e001dd9f-b7ec-4d4f-a493-9404106e853a","toColumnLocalLineageTag":"3b419847-77b5-40c3-9aeb-d0c5c4449f07"}},"objectType":"Relationship"}]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'mart dim_adverts'
+ref table 'mart dim_cards'
+ref table 'mart dim_date'
+ref table DateTableTemplate_11ab5d22-1779-4f74-8f1d-c3babfdeb694
+ref table LocalDateTable_4324652f-71d7-4abc-8d56-0933e72e8ce1
+ref table 'mart dim_sku'
+ref table 'mart dim_times'
+ref table 'mart dim_warehouses'
+ref table 'mart fct_advert_daily_cards'
+ref table 'mart fct_feedbacks_daily_cards'
+ref table 'mart fct_funnel_cards'
+ref table 'mart fct_orders_daily_sku'
+ref table 'mart fct_sales_pnl_daily_sku'
+ref table 'mart fct_stocks_daily_sku'
+ref table LocalDateTable_589e1074-e740-47d6-b903-2b84e5efb69c
+ref table LocalDateTable_2680cca5-d98d-4842-9062-63d20b85dee7
+ref table _Меры
+
+ref cultureInfo ru-RU
+
