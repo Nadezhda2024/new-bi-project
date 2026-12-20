@@ -130,6 +130,7 @@ table 'mart dim_cards'
 	column main_photo_url
 		dataType: string
 		lineageTag: c646ef83-66d2-4b12-8220-3ec2c930fe39
+		dataCategory: ImageUrl
 		summarizeBy: none
 		sourceColumn: main_photo_url
 
