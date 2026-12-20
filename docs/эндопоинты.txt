@@ -3,3 +3,21 @@
 Товары https://content-api.wildberries.ru/content/v2/get/cards/list
 глубокая аналития остатков https://seller-analytics-api.wildberries.ru/api/analytics/v1/stocks-report/wb-warehouses
 Остатки https://seller-analytics-api.wildberries.ru/api/analytics/v1/stocks-report/seller-warehouses
+
+1. Товары и баркоды (аналог WB Content):
+	• POST /v3/product/list — список всех product_id и offer_id.
+	• POST /v3/product/info/list — детальная инфо по карточкам, ценам, категориям, фото и баркодам.
+2. Заказы и выкупы (аналог WB Orders и Sales):
+	• POST /v2/posting/fbo/list — отправления со склада Ozon (FBO).
+	• POST /v3/posting/fbs/list — отправления со склада продавца (FBS).
+	• Статус delivered в этих таблицах сразу даёт факт выкупа без отдельного эндпоинта продаж.
+3. Остатки по складам (аналог WB Stocks):
+	• POST /v2/analytics/stock_on_warehouses — остатки по конкретным складам FBO и товарам в пути.
+4. Финансовые отчёты и начисления (аналог WB Financial Reports, на Ozon отдаётся по API без Excel):
+	• POST /v3/finance/transaction/list — детальный список всех операций (продажи, возвраты, логистика, комиссия, хранение, эквайринг и удержания с разбивкой по SKU).
+5. Воронка продаж (аналог WB Sales Funnel):
+	• POST /v1/analytics/data — метрики по дням и товарам (просмотры карточки, добавления в корзину, заказы, выкупы и отмены).
+6. Рекламный кабинет (Ozon Performance API):
+	• POST /api/client/token — получение временного Bearer-токена по Client ID и Client Secret.
+	• GET /api/client/campaign — список рекламных кампаний и их статусов.
+	• POST /api/client/statistics — заказ и скачивание дневной статистики по кампаниям и SKU (показы, клики, в корзину, заказы, расход).
