@@ -5,6 +5,7 @@ import math
 import os
 import re
 from decimal import Decimal, InvalidOperation
+from datetime import datetime
 from pathlib import Path
 
 import psycopg2
@@ -1027,5 +1028,572 @@ def load_cost_prices_from_google_sheet():
         log.error("Ошибка при загрузке себестоимости из Google Sheets: %s", exc)
         raise
     finally:
+        if conn is not None:
+            conn.close()
+
+
+def _ozon_int(value):
+    if value is None or value == "":
+        return None
+    return int(value)
+
+
+def _ozon_decimal(value):
+    if value is None or value == "":
+        return None
+    if isinstance(value, dict):
+        value = value.get("amount")
+    return Decimal(str(value))
+
+
+def _ozon_date(value):
+    if value is None or value == "":
+        return None
+    return datetime.fromisoformat(str(value).replace("Z", "+00:00")).date()
+
+
+def _ozon_datetime(value):
+    if value is None or value == "":
+        return None
+    return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+
+
+def _ozon_amount(value):
+    if isinstance(value, dict):
+        return value.get("amount")
+    return value
+
+
+def _ozon_currency(value):
+    return value.get("currency") if isinstance(value, dict) else None
+
+
+def _upsert_ozon_rows(
+    cursor,
+    table_name,
+    columns,
+    conflict_columns,
+    rows,
+):
+    if not rows:
+        return 0
+    update_columns = [
+        column
+        for column in columns
+        if column not in conflict_columns
+        and column not in {"raw_payload", "_row_hash"}
+    ]
+    update_sql = ", ".join(
+        f"{column} = EXCLUDED.{column}" for column in update_columns
+    )
+    update_sql += ", _loaded_at = CURRENT_TIMESTAMP"
+    conflict_sql = ", ".join(conflict_columns)
+    full_table_name = f"staging.{table_name}"
+    psycopg2.extras.execute_values(
+        cursor,
+        f"""
+        INSERT INTO {full_table_name} ({", ".join(columns)})
+        VALUES %s
+        ON CONFLICT ({conflict_sql}) DO UPDATE SET
+            {update_sql}
+        WHERE EXCLUDED._row_hash IS DISTINCT FROM
+            {full_table_name}._row_hash
+        """,
+        rows,
+        page_size=500,
+    )
+    return len(rows)
+
+
+def _ozon_row(raw_payload):
+    return (
+        psycopg2.extras.Json(raw_payload),
+        generate_row_hash(raw_payload),
+    )
+
+
+def _ozon_posting_rows(postings):
+    rows = []
+    for posting in postings:
+        for product in posting.get("products", []):
+            raw_payload = posting
+            rows.append(
+                (
+                    posting.get("posting_number"),
+                    _ozon_int(posting.get("order_id")),
+                    posting.get("status"),
+                    _ozon_datetime(posting.get("created_at")),
+                    _ozon_datetime(posting.get("in_process_at")),
+                    _ozon_int(product.get("sku")),
+                    product.get("offer_id"),
+                    product.get("name"),
+                    _ozon_int(product.get("quantity")),
+                    _ozon_decimal(product.get("price")),
+                    _ozon_decimal(product.get("payout")),
+                    _ozon_decimal(product.get("commission_amount")),
+                    _ozon_int(posting.get("warehouse_id")),
+                    posting.get("warehouse_name"),
+                    posting.get("cluster_from"),
+                    posting.get("cluster_to"),
+                    *_ozon_row(raw_payload),
+                )
+            )
+    return rows
+
+
+def _ozon_accrual_by_day_rows(accruals):
+    rows = []
+    for accrual in accruals:
+        common = (
+            _ozon_int(accrual.get("accrual_id")),
+            _ozon_date(accrual.get("date")),
+            accrual.get("unit_number"),
+            accrual.get("accrued_category"),
+            (
+                accrual.get("posting", {}).get("posting_number")
+                if isinstance(accrual.get("posting"), dict)
+                else None
+            ),
+            _ozon_decimal(accrual.get("total_amount")),
+            _ozon_currency(accrual.get("total_amount")),
+        )
+        raw_payload = accrual
+        nested_rows = []
+
+        item_fees = accrual.get("item_fees") or {}
+        for item_index, item_fee in enumerate(item_fees.get("fees", [])):
+            sku = item_fee.get("sku")
+            quantity = item_fee.get("quantity")
+            for fee_index, fee in enumerate(item_fee.get("fees", [])):
+                nested_rows.append(
+                    (
+                        f"item:{item_index}:{fee_index}",
+                        "item",
+                        fee_index,
+                        _ozon_int(fee.get("type_id")),
+                        _ozon_int(sku),
+                        _ozon_int(quantity),
+                        _ozon_decimal(fee.get("accrued")),
+                        _ozon_currency(fee.get("accrued")),
+                    )
+                )
+
+        non_item_fee = accrual.get("non_item_fee")
+        if isinstance(non_item_fee, dict):
+            nested_rows.append(
+                (
+                    "non_item:0",
+                    "non_item",
+                    0,
+                    _ozon_int(non_item_fee.get("type_id")),
+                    None,
+                    None,
+                    _ozon_decimal(non_item_fee.get("accrued")),
+                    _ozon_currency(non_item_fee.get("accrued")),
+                )
+            )
+
+        container_fees = accrual.get("container_fees")
+        container_list = (
+            container_fees.get("fees", [])
+            if isinstance(container_fees, dict)
+            else container_fees if isinstance(container_fees, list) else []
+        )
+        for fee_index, fee in enumerate(container_list):
+            nested_rows.append(
+                (
+                    f"container:{fee_index}",
+                    "container",
+                    fee_index,
+                    _ozon_int(fee.get("type_id")),
+                    _ozon_int(fee.get("sku")),
+                    _ozon_int(fee.get("quantity")),
+                    _ozon_decimal(fee.get("accrued")),
+                    _ozon_currency(fee.get("accrued")),
+                )
+            )
+
+        if not nested_rows:
+            nested_rows.append(
+                ("record:0", "record", 0, None, None, None, None, None)
+            )
+
+        raw_json, row_hash = _ozon_row(raw_payload)
+        for nested_row in nested_rows:
+            rows.append(
+                (
+                    common[0],
+                    nested_row[0],
+                    nested_row[1],
+                    nested_row[2],
+                    common[1],
+                    common[2],
+                    common[3],
+                    common[4],
+                    nested_row[3],
+                    nested_row[4],
+                    nested_row[5],
+                    nested_row[6],
+                    nested_row[7],
+                    common[5],
+                    common[6],
+                    raw_json,
+                    row_hash,
+                )
+            )
+    return rows
+
+
+def load_ozon_to_staging(date_from=None, date_to=None):
+    """Загружает данные Ozon в staging с пакетным идемпотентным upsert."""
+    from scripts.ozon_client import OzonClient
+
+    client = OzonClient()
+    conn = None
+    try:
+        data = client.fetch_all(date_from=date_from, date_to=date_to)
+        conn = get_db_connection()
+        counts = {}
+        with conn.cursor() as cursor:
+            product_rows = []
+            for item in data["products"]:
+                raw_payload = item
+                product_rows.append(
+                    (
+                        _ozon_int(item.get("id") or item.get("product_id")),
+                        item.get("offer_id"),
+                        _ozon_int(item.get("sku")),
+                        item.get("name"),
+                        _ozon_int(item.get("description_category_id")),
+                        _ozon_int(item.get("type_id")),
+                        item.get("barcodes"),
+                        _ozon_decimal(item.get("price")),
+                        _ozon_decimal(item.get("old_price")),
+                        _ozon_decimal(item.get("min_price")),
+                        item.get("vat"),
+                        item.get("is_archived"),
+                        *_ozon_row(raw_payload),
+                    )
+                )
+            counts["ozon_products"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_products",
+                [
+                    "product_id",
+                    "offer_id",
+                    "sku",
+                    "name",
+                    "description_category_id",
+                    "type_id",
+                    "barcodes",
+                    "price",
+                    "old_price",
+                    "min_price",
+                    "vat",
+                    "is_archived",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["product_id"],
+                product_rows,
+            )
+
+            posting_columns = [
+                "posting_number",
+                "order_id",
+                "status",
+                "created_at",
+                "in_process_at",
+                "sku",
+                "offer_id",
+                "name",
+                "quantity",
+                "price",
+                "payout",
+                "commission_amount",
+                "warehouse_id",
+                "warehouse_name",
+                "cluster_from",
+                "cluster_to",
+                "raw_payload",
+                "_row_hash",
+            ]
+            for kind, table_name in (
+                ("fbo", "ozon_postings_fbo"),
+                ("fbs", "ozon_postings_fbs"),
+            ):
+                counts[table_name] = _upsert_ozon_rows(
+                    cursor,
+                    table_name,
+                    posting_columns,
+                    ["posting_number", "sku"],
+                    _ozon_posting_rows(data[f"postings_{kind}"]),
+                )
+
+            stock_rows = []
+            snapshot_date = _ozon_date(data["period"]["date_to"])
+            for item in data["stocks"]:
+                raw_payload = item
+                stock_rows.append(
+                    (
+                        snapshot_date,
+                        _ozon_int(item.get("sku")),
+                        item.get("offer_id"),
+                        _ozon_int(item.get("warehouse_id")),
+                        item.get("warehouse_name"),
+                        _ozon_int(item.get("cluster_id")),
+                        item.get("cluster_name"),
+                        _ozon_int(item.get("available_stock_count")),
+                        _ozon_int(item.get("valid_stock_count")),
+                        _ozon_int(item.get("transit_stock_count")),
+                        _ozon_int(item.get("return_from_customer_stock_count")),
+                        *_ozon_row(raw_payload),
+                    )
+                )
+            counts["ozon_stocks"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_stocks",
+                [
+                    "snapshot_date",
+                    "sku",
+                    "offer_id",
+                    "warehouse_id",
+                    "warehouse_name",
+                    "cluster_id",
+                    "cluster_name",
+                    "available_stock_count",
+                    "valid_stock_count",
+                    "transit_stock_count",
+                    "return_from_customer_stock_count",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["snapshot_date", "sku", "warehouse_id"],
+                stock_rows,
+            )
+
+            accrual_type_rows = []
+            for item in data["accrual_types"]:
+                raw_payload = item
+                accrual_type_rows.append(
+                    (
+                        _ozon_int(item.get("type_id")),
+                        item.get("name"),
+                        item.get("description"),
+                        *_ozon_row(raw_payload),
+                    )
+                )
+            counts["ozon_accrual_types"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_accrual_types",
+                ["type_id", "name", "description", "raw_payload", "_row_hash"],
+                ["type_id"],
+                accrual_type_rows,
+            )
+
+            if data["accrual_postings"]:
+                accrual_posting_rows = []
+                for posting in data["accrual_postings"]:
+                    posting_number = posting.get("posting_number")
+                    for item in posting.get("accruals", []):
+                        raw_payload = item
+                        accrual_posting_rows.append(
+                            (
+                                posting_number,
+                                _ozon_date(item.get("accrual_date")),
+                                _ozon_int(item.get("type_id")),
+                                _ozon_int(item.get("sku")),
+                                _ozon_int(item.get("quantity")),
+                                _ozon_decimal(item.get("accrued")),
+                                _ozon_currency(item.get("accrued")),
+                                _ozon_decimal(item.get("seller_price")),
+                                _ozon_currency(item.get("seller_price")),
+                                *_ozon_row(raw_payload),
+                            )
+                        )
+                counts["ozon_accrual_postings"] = _upsert_ozon_rows(
+                    cursor,
+                    "ozon_accrual_postings",
+                    [
+                        "posting_number",
+                        "accrual_date",
+                        "type_id",
+                        "sku",
+                        "quantity",
+                        "accrued_amount",
+                        "accrued_currency",
+                        "seller_price",
+                        "seller_price_currency",
+                        "raw_payload",
+                        "_row_hash",
+                    ],
+                    ["posting_number", "accrual_date", "type_id", "sku"],
+                    accrual_posting_rows,
+                )
+            else:
+                counts["ozon_accrual_postings"] = 0
+
+            counts["ozon_accrual_by_day"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_accrual_by_day",
+                [
+                    "accrual_id",
+                    "fee_key",
+                    "fee_kind",
+                    "fee_index",
+                    "accrual_date",
+                    "unit_number",
+                    "accrued_category",
+                    "posting_number",
+                    "type_id",
+                    "sku",
+                    "quantity",
+                    "accrued_amount",
+                    "accrued_currency",
+                    "total_amount",
+                    "total_currency",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["accrual_id", "fee_key"],
+                _ozon_accrual_by_day_rows(data["accrual_by_day"]),
+            )
+
+            if data["funnel"]:
+                funnel_rows = []
+                for wrapped in data["funnel"]:
+                    item = wrapped["payload"]
+                    metrics_names = wrapped["metrics"]
+                    dimensions = item.get("dimensions", [])
+                    funnel_date = _ozon_date(
+                        dimensions[0].get("id") if dimensions else None
+                    )
+                    sku = _ozon_int(
+                        dimensions[1].get("id")
+                        if len(dimensions) > 1
+                        else None
+                    )
+                    product_name = (
+                        dimensions[1].get("name")
+                        if len(dimensions) > 1
+                        else None
+                    )
+                    metric_values = item.get("metrics", [])
+                    metric_map = dict(zip(metrics_names, metric_values))
+                    raw_payload = item
+                    funnel_rows.append(
+                        (
+                            funnel_date,
+                            sku,
+                            product_name,
+                            _ozon_int(metric_map.get("ordered_units")),
+                            *_ozon_row(raw_payload),
+                        )
+                    )
+                counts["ozon_analytics_funnel"] = _upsert_ozon_rows(
+                    cursor,
+                    "ozon_analytics_funnel",
+                    [
+                        "funnel_date",
+                        "sku",
+                        "product_name",
+                        "ordered_units",
+                        "raw_payload",
+                        "_row_hash",
+                    ],
+                    ["funnel_date", "sku"],
+                    funnel_rows,
+                )
+            else:
+                counts["ozon_analytics_funnel"] = 0
+
+            campaign_rows = []
+            for item in data["campaigns"]:
+                raw_payload = item
+                campaign_rows.append(
+                    (
+                        _ozon_int(item.get("id")),
+                        item.get("title"),
+                        item.get("state"),
+                        item.get("advObjectType"),
+                        _ozon_date(item.get("fromDate")),
+                        _ozon_date(item.get("toDate")),
+                        _ozon_decimal(item.get("dailyBudget")),
+                        _ozon_decimal(item.get("budget")),
+                        item.get("PaymentType"),
+                        _ozon_datetime(item.get("createdAt")),
+                        _ozon_datetime(item.get("updatedAt")),
+                        *_ozon_row(raw_payload),
+                    )
+                )
+            counts["ozon_advert_campaigns"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_advert_campaigns",
+                [
+                    "campaign_id",
+                    "title",
+                    "state",
+                    "adv_object_type",
+                    "from_date",
+                    "to_date",
+                    "daily_budget",
+                    "budget",
+                    "payment_type",
+                    "created_at",
+                    "updated_at",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["campaign_id"],
+                campaign_rows,
+            )
+
+            advert_rows = []
+            for item in data["advert_stats"]:
+                raw_payload = item
+                advert_rows.append(
+                    (
+                        _ozon_date(item.get("date")),
+                        _ozon_int(item.get("campaignId")),
+                        _ozon_int(item.get("sku")),
+                        _ozon_int(item.get("views")),
+                        _ozon_int(item.get("clicks")),
+                        _ozon_decimal(item.get("ctr")),
+                        _ozon_decimal(item.get("avgBid")),
+                        _ozon_decimal(item.get("moneySpent")),
+                        _ozon_int(item.get("orders")),
+                        _ozon_decimal(item.get("ordersMoney")),
+                        *_ozon_row(raw_payload),
+                    )
+                )
+            counts["ozon_advert_stats"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_advert_stats",
+                [
+                    "stat_date",
+                    "campaign_id",
+                    "sku",
+                    "views",
+                    "clicks",
+                    "ctr",
+                    "avg_bid",
+                    "money_spent",
+                    "orders",
+                    "orders_money",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["stat_date", "campaign_id", "sku"],
+                advert_rows,
+            )
+        conn.commit()
+        log.info("Ozon staging load завершён: %s", counts)
+        return counts
+    except Exception:
+        if conn is not None:
+            conn.rollback()
+        raise
+    finally:
+        client.close()
         if conn is not None:
             conn.close()

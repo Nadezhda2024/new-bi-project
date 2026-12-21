@@ -1,1 +1,21 @@
-CREATE TABLE IF NOT EXISTS staging.ozon_accrual_by_day (accrual_id BIGINT PRIMARY KEY, accrual_date DATE, unit_number TEXT, accrued_category TEXT, type_id INT, sku BIGINT, quantity INT, total_amount NUMERIC, currency TEXT, raw_payload JSONB NOT NULL, _row_hash TEXT NOT NULL, _loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS staging.ozon_accrual_by_day (
+    accrual_id BIGINT,
+    fee_key TEXT,
+    fee_kind TEXT,
+    fee_index INT,
+    accrual_date DATE,
+    unit_number TEXT,
+    accrued_category TEXT,
+    posting_number TEXT,
+    type_id INT,
+    sku BIGINT,
+    quantity INT,
+    accrued_amount NUMERIC,
+    accrued_currency TEXT,
+    total_amount NUMERIC,
+    total_currency TEXT,
+    raw_payload JSONB NOT NULL,
+    _row_hash TEXT NOT NULL,
+    _loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (accrual_id, fee_key)
+);
