@@ -9,15 +9,18 @@ if ROOT_DIR in sys.path:
 sys.path.insert(0, ROOT_DIR)
 
 from main import run_pipeline_optimized_test
+from scripts.db_init import init_db
 from scripts.db_loader import load_ozon_to_staging
 
 
 def run_wb_pipeline():
     run_pipeline_optimized_test()
+    init_db(wb_only=True)
 
 
 def run_ozon_pipeline():
     load_ozon_to_staging()
+    init_db(ozon_only=True)
 
 
 def parse_args():

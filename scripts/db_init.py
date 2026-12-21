@@ -8,37 +8,36 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(dotenv_path=BASE_DIR / "scripts" / ".env")
 
-CORE_SQL_FILES = [
-    "00_init_core_schema.sql",
-    "01_dim_cards.sql",
-    "02_dim_sku.sql",
-    "03_dim_cost_prices.sql",
-    "04_dim_adverts.sql",
-    "05_fct_orders.sql",
-    "06_fct_sales.sql",
-    "07_fct_stocks.sql",
-    "08_fct_financial_reports.sql",
-    "09_fct_feedbacks.sql",
-    "10_fct_questions.sql",
-    "11_fct_sales_funnel.sql",
-    "12_fct_advert_stats.sql",
-    "13_fct_advert_positions.sql",
-]
-MART_SQL_FILES = [
+CORE_BASE_SQL_FILES = {"00_init_core_schema.sql"}
+MART_BASE_SQL_FILES = {
     "00_init_mart_schema.sql",
     "01_dim_date.sql",
     "02_dim_times.sql",
-    "03_dim_warehouses.sql",
-    "04_dim_cards.sql",
-    "05_dim_sku.sql",
-    "06_dim_adverts.sql",
-    "07_fct_sales_pnl_daily_sku.sql",
-    "08_fct_orders_daily_sku.sql",
-    "09_fct_stocks_daily_sku.sql",
-    "10_fct_funnel_cards.sql",
-    "11_fct_advert_daily_cards.sql",
-    "12_fct_feedbacks_daily_cards.sql",
-]
+}
+
+
+def _sorted_sql_files(directory):
+    return sorted(directory.glob("*.sql"), key=lambda path: path.name)
+
+
+def _select_sql_files(directory, base_files, ozon_only, wb_only):
+    selected = [
+        path
+        for path in _sorted_sql_files(directory)
+        if path.name in base_files
+    ]
+    for path in _sorted_sql_files(directory):
+        if path.name in base_files:
+            continue
+        if "20_v_all_" in path.name:
+            selected.append(path)
+        elif ozon_only and "ozon" in path.name:
+            selected.append(path)
+        elif wb_only and "ozon" not in path.name:
+            selected.append(path)
+        elif not ozon_only and not wb_only:
+            selected.append(path)
+    return sorted(selected, key=lambda path: path.name)
 
 
 def init_db(
@@ -62,14 +61,30 @@ def init_db(
         )
     else:
         if not mart_only:
-            selected_core_sql_files = core_sql_files or CORE_SQL_FILES
+            core_directory = BASE_DIR / "sql" / "core"
+            if core_sql_files is not None:
+                selected_core_sql_files = [
+                    core_directory / name for name in core_sql_files
+                ]
+            else:
+                selected_core_sql_files = _select_sql_files(
+                    core_directory,
+                    CORE_BASE_SQL_FILES,
+                    ozon_only,
+                    wb_only,
+                )
             sql_paths.extend(
-                (BASE_DIR / "sql" / "core" / name, "core")
-                for name in selected_core_sql_files
+                (path, "core") for path in selected_core_sql_files
             )
+        mart_directory = BASE_DIR / "sql" / "mart"
+        selected_mart_sql_files = _select_sql_files(
+            mart_directory,
+            MART_BASE_SQL_FILES,
+            ozon_only,
+            wb_only,
+        )
         sql_paths.extend(
-            (BASE_DIR / "sql" / "mart" / name, "mart")
-            for name in MART_SQL_FILES
+            (path, "mart") for path in selected_mart_sql_files
         )
     missing_files = [
         str(path) for path, _schema in sql_paths if not path.is_file()
@@ -128,12 +143,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--ozon-only",
         action="store_true",
-        help="При --staging-only создать только таблицы Ozon.",
+        help="Пересобрать только контур Ozon.",
     )
     parser.add_argument(
         "--wb-only",
         action="store_true",
-        help="При --staging-only создать только таблицы Wildberries.",
+        help="Пересобрать только контур Wildberries.",
     )
     args = parser.parse_args()
     if args.ozon_only and args.wb_only:
