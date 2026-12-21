@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS staging.ozon_advert_stats (stat_date DATE, campaign_id BIGINT, sku BIGINT, views INT, clicks INT, ctr NUMERIC, avg_bid NUMERIC, money_spent NUMERIC, orders INT, orders_money NUMERIC, raw_payload JSONB NOT NULL, _row_hash TEXT NOT NULL, _loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY (stat_date, campaign_id, sku));

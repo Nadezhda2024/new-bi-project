@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS staging.ozon_postings_fbs (
+    posting_number TEXT,
+    order_id BIGINT,
+    status TEXT,
+    created_at TIMESTAMPTZ,
+    in_process_at TIMESTAMPTZ,
+    sku BIGINT,
+    offer_id TEXT,
+    name TEXT,
+    quantity INT,
+    price NUMERIC,
+    payout NUMERIC,
+    commission_amount NUMERIC,
+    warehouse_id BIGINT,
+    warehouse_name TEXT,
+    cluster_from TEXT,
+    cluster_to TEXT,
+    raw_payload JSONB NOT NULL,
+    _row_hash TEXT NOT NULL,
+    _loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (posting_number, sku)
+);

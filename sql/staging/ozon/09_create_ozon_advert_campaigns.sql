@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS staging.ozon_advert_campaigns (campaign_id BIGINT PRIMARY KEY, title TEXT, state TEXT, adv_object_type TEXT, from_date DATE, to_date DATE, daily_budget NUMERIC, budget NUMERIC, payment_type TEXT, created_at TIMESTAMPTZ, updated_at TIMESTAMPTZ, raw_payload JSONB NOT NULL, _row_hash TEXT NOT NULL, _loaded_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
