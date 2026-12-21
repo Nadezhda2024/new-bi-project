@@ -1,0 +1,95 @@
+table 'mart v_all_advert_daily'
+	lineageTag: 3c97789d-ecf2-4505-9dc8-5668f305c97b
+
+	column marketplace
+		dataType: string
+		lineageTag: fb0d8fc0-5d0b-4337-988b-761e8fbe9bf0
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column stat_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2bcb3232-97d5-47cb-9369-63817c5e4215
+		summarizeBy: none
+		sourceColumn: stat_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column campaign_id
+		dataType: int64
+		formatString: 0
+		lineageTag: afd2dc4d-94f9-4935-9b6c-58017132ff20
+		summarizeBy: sum
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_key
+		dataType: string
+		lineageTag: 214245fe-c4b1-49d5-b170-b9632033325a
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column views
+		dataType: int64
+		formatString: 0
+		lineageTag: a0c12ab0-2bf8-4e17-88fe-bd91a9e088a0
+		summarizeBy: sum
+		sourceColumn: views
+
+		annotation SummarizationSetBy = Automatic
+
+	column clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 444f19bf-3285-45d7-aa59-c916ba8f14ae
+		summarizeBy: sum
+		sourceColumn: clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ad_spend
+		dataType: double
+		lineageTag: 7c1eb2ea-8b0f-469c-9869-e3f0af23f1ab
+		summarizeBy: sum
+		sourceColumn: ad_spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ad_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 0195536a-5a5c-4f76-948c-9b0d63b184f6
+		summarizeBy: sum
+		sourceColumn: ad_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column ad_orders_sum
+		dataType: double
+		lineageTag: 16bbff61-63d3-4476-bc0b-21ab2ac79f50
+		summarizeBy: sum
+		sourceColumn: ad_orders_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart v_all_advert_daily' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "v_all_advert_daily"]}[Data]
+				in
+				  #"Переходы 1"
+

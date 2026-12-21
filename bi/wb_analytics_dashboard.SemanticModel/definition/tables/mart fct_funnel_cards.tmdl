@@ -19,11 +19,6 @@ table 'mart fct_funnel_cards'
 		summarizeBy: none
 		sourceColumn: period_start
 
-		variation Variation
-			isDefault
-			relationship: 492092d6-6b31-4853-96c9-b8d94ee086a4
-			defaultHierarchy: LocalDateTable_2680cca5-d98d-4842-9062-63d20b85dee7.'Иерархия дат'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -34,11 +29,6 @@ table 'mart fct_funnel_cards'
 		lineageTag: 0beccd9c-aba2-4d35-a198-057ba869a2c4
 		summarizeBy: none
 		sourceColumn: period_end
-
-		variation Variation
-			isDefault
-			relationship: 1553552d-c601-4d78-95f5-a47056b5b6d2
-			defaultHierarchy: LocalDateTable_589e1074-e740-47d6-b903-2b84e5efb69c.'Иерархия дат'
 
 		annotation SummarizationSetBy = Automatic
 

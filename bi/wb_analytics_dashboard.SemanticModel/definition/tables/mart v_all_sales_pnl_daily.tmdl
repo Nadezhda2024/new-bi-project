@@ -1,0 +1,151 @@
+table 'mart v_all_sales_pnl_daily'
+	lineageTag: 47111113-445e-44df-a7c9-193d2e50588b
+
+	column marketplace
+		dataType: string
+		lineageTag: 7c05672d-a5e3-4e0e-a693-1fe3cdbd619d
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 075fd81c-c6dc-44c1-affd-399da0cd40c1
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column item_key
+		dataType: string
+		lineageTag: dd29bed5-4c64-4006-bee1-d5ab1a9b3ca0
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column barcode
+		dataType: string
+		lineageTag: 994b1a84-1773-4323-b8c2-1435115cb861
+		summarizeBy: none
+		sourceColumn: barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column offer_id
+		dataType: string
+		lineageTag: b181fe38-08f5-4913-83b0-3ccd579b0ba6
+		summarizeBy: none
+		sourceColumn: offer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: b1a2fc37-09b2-46de-a2fc-a57565e5153d
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sold_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a0e92d5-7760-47f4-a96f-2a84acb1fd71
+		summarizeBy: sum
+		sourceColumn: sold_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: f3b9582e-1d6d-4307-b642-1760d4522907
+		summarizeBy: sum
+		sourceColumn: return_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_revenue
+		dataType: double
+		lineageTag: 7f5e3547-11a3-46db-baff-0a0cee27b55a
+		summarizeBy: sum
+		sourceColumn: net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cogs_rub
+		dataType: double
+		lineageTag: 2e9f0182-9157-4d9b-968d-af149e9941c7
+		summarizeBy: sum
+		sourceColumn: cogs_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column commission_rub
+		dataType: double
+		lineageTag: 425b13f3-87bb-4aaa-80e8-1d5f01db413f
+		summarizeBy: sum
+		sourceColumn: commission_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column logistics_rub
+		dataType: double
+		lineageTag: a1e4c3da-4646-463a-ac22-98e24ab7555d
+		summarizeBy: sum
+		sourceColumn: logistics_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column other_fees_rub
+		dataType: double
+		lineageTag: 311423e9-0ed6-4cc2-a722-371eb5d4b2f6
+		summarizeBy: sum
+		sourceColumn: other_fees_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column marginal_profit
+		dataType: double
+		lineageTag: 62223f8b-53a3-4387-9e23-c47fe8285d0b
+		summarizeBy: sum
+		sourceColumn: marginal_profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column margin_percent
+		dataType: double
+		lineageTag: 7dd62b33-9a45-4462-bd7a-f990de1c36bb
+		summarizeBy: sum
+		sourceColumn: margin_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart v_all_sales_pnl_daily' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "v_all_sales_pnl_daily"]}[Data]
+				in
+				  #"Переходы 1"
+

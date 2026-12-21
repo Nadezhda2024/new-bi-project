@@ -1,8 +1,3 @@
-relationship e71459bd-4ae8-43af-a973-8a6d5123dc7e
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'mart dim_date'.date_id
-	toColumn: LocalDateTable_4324652f-71d7-4abc-8d56-0933e72e8ce1.Date
-
 relationship ea5aa727-e865-448e-b8c0-f8c8eb271c1e
 	fromColumn: 'mart dim_sku'.nm_id
 	toColumn: 'mart dim_cards'.nm_id
@@ -105,13 +100,19 @@ relationship a6cf9d7c-9cf2-4957-b4e9-e10a64081a22
 
 	annotation PBI_IsFromSource = FS
 
-relationship 1553552d-c601-4d78-95f5-a47056b5b6d2
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'mart fct_funnel_cards'.period_end
-	toColumn: LocalDateTable_589e1074-e740-47d6-b903-2b84e5efb69c.Date
+relationship 0b61655b-71a2-70ff-90a5-a66e31511cc6
+	fromColumn: 'mart v_all_sales_pnl_daily'.sale_date
+	toColumn: 'mart dim_date'.date_id
 
-relationship 492092d6-6b31-4853-96c9-b8d94ee086a4
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'mart fct_funnel_cards'.period_start
-	toColumn: LocalDateTable_2680cca5-d98d-4842-9062-63d20b85dee7.Date
+relationship 97ed9dcb-230c-1c37-4d17-f1b681d8e14a
+	fromColumn: 'mart v_all_orders_daily'.order_date
+	toColumn: 'mart dim_date'.date_id
+
+relationship 192d8014-9b2a-4e6d-d728-cadfa4deb66f
+	fromColumn: 'mart v_all_stocks_daily'.snapshot_date
+	toColumn: 'mart dim_date'.date_id
+
+relationship 09bb5eae-5c69-fcbc-edbf-e308e0a91692
+	fromColumn: 'mart v_all_advert_daily'.stat_date
+	toColumn: 'mart dim_date'.date_id
 

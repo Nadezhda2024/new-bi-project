@@ -1,0 +1,104 @@
+table 'mart v_all_orders_daily'
+	lineageTag: 1852a079-a487-4ca7-bc2d-b546f0b526df
+
+	column marketplace
+		dataType: string
+		lineageTag: b8a9111a-f3cb-4c3e-9bc9-8a57cf7c5aa5
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 805ebc86-4d95-47ae-af4c-17f51f37b1b5
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivery_schema
+		dataType: string
+		lineageTag: 98e05dfe-5a3e-4d02-99a9-df3fffce4cb0
+		summarizeBy: none
+		sourceColumn: delivery_schema
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_key
+		dataType: string
+		lineageTag: 12cbb73b-a1dd-44b2-8567-8310b4b3a5dc
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 81462f16-9f9e-4d87-93cb-fafc3a2e9aab
+		summarizeBy: sum
+		sourceColumn: ordered_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_sum
+		dataType: double
+		lineageTag: 985b17fd-afa0-4fb0-9e9e-c67fb84f7f11
+		summarizeBy: sum
+		sourceColumn: ordered_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delivered_units
+		dataType: int64
+		formatString: 0
+		lineageTag: a2a5ca61-1a31-49aa-afbb-212b4aa7eead
+		summarizeBy: sum
+		sourceColumn: delivered_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_sum
+		dataType: double
+		lineageTag: e10825e2-5d23-4072-9843-cdfd7b607bc7
+		summarizeBy: sum
+		sourceColumn: delivered_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cancelled_units
+		dataType: int64
+		formatString: 0
+		lineageTag: cef922cd-15ed-483d-8979-414f36a3511f
+		summarizeBy: sum
+		sourceColumn: cancelled_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled_sum
+		dataType: double
+		lineageTag: a5e8495b-c0a7-4fff-b88c-30d899915130
+		summarizeBy: sum
+		sourceColumn: cancelled_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart v_all_orders_daily' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "v_all_orders_daily"]}[Data]
+				in
+				  #"Переходы 1"
+

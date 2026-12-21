@@ -14,6 +14,11 @@ MART_BASE_SQL_FILES = {
     "01_dim_date.sql",
     "02_dim_times.sql",
 }
+MART_COMMON_SQL_FILES = {
+    "24_dim_marketplace.sql",
+    "25_dim_delivery_schema.sql",
+    "26_dim_items.sql",
+}
 
 
 def _sorted_sql_files(directory):
@@ -29,7 +34,7 @@ def _select_sql_files(directory, base_files, ozon_only, wb_only):
     for path in _sorted_sql_files(directory):
         if path.name in base_files:
             continue
-        if "v_all_" in path.name:
+        if path.name in MART_COMMON_SQL_FILES or "v_all_" in path.name:
             selected.append(path)
         elif ozon_only and "ozon" in path.name:
             selected.append(path)

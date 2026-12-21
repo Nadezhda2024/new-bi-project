@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 837.70765712634682,
-        "y": 0
+        "x": 726.84652833396819,
+        "y": 59.411800774516131
       },
       "nodes": [
         {
@@ -62,8 +62,8 @@
         },
         {
           "location": {
-            "x": 1500.2356152994769,
-            "y": 949.55669600000022
+            "x": 1516.1796642994768,
+            "y": 970.81542800000022
           },
           "nodeIndex": "mart dim_times",
           "nodeLineageTag": "9a19d08a-c996-4cdc-b7b1-c373f51eea46",
@@ -176,10 +176,62 @@
             "width": 234
           },
           "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 2244.6946433552002,
+            "y": 453.57644180266527
+          },
+          "nodeIndex": "mart v_all_advert_daily",
+          "nodeLineageTag": "3c97789d-ecf2-4505-9dc8-5668f305c97b",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2528.6946433552002,
+            "y": 451.57644180266527
+          },
+          "nodeIndex": "mart v_all_orders_daily",
+          "nodeLineageTag": "1852a079-a487-4ca7-bc2d-b546f0b526df",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2812.6946433552002,
+            "y": 451.57644180266527
+          },
+          "nodeIndex": "mart v_all_sales_pnl_daily",
+          "nodeLineageTag": "47111113-445e-44df-a7c9-193d2e50588b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3096.6946433552002,
+            "y": 477.57644180266527
+          },
+          "nodeIndex": "mart v_all_stocks_daily",
+          "nodeLineageTag": "5db0c649-57a9-49da-9d13-b64dab828665",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Все таблицы",
-      "zoomValue": 70.955543900968834,
+      "zoomValue": 63.287087723234094,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

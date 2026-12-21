@@ -1,0 +1,75 @@
+table 'mart v_all_stocks_daily'
+	lineageTag: 5db0c649-57a9-49da-9d13-b64dab828665
+
+	column marketplace
+		dataType: string
+		lineageTag: 4b2f4069-6295-49b4-81ba-eb63eae44b5b
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bd379f17-5bd3-4436-9bcb-0d5fe72a59ae
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column warehouse_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fe2a40db-7be1-45fb-a8df-4967927bf731
+		summarizeBy: sum
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_key
+		dataType: string
+		lineageTag: 1304b7af-e181-45d6-8b90-eaaf6538554e
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column available_stock
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e621568-65ce-46f3-94e8-796fc3d545ae
+		summarizeBy: sum
+		sourceColumn: available_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_way_to_client
+		dataType: int64
+		formatString: 0
+		lineageTag: dbf26bf1-87c5-487c-a333-ec94b88156a4
+		summarizeBy: sum
+		sourceColumn: in_way_to_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_way_from_client
+		dataType: int64
+		formatString: 0
+		lineageTag: c6512851-99ab-45b7-965f-1f89833202e4
+		summarizeBy: sum
+		sourceColumn: in_way_from_client
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart v_all_stocks_daily' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "v_all_stocks_daily"]}[Data]
+				in
+				  #"Переходы 1"
+

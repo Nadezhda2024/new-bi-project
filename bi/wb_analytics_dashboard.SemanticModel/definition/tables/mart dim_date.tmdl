@@ -8,11 +8,6 @@ table 'mart dim_date'
 		summarizeBy: none
 		sourceColumn: date_id
 
-		variation Variation
-			isDefault
-			relationship: e71459bd-4ae8-43af-a973-8a6d5123dc7e
-			defaultHierarchy: LocalDateTable_4324652f-71d7-4abc-8d56-0933e72e8ce1.'Иерархия дат'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
