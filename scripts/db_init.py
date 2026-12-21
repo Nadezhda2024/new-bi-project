@@ -29,7 +29,7 @@ def _select_sql_files(directory, base_files, ozon_only, wb_only):
     for path in _sorted_sql_files(directory):
         if path.name in base_files:
             continue
-        if "20_v_all_" in path.name:
+        if "v_all_" in path.name:
             selected.append(path)
         elif ozon_only and "ozon" in path.name:
             selected.append(path)
