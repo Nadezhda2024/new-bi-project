@@ -279,57 +279,6 @@ table _Меры
 		displayFolder: 01. Финансы и P&L
 		lineageTag: 20000001-0000-0000-0000-000000000009
 
-	measure 'Выручка к пред. периоду %' = DIVIDE([Выручка (чистая)] - CALCULATE([Выручка (чистая)], DATEADD('mart dim_date'[date_id], -DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) - 1, DAY)), CALCULATE([Выручка (чистая)], DATEADD('mart dim_date'[date_id], -DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) - 1, DAY)), 0)
-		formatString: +0.0%;-0.0%;0.0%
-		displayFolder: 01. Финансы и P&L
-		lineageTag: 128b5ba5-b3bd-4949-9533-ebd8371309a1
-
-	measure 'Маржа к пред. периоду %' = DIVIDE([Маржинальная прибыль (все)] - CALCULATE([Маржинальная прибыль (все)], DATEADD('mart dim_date'[date_id], -DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) - 1, DAY)), CALCULATE([Маржинальная прибыль (все)], DATEADD('mart dim_date'[date_id], -DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) - 1, DAY)), 0)
-		formatString: +0.0%;-0.0%;0.0%
-		displayFolder: 01. Финансы и P&L
-		lineageTag: e4afbdd5-f8f5-467d-bab1-94bfe8e38795
-
-	measure 'Маржинальность пред. период' =
-			VAR DaysCount = DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) + 1
-			RETURN
-			CALCULATE(
-				[Маржинальность %],
-				DATEADD('mart dim_date'[date_id], -DaysCount, DAY)
-			)
-		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: 01. Финансы и P&L
-		lineageTag: 20000001-0000-0000-0000-000000000099
-
-	measure 'Маржинальность к пред. периоду п.п.' = ([Маржинальность %] - [Маржинальность пред. период]) * 100
-		formatString: +0.0" п.п.";-0.0" п.п.";0.0" п.п."
-		displayFolder: 01. Финансы и P&L
-		lineageTag: 1eacfa77-dd99-4d9b-aa34-240ad2c65312
-
-	measure 'Маржа после рекламы к пред. периоду %' = DIVIDE([Маржа после рекламы (все)] - CALCULATE([Маржа после рекламы (все)], DATEADD('mart dim_date'[date_id], -DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) - 1, DAY)), CALCULATE([Маржа после рекламы (все)], DATEADD('mart dim_date'[date_id], -DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) - 1, DAY)), 0)
-		formatString: +0.0%;-0.0%;0.0%
-		displayFolder: 01. Финансы и P&L
-		lineageTag: e4b7e6d5-ce85-4464-8e1b-d0d664f0945c
-
-	measure 'Доля себестоимости %' = DIVIDE([Себестоимость (COGS)], [Выручка (чистая)], 0)
-		formatString: 0.0%
-		displayFolder: 01. Финансы и P&L
-		lineageTag: 18275c5f-7eaa-486a-a6c0-1ae271432ff5
-
-	measure 'Доля комиссии %' = DIVIDE([Комиссия площадки], [Выручка (чистая)], 0)
-		formatString: 0.0%
-		displayFolder: 01. Финансы и P&L
-		lineageTag: 33fe25a1-9e23-4049-a2ec-eac6f5ba6728
-
-	measure 'Доля логистики %' = DIVIDE([Логистика площадки], [Выручка (чистая)], 0)
-		formatString: 0.0%
-		displayFolder: 01. Финансы и P&L
-		lineageTag: 7dde8461-5273-4eea-b14a-497b5c328612
-
-	measure 'Доля прочих удержаний %' = DIVIDE([Прочие удержания], [Выручка (чистая)], 0)
-		formatString: 0.0%
-		displayFolder: 01. Финансы и P&L
-		lineageTag: 398d612d-631f-47c4-a829-ac291cbca7e0
-
 	measure 'Продажи (выкупы) шт' = SUM('mart v_all_sales_pnl_daily'[sold_qty])
 		formatString: #,0
 		displayFolder: 02. Заказы и выкупы
@@ -496,6 +445,85 @@ table _Меры
 		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
 		displayFolder: 05. Юнит-экономика
 		lineageTag: 20000005-0000-0000-0000-000000000004
+
+	measure 'Выручка к пред. периоду %' =
+			VAR CurrentValue = [Выручка (чистая)]
+			VAR PrevValue = CALCULATE([Выручка (чистая)], DATEADD('mart dim_date'[date_id], -DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) - 1, DAY))
+			RETURN
+				IF(
+					ISBLANK(PrevValue) || PrevValue = 0,
+					"—",
+					FORMAT(DIVIDE(CurrentValue - PrevValue, PrevValue), "+0.0%;-0.0%;0.0%")
+				)
+		displayFolder: 01. Финансы и P&L
+		lineageTag: 128b5ba5-b3bd-4949-9533-ebd8371309a1
+
+	measure 'Маржа к пред. периоду %' =
+			VAR CurrentValue = [Маржинальная прибыль (все)]
+			VAR PrevValue = CALCULATE([Маржинальная прибыль (все)], DATEADD('mart dim_date'[date_id], -DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) - 1, DAY))
+			RETURN
+				IF(
+					ISBLANK(PrevValue) || PrevValue = 0,
+					"—",
+					FORMAT(DIVIDE(CurrentValue - PrevValue, PrevValue), "+0.0%;-0.0%;0.0%")
+				)
+		displayFolder: 01. Финансы и P&L
+		lineageTag: e4afbdd5-f8f5-467d-bab1-94bfe8e38795
+
+	measure 'Маржинальность пред. период' =
+			VAR DaysCount = DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) + 1
+			RETURN
+			CALCULATE(
+				[Маржинальность %],
+				DATEADD('mart dim_date'[date_id], -DaysCount, DAY)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 01. Финансы и P&L
+		lineageTag: 20000001-0000-0000-0000-000000000099
+
+	measure 'Маржинальность к пред. периоду п.п.' =
+			VAR CurrentValue = [Маржинальность %]
+			VAR PrevValue = [Маржинальность пред. период]
+			RETURN
+				IF(
+					ISBLANK(PrevValue) || PrevValue = 0,
+					"—",
+					FORMAT((CurrentValue - PrevValue) * 100, "+0.0;-0.0;0.0") & " п.п."
+				)
+		displayFolder: 01. Финансы и P&L
+		lineageTag: 1eacfa77-dd99-4d9b-aa34-240ad2c65312
+
+	measure 'Маржа после рекламы к пред. периоду %' =
+			VAR CurrentValue = [Маржа после рекламы (все)]
+			VAR PrevValue = CALCULATE([Маржа после рекламы (все)], DATEADD('mart dim_date'[date_id], -DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) - 1, DAY))
+			RETURN
+				IF(
+					ISBLANK(PrevValue) || PrevValue = 0,
+					"—",
+					FORMAT(DIVIDE(CurrentValue - PrevValue, PrevValue), "+0.0%;-0.0%;0.0%")
+				)
+		displayFolder: 01. Финансы и P&L
+		lineageTag: e4b7e6d5-ce85-4464-8e1b-d0d664f0945c
+
+	measure 'Доля себестоимости %' = DIVIDE([Себестоимость (COGS)], [Выручка (чистая)], 0)
+		formatString: 0.0%
+		displayFolder: 01. Финансы и P&L
+		lineageTag: 18275c5f-7eaa-486a-a6c0-1ae271432ff5
+
+	measure 'Доля комиссии %' = DIVIDE([Комиссия площадки], [Выручка (чистая)], 0)
+		formatString: 0.0%
+		displayFolder: 01. Финансы и P&L
+		lineageTag: 33fe25a1-9e23-4049-a2ec-eac6f5ba6728
+
+	measure 'Доля логистики %' = DIVIDE([Логистика площадки], [Выручка (чистая)], 0)
+		formatString: 0.0%
+		displayFolder: 01. Финансы и P&L
+		lineageTag: 7dde8461-5273-4eea-b14a-497b5c328612
+
+	measure 'Доля прочих удержаний %' = DIVIDE([Прочие удержания], [Выручка (чистая)], 0)
+		formatString: 0.0%
+		displayFolder: 01. Финансы и P&L
+		lineageTag: 398d612d-631f-47c4-a829-ac291cbca7e0
 
 	column 'Столбец 1'
 		dataType: string

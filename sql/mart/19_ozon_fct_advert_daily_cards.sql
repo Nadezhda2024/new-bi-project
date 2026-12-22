@@ -29,6 +29,25 @@ WITH stats AS (
         COALESCE(SUM(orders_money), 0) AS ad_orders_sum
     FROM core.ozon_fct_advert_stats
     GROUP BY stat_date, campaign_id, COALESCE(sku, 0)
+),
+accruals AS (
+    SELECT
+        accrual_date AS stat_date,
+        0 AS campaign_id,
+        0 AS sku,
+        0 AS views,
+        0 AS clicks,
+        ABS(SUM(total_amount)) AS ad_spend,
+        0 AS orders,
+        0 AS ad_orders_sum
+    FROM core.ozon_fct_financial_reports
+    WHERE type_id = 41
+    GROUP BY accrual_date
+),
+sources AS (
+    SELECT * FROM stats
+    UNION ALL
+    SELECT * FROM accruals
 )
 INSERT INTO mart.ozon_fct_advert_daily_cards (
     stat_date, campaign_id, sku, views, clicks, ctr, cpc,
@@ -48,4 +67,4 @@ SELECT
     ad_orders_sum,
     ROUND(100.0 * ad_spend / NULLIF(ad_orders_sum, 0), 4),
     ROUND(ad_orders_sum / NULLIF(ad_spend, 0), 4)
-FROM stats;
+FROM sources;

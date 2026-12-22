@@ -4,10 +4,10 @@
   "position": {
     "x": 517.5,
     "y": 381.25,
-    "z": 3004,
+    "z": 7000,
     "height": 158.75,
     "width": 420,
-    "tabOrder": 3004
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -101,6 +101,17 @@
                   "Value": "32D"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2C4D75'"
+                    }
+                  }
+                }
+              }
             }
           },
           "selector": {
@@ -154,6 +165,17 @@
               "expr": {
                 "Literal": {
                   "Value": "24D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2B2B2B'"
+                    }
+                  }
                 }
               }
             }

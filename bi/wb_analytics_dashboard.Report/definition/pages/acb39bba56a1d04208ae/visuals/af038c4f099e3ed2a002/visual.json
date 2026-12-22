@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "af038c4f099e3ed2a002",
+  "position": {
+    "x": 60,
+    "y": 586.66666666666674,
+    "z": 19001,
+    "height": 428.33333333333337,
+    "width": 878.33333333333337,
+    "tabOrder": 19001
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart dim_date"
+                    }
+                  },
+                  "Property": "date_id"
+                }
+              },
+              "queryRef": "mart dim_date.date_id",
+              "nativeQueryRef": "date_id",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Выручка (чистая)"
+                }
+              },
+              "queryRef": "_Меры.Выручка (чистая)",
+              "nativeQueryRef": "Выручка (чистая)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "mart dim_date"
+                  }
+                },
+                "Property": "date_id"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

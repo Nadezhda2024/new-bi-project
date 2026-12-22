@@ -85,9 +85,12 @@ ozon_attributes AS (
         cards.sku::TEXT AS item_key,
         cards.offer_id,
         cards.barcode,
-        cards.name AS product_name
+        CASE
+            WHEN cards.sku = 0
+                THEN 'Реклама Ozon (общий расход без SKU)'
+            ELSE cards.name
+        END AS product_name
     FROM mart.ozon_dim_cards AS cards
-    WHERE cards.sku <> 0
 ),
 fallback_attributes AS (
     SELECT * FROM wb_sku_attributes
@@ -102,7 +105,11 @@ resolved_attributes AS (
         keys.marketplace,
         COALESCE(sales.offer_id, fallback.offer_id) AS offer_id,
         COALESCE(sales.barcode, fallback.barcode) AS barcode,
-        COALESCE(sales.product_name, fallback.product_name) AS product_name
+        CASE
+            WHEN keys.item_key = '0' AND keys.marketplace = 'Ozon'
+                THEN 'Реклама Ozon (общий расход без SKU)'
+            ELSE COALESCE(sales.product_name, fallback.product_name)
+        END AS product_name
     FROM unique_keys AS keys
     LEFT JOIN sales_attributes AS sales
         ON sales.item_key = keys.item_key

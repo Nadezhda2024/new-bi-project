@@ -42,7 +42,7 @@ SELECT
     0,
     0,
     'UNKNOWN',
-    'UNKNOWN',
+    'Без привязки к товару (Ozon)',
     'UNKNOWN',
     0,
     FALSE,

@@ -27,3 +27,21 @@ SELECT
     daily_budget,
     budget
 FROM core.ozon_dim_adverts;
+
+INSERT INTO mart.ozon_dim_adverts (
+    campaign_id, title, state, adv_object_type, payment_type,
+    from_date, to_date, daily_budget, budget
+)
+VALUES (
+    0,
+    'Реклама Ozon (общий расход без SKU)',
+    'ACTIVE',
+    'OTHER',
+    'OTHER',
+    NULL,
+    NULL,
+    0,
+    0
+)
+ON CONFLICT (campaign_id) DO UPDATE
+SET title = EXCLUDED.title;

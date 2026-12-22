@@ -73,9 +73,12 @@ components AS (
         ), 0) AS logistics_rub,
         COALESCE(SUM(accrued_amount) FILTER (
             WHERE accrued_category IN ('ITEM', 'NON_ITEM', 'CONTAINER')
+              AND type_id IS DISTINCT FROM 41
         ), 0) AS other_fees_rub,
         COALESCE(SUM(
             COALESCE(accrued_amount, total_amount, 0)
+        ) FILTER (
+            WHERE type_id IS DISTINCT FROM 41
         ), 0) AS net_payout_rub,
         COALESCE(SUM(cost_price * quantity) FILTER (
             WHERE accrued_category = 'POSTING'
