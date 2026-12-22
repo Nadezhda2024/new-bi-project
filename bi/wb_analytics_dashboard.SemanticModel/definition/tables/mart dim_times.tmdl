@@ -27,6 +27,12 @@ table 'mart dim_times'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Час = FORMAT('mart dim_times'[hour_id], "00") & UNICHAR(10) & "00"
+		lineageTag: 7d83a5f0-639d-426d-a261-dd5fb566da09
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'mart dim_times' = m
 		mode: import
 		source =

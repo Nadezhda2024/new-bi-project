@@ -70,6 +70,9 @@ table 'mart dim_date'
 		lineageTag: b1528c5d-f89a-4fec-8ccd-790da1730bba
 		summarizeBy: none
 		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

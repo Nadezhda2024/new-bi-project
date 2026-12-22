@@ -166,3 +166,23 @@ relationship 9a58feba-cbfa-cee7-09e3-4a78939f7ac0
 	fromColumn: 'mart v_all_orders_daily'.delivery_schema
 	toColumn: 'mart dim_delivery_schema'.delivery_schema
 
+relationship ffc92a16-e75c-d1e1-325a-028a4f3e0a83
+	fromColumn: 'mart v_all_orders_hourly'.marketplace
+	toColumn: 'mart dim_marketplace'.marketplace
+
+relationship 60630f7c-9980-5e2f-fad8-375fa1c7f512
+	fromColumn: 'mart v_all_orders_hourly'.delivery_schema
+	toColumn: 'mart dim_delivery_schema'.delivery_schema
+
+relationship 68d97d2c-2815-d57b-244f-22c0e29713ff
+	fromColumn: 'mart v_all_orders_hourly'.item_key
+	toColumn: 'mart dim_items'.item_key
+
+relationship f33782a2-17ff-11c3-fbd9-9f7f9143849e
+	fromColumn: 'mart v_all_orders_hourly'.hour_id
+	toColumn: 'mart dim_times'.hour_id
+
+relationship beb846ec-371e-3a68-edb6-2ba34bbc9a8f
+	fromColumn: 'mart v_all_orders_hourly'.order_date
+	toColumn: 'mart dim_date'.date_id
+

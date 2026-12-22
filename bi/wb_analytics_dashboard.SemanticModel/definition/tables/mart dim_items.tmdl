@@ -51,6 +51,15 @@ table 'mart dim_items'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column photo_url
+		dataType: string
+		lineageTag: f2eeba4c-d049-4a93-bf6c-014479612bac
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: photo_url
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'mart dim_items' = m
 		mode: import
 		source =

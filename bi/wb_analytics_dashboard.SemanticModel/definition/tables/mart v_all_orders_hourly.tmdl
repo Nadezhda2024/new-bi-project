@@ -1,0 +1,65 @@
+table 'mart v_all_orders_hourly'
+	lineageTag: 80047249-6521-4d84-aa05-a41faf93aab1
+
+	column marketplace
+		dataType: string
+		lineageTag: 008dfebf-8595-48de-ba76-beb03e6defd0
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_schema
+		dataType: string
+		lineageTag: caff24e7-b42f-4661-9873-15a81f5cb909
+		summarizeBy: none
+		sourceColumn: delivery_schema
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 43d87f98-fb46-44be-aa61-716378ca7ab1
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hour_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a3913025-09c5-465f-8788-45355e22c6e7
+		summarizeBy: none
+		sourceColumn: hour_id
+
+		annotation SummarizationSetBy = User
+
+	column item_key
+		dataType: string
+		lineageTag: 417810be-e86e-4373-9494-dc04204f6714
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 8051df71-fb7d-41fc-972d-74e5e1677ef9
+		summarizeBy: sum
+		sourceColumn: ordered_units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart v_all_orders_hourly' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "v_all_orders_hourly"]}[Data]
+				in
+				  #"Переходы 1"
+

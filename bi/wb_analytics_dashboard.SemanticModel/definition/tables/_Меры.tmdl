@@ -533,6 +533,61 @@ table _Меры
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Заказано (по часам)' = SUM('mart v_all_orders_hourly'[ordered_units])
+		formatString: 0
+		displayFolder: 02. Заказы и выкупы
+		lineageTag: 4153484d-0031-40b7-8454-52e57869d813
+	
+	measure 'Плитки товаров (HTML)' =
+			VAR TopItems =
+				TOPN(
+					24,
+					FILTER(
+						ALLSELECTED('mart dim_items'),
+						[Заказано шт] > 0
+					),
+					[Заказано шт], DESC
+				)
+			VAR MaxOrders =
+				MAXX(TopItems, [Заказано шт])
+			VAR CardsHtml =
+				CONCATENATEX(
+					TopItems,
+					VAR OrdersQty = [Заказано шт]
+					VAR StockQty = [Остаток доступный (на дату)]
+					VAR DaysLeft = [Оборачиваемость (запас в днях)]
+					VAR OfferId = 'mart dim_items'[offer_id]
+					VAR ProdName = 'mart dim_items'[product_name]
+					VAR PhotoUrl = 'mart dim_items'[photo_url]
+					VAR Ratio = DIVIDE(OrdersQty, MaxOrders, 0)
+					VAR FlexBasis =
+						IF(Ratio >= 0.65, "30%",
+						IF(Ratio >= 0.30, "21%", "14%"))
+					VAR IsRisk = (StockQty < 15) || (NOT ISBLANK(DaysLeft) && DaysLeft > 0 && DaysLeft < 7)
+					VAR BadgeBg = IF(IsRisk, "#F9C6C2", "#C6E7D1")
+					VAR BadgeColor = IF(IsRisk, "#8A1F11", "#1B5E34")
+					VAR ImgTag =
+						IF(
+							NOT ISBLANK(PhotoUrl) && LEN(PhotoUrl) > 5,
+							"<img src='" & PhotoUrl & "' style='width:44px;height:44px;object-fit:contain;border-radius:4px;margin:3px auto;display:block;' onerror=""this.style.display='none'""/>",
+							"<div style='width:44px;height:44px;margin:3px auto;background:#F3F2EE;border-radius:4px;'></div>"
+						)
+					RETURN
+						"<div title='" & SUBSTITUTE(ProdName, "'", "") & "' style='flex:1 1 " & FlexBasis & ";min-width:108px;background:#FFFFFF;border:1px solid #E2DFD7;border-radius:8px;padding:6px 4px;text-align:center;font-family:Segoe UI,sans-serif;box-sizing:border-box;'>" &
+							"<div style='font-size:10px;color:#6E6A63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & OfferId & "</div>" &
+							ImgTag &
+							"<div style='font-size:15px;font-weight:700;color:#2C4D75;line-height:1.2;'>" & FORMAT(OrdersQty, "#,0") & " <span style='font-size:10px;font-weight:400;color:#6E6A63;'>шт</span></div>" &
+							"<div style='margin-top:4px;background:" & BadgeBg & ";color:" & BadgeColor & ";border-radius:5px;padding:2px 6px;font-size:11px;font-weight:600;display:inline-block;'>ост. " & FORMAT(StockQty, "#,0") & "</div>" &
+						"</div>",
+					"",
+					[Заказано шт], DESC
+				)
+			RETURN
+				"<div style='display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;padding:4px;'>" & CardsHtml & "</div>"
+		displayFolder: 02. Заказы и выкупы
+		lineageTag: 4153484d-0031-40b7-8454-52e57869d814
+	
+
 	column 'Столбец 1'
 		dataType: string
 		isHidden
