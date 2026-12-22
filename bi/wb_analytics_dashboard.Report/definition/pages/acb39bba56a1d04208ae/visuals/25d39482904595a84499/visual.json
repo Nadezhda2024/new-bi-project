@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "25d39482904595a84499",
+  "position": {
+    "x": 533.23047251687558,
+    "y": 275.2157277506455,
+    "z": 2,
+    "height": 223.61277879739947,
+    "width": 514.11826920085855,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Выручка (чистая)"
+                }
+              },
+              "queryRef": "_Меры.Выручка (чистая)",
+              "nativeQueryRef": "Выручка (чистая)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Маржинальная прибыль (все)"
+                }
+              },
+              "queryRef": "_Меры.Маржинальная прибыль (все)",
+              "nativeQueryRef": "Маржинальная прибыль (все)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

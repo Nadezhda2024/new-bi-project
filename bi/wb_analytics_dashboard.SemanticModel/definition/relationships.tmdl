@@ -116,3 +116,53 @@ relationship 09bb5eae-5c69-fcbc-edbf-e308e0a91692
 	fromColumn: 'mart v_all_advert_daily'.stat_date
 	toColumn: 'mart dim_date'.date_id
 
+relationship 5c5db4e5-a1b0-4473-a8a3-fbe9845c5428
+	isActive: false
+	fromColumn: 'mart fct_funnel_cards'.period_end
+	toColumn: 'mart dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship e6db3fe7-bab6-44d1-b6a7-4b366d3a2bb5
+	isActive: false
+	fromColumn: 'mart fct_funnel_cards'.period_start
+	toColumn: 'mart dim_date'.date_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship e7aa39e6-619f-64c1-ba30-65543c22e6af
+	fromColumn: 'mart v_all_orders_daily'.marketplace
+	toColumn: 'mart dim_marketplace'.marketplace
+
+relationship 8ac7cb98-fc5f-b243-b7c1-b9b3a6d85293
+	fromColumn: 'mart v_all_sales_pnl_daily'.marketplace
+	toColumn: 'mart dim_marketplace'.marketplace
+
+relationship f0f2b9d8-1b3b-073e-130e-d5bdbf7b48b5
+	fromColumn: 'mart v_all_advert_daily'.marketplace
+	toColumn: 'mart dim_marketplace'.marketplace
+
+relationship b94f78c9-ff16-1bfc-6122-69b910ee5d9b
+	fromColumn: 'mart v_all_stocks_daily'.marketplace
+	toColumn: 'mart dim_marketplace'.marketplace
+
+relationship 4ecebe01-4c85-eb70-5dcc-bcd2804e8e6e
+	fromColumn: 'mart v_all_advert_daily'.item_key
+	toColumn: 'mart dim_items'.item_key
+
+relationship 6a7228e1-bb87-8364-54c9-4d398c9c9198
+	fromColumn: 'mart v_all_orders_daily'.item_key
+	toColumn: 'mart dim_items'.item_key
+
+relationship f5e5995e-b4a2-1ccb-ea2b-7ce7f2f1fa3f
+	fromColumn: 'mart v_all_sales_pnl_daily'.item_key
+	toColumn: 'mart dim_items'.item_key
+
+relationship 7cd86874-3131-0965-e24d-a62a67fcb830
+	fromColumn: 'mart v_all_stocks_daily'.item_key
+	toColumn: 'mart dim_items'.item_key
+
+relationship 9a58feba-cbfa-cee7-09e3-4a78939f7ac0
+	fromColumn: 'mart v_all_orders_daily'.delivery_schema
+	toColumn: 'mart dim_delivery_schema'.delivery_schema
+

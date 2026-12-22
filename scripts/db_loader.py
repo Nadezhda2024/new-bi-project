@@ -858,10 +858,21 @@ def load_financial_reports_from_excel(base_dir="data/raw_reports"):
                     continue
 
                 for file_path in sorted(folder.glob("*.xlsx")):
-                    match = re.search(r"№(\d+)_(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})", file_path.name)
-                    report_id = int(match.group(1)) if match else None
-                    date_from = match.group(2) if match else None
-                    date_to = match.group(3) if match else None
+                    if file_path.name.startswith("~$"):
+                        continue
+
+                    match = re.search(
+                        r"№(?P<report_id>\d+)_(?P<date_from>\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})"
+                        r"(?:_|-|\s+по\s+)(?P<date_to>\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})",
+                        file_path.name,
+                    )
+                    report_id = int(match.group("report_id")) if match else None
+                    date_from = match.group("date_from") if match else None
+                    date_to = match.group("date_to") if match else None
+                    if date_from and "." in date_from:
+                        date_from = datetime.strptime(date_from, "%d.%m.%Y").strftime("%Y-%m-%d")
+                    if date_to and "." in date_to:
+                        date_to = datetime.strptime(date_to, "%d.%m.%Y").strftime("%Y-%m-%d")
 
                     log.info(f"Чтение файла: {file_path.name} (тип: {report_type}, отчет №{report_id})")
                     df = pd.read_excel(file_path, dtype=object)

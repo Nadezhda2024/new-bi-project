@@ -1,0 +1,37 @@
+table 'mart dim_delivery_schema'
+	lineageTag: 77c8b7c0-3dc6-4e2c-8961-e55f1b233a05
+
+	column delivery_schema
+		dataType: string
+		lineageTag: 7df4d9b9-78ec-43a7-aea5-3e6a002c6021
+		summarizeBy: none
+		sourceColumn: delivery_schema
+
+		annotation SummarizationSetBy = Automatic
+
+	column schema_name
+		dataType: string
+		lineageTag: 9ec764ea-6ea9-4d78-b6ff-39ab54c6e32d
+		summarizeBy: none
+		sourceColumn: schema_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 36573f66-6c4a-41ce-bc6f-c0745592a152
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart dim_delivery_schema' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "dim_delivery_schema"]}[Data]
+				in
+				  #"Переходы 1"
+

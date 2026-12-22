@@ -1,0 +1,62 @@
+table 'mart dim_items'
+	lineageTag: bd07f9e0-5997-480a-8b5a-297713d6e40c
+
+	column item_key
+		dataType: string
+		lineageTag: 6c7a6339-f2a9-4c4c-af6f-99682fb920a5
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column marketplace
+		dataType: string
+		lineageTag: dfc75a82-04d8-4bb6-8e51-211c7b37a942
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column offer_id
+		dataType: string
+		lineageTag: a7be04a7-315f-4b5b-82f2-07e601cb5f0e
+		summarizeBy: none
+		sourceColumn: offer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column barcode
+		dataType: string
+		lineageTag: 5654201c-fbea-460b-b1dd-6f2f9b41b886
+		summarizeBy: none
+		sourceColumn: barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 490ecf02-f980-46c6-9690-02c379faceea
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_cost_price
+		dataType: double
+		lineageTag: 43c89b20-61da-4608-a8dc-13886a26ffcf
+		summarizeBy: sum
+		sourceColumn: current_cost_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart dim_items' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "dim_items"]}[Data]
+				in
+				  #"Переходы 1"
+
