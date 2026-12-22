@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 927.96197082606591,
-        "y": 131.88500571250853
+        "x": 499.21803827342205,
+        "y": 438.02792232415834
       },
       "nodes": [
         {
@@ -283,7 +283,7 @@
         }
       ],
       "name": "Все таблицы",
-      "zoomValue": 44.905697313104042,
+      "zoomValue": 70.955543900968991,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

@@ -1,7 +1,10 @@
+DROP VIEW IF EXISTS mart.v_all_funnel_daily CASCADE;
 CREATE OR REPLACE VIEW mart.v_all_funnel_daily AS
 SELECT
     'WB'::TEXT AS marketplace,
-    period_start AS funnel_date,
+    period_start,
+    period_end,
+    period_end AS funnel_date,
     nm_id::TEXT AS item_key,
     open_count,
     cart_count,
@@ -21,5 +24,4 @@ SELECT
     feedback_rating,
     stocks_wb,
     stocks_mp
-FROM core.fct_sales_funnel
-WHERE period_start = period_end;
+FROM core.fct_sales_funnel;
