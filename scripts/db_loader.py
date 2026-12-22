@@ -37,15 +37,24 @@ def generate_row_hash(order_dict):
 
 
 def load_stock_history_from_excel():
-    """Загружает исторические остатки из строго заданного Excel-файла."""
-    file_path = (
+    """Загружает все Excel-файлы исторических остатков из папки stocs_histoty."""
+    root_path = (
         Path(__file__).resolve().parents[1]
         / "data"
         / "stocs_histoty"
-        / "Остатки по складу за ноябрь с 02-11-2026 по 30-11-2026.xlsx"
     )
-    if not file_path.exists():
-        raise FileNotFoundError(f"Файл исторических остатков не найден: {file_path}")
+    if not root_path.exists():
+        log.warning("Папка исторических остатков не найдена: %s", root_path)
+        return 0
+
+    file_paths = sorted(
+        file_path
+        for file_path in root_path.glob("*.xlsx")
+        if not file_path.name.startswith("~$")
+    )
+    if not file_paths:
+        log.warning("В папке исторических остатков нет Excel-файлов: %s", root_path)
+        return 0
 
     daily_headers = [
         "Артикул продавца",
@@ -55,6 +64,18 @@ def load_stock_history_from_excel():
         "Бренд",
         "Размер",
         "Склад",
+    ]
+    new_daily_headers = [
+        "Артикул продавца",
+        "Название",
+        "Артикул WB",
+        "Предмет",
+        "Бренд",
+        "Размер",
+        "Страна",
+        "Регион",
+        "Склад",
+        "СГТ-склад",
     ]
     metrics_headers = daily_headers + [
         "Доступность",
@@ -76,28 +97,37 @@ def load_stock_history_from_excel():
         "Время отсутствия товара на складе",
     ]
 
-    def find_table(raw_sheet, headers):
-        for row_index in range(len(raw_sheet)):
-            values = raw_sheet.iloc[row_index, :len(headers)].tolist()
-            if values == headers:
-                return row_index
-        return None
-
     def find_daily_table(raw_sheet):
         for row_index in range(len(raw_sheet)):
-            values = raw_sheet.iloc[row_index, :len(daily_headers)].tolist()
-            if values != daily_headers:
-                continue
-            date_values = raw_sheet.iloc[row_index, len(daily_headers):].tolist()
-            date_values = [
-                value for value in date_values
-                if not pd.isna(value)
-            ]
-            if len(date_values) == 29 and all(
-                re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", str(value))
-                for value in date_values
-            ):
-                return row_index
+            for base_headers in (daily_headers, new_daily_headers):
+                values = raw_sheet.iloc[
+                    row_index,
+                    :len(base_headers),
+                ].tolist()
+                if values != base_headers:
+                    continue
+                date_values = raw_sheet.iloc[
+                    row_index,
+                    len(base_headers):,
+                ].tolist()
+                date_values = [
+                    value for value in date_values
+                    if not pd.isna(value)
+                ]
+                if date_values and all(
+                    re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", str(value))
+                    for value in date_values
+                ):
+                    return row_index, base_headers
+        return None
+
+    def find_metrics_table(raw_sheet):
+        for row_index in range(len(raw_sheet)):
+            values = raw_sheet.iloc[row_index].tolist()
+            if values == metrics_headers:
+                return row_index, "old"
+            if values[:len(new_daily_headers)] == new_daily_headers:
+                return row_index, "new"
         return None
 
     def clean_optional_text(value):
@@ -123,7 +153,24 @@ def load_stock_history_from_excel():
         except InvalidOperation as exc:
             raise ValueError(f"Некорректное число: {value!r}") from exc
 
-    def make_hash(table_name, values):
+    def parse_filename_period(file_name):
+        date_values = re.findall(
+            r"(?<!\d)(\d{2}[.-]\d{2}[.-]\d{4})(?!\d)",
+            file_name,
+        )
+        parsed_dates = [
+            datetime.strptime(value, "%d-%m-%Y").date()
+            if "-" in value
+            else datetime.strptime(value, "%d.%m.%Y").date()
+            for value in date_values
+        ]
+        if not parsed_dates:
+            raise ValueError(
+                f"Не удалось определить период из имени файла: {file_name}"
+            )
+        return min(parsed_dates), max(parsed_dates)
+
+    def make_hash(file_path, table_name, values):
         hash_payload = {
             "table": table_name,
             "source_filename": file_path.name,
@@ -131,170 +178,240 @@ def load_stock_history_from_excel():
         }
         return generate_row_hash(hash_payload)
 
-    workbooks = pd.read_excel(file_path, sheet_name=None, header=None, dtype=object)
-    daily_header_row = None
-    metrics_header_row = None
-    daily_sheet = None
-    metrics_sheet = None
-
-    for sheet_name, raw_sheet in workbooks.items():
-        if daily_header_row is None:
-            row_index = find_daily_table(raw_sheet)
-            if row_index is not None:
-                daily_header_row = row_index
-                daily_sheet = raw_sheet
-        if metrics_header_row is None:
-            row_index = find_table(raw_sheet, metrics_headers)
-            if row_index is not None:
-                metrics_header_row = row_index
-                metrics_sheet = raw_sheet
-
-    if daily_sheet is None:
-        raise ValueError("На листах файла не найдена таблица «Остатки по дням»")
-    if metrics_sheet is None:
-        raise ValueError("На листах файла не найдена таблица «Остатки по КТ по размерам»")
-
-    daily_header = daily_sheet.iloc[daily_header_row].tolist()
-    date_columns = daily_header[len(daily_headers):]
-    if len(date_columns) != 29:
-        raise ValueError(
-            f"Ожидалось 29 колонок дат, найдено {len(date_columns)}"
+    def load_file(file_path):
+        workbooks = pd.read_excel(
+            file_path,
+            sheet_name=None,
+            header=None,
+            dtype=object,
         )
+        daily_header_row = None
+        daily_base_headers = None
+        metrics_header_row = None
+        metrics_layout = None
+        daily_sheet = None
+        metrics_sheet = None
 
-    daily_df = daily_sheet.iloc[daily_header_row + 1:].copy()
-    daily_df.columns = daily_header
-    daily_df = daily_df.dropna(how="all")
+        for raw_sheet in workbooks.values():
+            if daily_header_row is None:
+                daily_table = find_daily_table(raw_sheet)
+                if daily_table is not None:
+                    daily_header_row, daily_base_headers = daily_table
+                    daily_sheet = raw_sheet
+            if metrics_header_row is None:
+                metrics_table = find_metrics_table(raw_sheet)
+                if metrics_table is not None:
+                    metrics_header_row, metrics_layout = metrics_table
+                    metrics_sheet = raw_sheet
 
-    daily_rows = []
-    for _, source_row in daily_df.iterrows():
-        supplier_article = clean_optional_text(source_row.iloc[0])
-        title = clean_optional_text(source_row.iloc[1])
-        nm_id = clean_int(source_row.iloc[2])
-        subject_name = clean_optional_text(source_row.iloc[3])
-        brand_name = clean_optional_text(source_row.iloc[4])
-        tech_size = clean_optional_text(source_row.iloc[5])
-        warehouse_name = clean_optional_text(source_row.iloc[6])
+        if metrics_sheet is None:
+            raise ValueError(
+                "На листах файла не найдена таблица "
+                "«Остатки по КТ по размерам»"
+            )
 
-        for date_column in date_columns:
-            snapshot_date = pd.to_datetime(
-                date_column, format="%d.%m.%Y"
-            ).date()
-            quantity = clean_int(source_row.loc[date_column])
+        date_columns = []
+        daily_rows = []
+        if daily_sheet is not None:
+            daily_header = daily_sheet.iloc[daily_header_row].tolist()
+            date_columns = [
+                value
+                for value in daily_header[len(daily_base_headers):]
+                if not pd.isna(value)
+            ]
+            daily_df = daily_sheet.iloc[daily_header_row + 1:].copy()
+            daily_df.columns = daily_header
+            daily_df = daily_df.dropna(how="all")
+
+            daily_value_indexes = (
+                (0, 1, 2, 3, 4, 5, 6)
+                if daily_base_headers == daily_headers
+                else (0, 1, 2, 3, 4, 5, 8)
+            )
+            for _, source_row in daily_df.iterrows():
+                supplier_article = clean_optional_text(
+                    source_row.iloc[daily_value_indexes[0]]
+                )
+                title = clean_optional_text(
+                    source_row.iloc[daily_value_indexes[1]]
+                )
+                nm_id = clean_int(source_row.iloc[daily_value_indexes[2]])
+                subject_name = clean_optional_text(
+                    source_row.iloc[daily_value_indexes[3]]
+                )
+                brand_name = clean_optional_text(
+                    source_row.iloc[daily_value_indexes[4]]
+                )
+                tech_size = clean_optional_text(
+                    source_row.iloc[daily_value_indexes[5]]
+                )
+                warehouse_name = clean_optional_text(
+                    source_row.iloc[daily_value_indexes[6]]
+                )
+
+                for date_column in date_columns:
+                    snapshot_date = datetime.strptime(
+                        str(date_column),
+                        "%d.%m.%Y",
+                    ).date()
+                    quantity = clean_int(source_row.loc[date_column])
+                    values = (
+                        snapshot_date,
+                        supplier_article,
+                        title,
+                        nm_id,
+                        subject_name,
+                        brand_name,
+                        tech_size,
+                        warehouse_name,
+                        quantity,
+                    )
+                    daily_rows.append(
+                        values
+                        + (file_path.name, make_hash(file_path, "daily", values))
+                    )
+
+        metrics_header = metrics_sheet.iloc[metrics_header_row].tolist()
+        if (
+            metrics_layout == "old"
+            and metrics_header != metrics_headers
+        ) or (
+            metrics_layout == "new"
+            and metrics_header[:len(new_daily_headers)] != new_daily_headers
+        ):
+            raise ValueError(
+                "Заголовки таблицы «Остатки по КТ по размерам» не совпадают"
+            )
+
+        metrics_df = metrics_sheet.iloc[metrics_header_row + 1:].copy()
+        metrics_df.columns = metrics_header
+        metrics_df = metrics_df.dropna(how="all")
+
+        parsed_dates = [
+            datetime.strptime(str(date_column), "%d.%m.%Y").date()
+            for date_column in date_columns
+        ]
+        if parsed_dates:
+            period_start = min(parsed_dates)
+            period_end = max(parsed_dates)
+        else:
+            period_start, period_end = parse_filename_period(file_path.name)
+
+        metrics_rows = []
+        for _, source_row in metrics_df.iterrows():
+            if metrics_layout == "old":
+                metric_value_indexes = range(24)
+            else:
+                metric_value_indexes = (
+                    0, 1, 2, 3, 4, 5, 8, 10, 11, 12, 13, 14, 15,
+                    17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+                )
+            metric_values = [
+                source_row.iloc[index]
+                for index in metric_value_indexes
+            ]
             values = (
-                snapshot_date,
-                supplier_article,
-                title,
-                nm_id,
-                subject_name,
-                brand_name,
-                tech_size,
-                warehouse_name,
-                quantity,
+                clean_optional_text(metric_values[0]),
+                clean_optional_text(metric_values[1]),
+                clean_int(metric_values[2]),
+                clean_optional_text(metric_values[3]),
+                clean_optional_text(metric_values[4]),
+                clean_optional_text(metric_values[5]),
+                clean_optional_text(metric_values[6]),
+                clean_optional_text(metric_values[7]),
+                clean_int(metric_values[8]),
+                clean_decimal(metric_values[9]),
+                clean_int(metric_values[10]),
+                clean_decimal(metric_values[11]),
+                clean_decimal(metric_values[12]),
+                clean_decimal(metric_values[13]),
+                clean_decimal(metric_values[14]),
+                clean_int(metric_values[15]),
+                clean_decimal(metric_values[16]),
+                clean_optional_text(metric_values[17]),
+                clean_optional_text(metric_values[18]),
+                clean_optional_text(metric_values[19]),
+                clean_int(metric_values[20]),
+                clean_int(metric_values[21]),
+                clean_decimal(metric_values[22]),
+                clean_optional_text(metric_values[23]),
             )
-            daily_rows.append(
-                values + (file_path.name, make_hash("daily", values))
+            row_values = (period_start, period_end) + values
+            metrics_rows.append(
+                row_values
+                + (file_path.name, make_hash(file_path, "metrics", row_values))
             )
 
-    metrics_header = metrics_sheet.iloc[metrics_header_row].tolist()
-    if metrics_header != metrics_headers:
-        raise ValueError("Заголовки таблицы «Остатки по КТ по размерам» не совпадают")
+        if not metrics_rows:
+            raise ValueError("В Excel-файле не найдено данных для загрузки")
 
-    metrics_df = metrics_sheet.iloc[metrics_header_row + 1:].copy()
-    metrics_df.columns = metrics_header
-    metrics_df = metrics_df.dropna(how="all")
-
-    period_start = pd.Timestamp("2026-11-02").date()
-    period_end = pd.Timestamp("2026-11-30").date()
-    metrics_rows = []
-    for _, source_row in metrics_df.iterrows():
-        values = (
-            clean_optional_text(source_row.iloc[0]),
-            clean_optional_text(source_row.iloc[1]),
-            clean_int(source_row.iloc[2]),
-            clean_optional_text(source_row.iloc[3]),
-            clean_optional_text(source_row.iloc[4]),
-            clean_optional_text(source_row.iloc[5]),
-            clean_optional_text(source_row.iloc[6]),
-            clean_optional_text(source_row.iloc[7]),
-            clean_int(source_row.iloc[8]),
-            clean_decimal(source_row.iloc[9]),
-            clean_int(source_row.iloc[10]),
-            clean_decimal(source_row.iloc[11]),
-            clean_decimal(source_row.iloc[12]),
-            clean_decimal(source_row.iloc[13]),
-            clean_decimal(source_row.iloc[14]),
-            clean_int(source_row.iloc[15]),
-            clean_decimal(source_row.iloc[16]),
-            clean_optional_text(source_row.iloc[17]),
-            clean_optional_text(source_row.iloc[18]),
-            clean_optional_text(source_row.iloc[19]),
-            clean_int(source_row.iloc[20]),
-            clean_int(source_row.iloc[21]),
-            clean_decimal(source_row.iloc[22]),
-            clean_optional_text(source_row.iloc[23]),
-        )
-        row_values = (period_start, period_end) + values
-        metrics_rows.append(
-            row_values + (file_path.name, make_hash("metrics", row_values))
-        )
-
-    if not daily_rows or not metrics_rows:
-        raise ValueError("В Excel-файле не найдено данных для загрузки")
-
-    conn = get_db_connection()
-    try:
-        with conn.cursor() as cur:
-            inserted_daily = psycopg2.extras.execute_values(
-                cur,
-                """
-                INSERT INTO staging.raw_stock_history_daily (
-                    snapshot_date, supplier_article, title, nm_id, subject_name,
-                    brand_name, tech_size, warehouse_name, quantity,
-                    source_filename, _row_hash
-                ) VALUES %s
-                ON CONFLICT (_row_hash) DO NOTHING
-                RETURNING _row_hash
-                """,
-                daily_rows,
-                page_size=500,
-                fetch=True,
+        conn = get_db_connection()
+        try:
+            with conn.cursor() as cur:
+                inserted_daily = []
+                if daily_rows:
+                    inserted_daily = psycopg2.extras.execute_values(
+                        cur,
+                        """
+                        INSERT INTO staging.raw_stock_history_daily (
+                            snapshot_date, supplier_article, title, nm_id,
+                            subject_name, brand_name, tech_size, warehouse_name,
+                            quantity, source_filename, _row_hash
+                        ) VALUES %s
+                        ON CONFLICT (_row_hash) DO NOTHING
+                        RETURNING _row_hash
+                        """,
+                        daily_rows,
+                        page_size=500,
+                        fetch=True,
+                    )
+                inserted_metrics = psycopg2.extras.execute_values(
+                    cur,
+                    """
+                    INSERT INTO staging.raw_stock_history_metrics (
+                        period_start, period_end, supplier_article, title, nm_id,
+                        subject_name, brand_name, tech_size, warehouse_name,
+                        availability, order_count, order_sum, buyout_count,
+                        buyout_sum, buyout_percent, avg_orders_count_per_day,
+                        avg_orders_count_total, quantity, stock_amount,
+                        stock_first_fixed_date, current_stock_turnover,
+                        average_stock_turnover, in_way_to_client,
+                        in_way_from_client, current_price_with_discount,
+                        stock_absence_time, source_filename, _row_hash
+                    ) VALUES %s
+                    ON CONFLICT (_row_hash) DO NOTHING
+                    RETURNING _row_hash
+                    """,
+                    metrics_rows,
+                    page_size=500,
+                    fetch=True,
+                )
+            conn.commit()
+            log.info(
+                "Исторические остатки загружены из %s: daily=%d "
+                "(дубликатов=%d), metrics=%d (дубликатов=%d)",
+                file_path.name,
+                len(inserted_daily),
+                len(daily_rows) - len(inserted_daily),
+                len(inserted_metrics),
+                len(metrics_rows) - len(inserted_metrics),
             )
-            inserted_metrics = psycopg2.extras.execute_values(
-                cur,
-                """
-                INSERT INTO staging.raw_stock_history_metrics (
-                    period_start, period_end, supplier_article, title, nm_id,
-                    subject_name, brand_name, tech_size, warehouse_name,
-                    availability, order_count, order_sum, buyout_count,
-                    buyout_sum, buyout_percent, avg_orders_count_per_day,
-                    avg_orders_count_total, quantity, stock_amount,
-                    stock_first_fixed_date, current_stock_turnover,
-                    average_stock_turnover, in_way_to_client,
-                    in_way_from_client, current_price_with_discount,
-                    stock_absence_time, source_filename, _row_hash
-                ) VALUES %s
-                ON CONFLICT (_row_hash) DO NOTHING
-                RETURNING _row_hash
-                """,
-                metrics_rows,
-                page_size=500,
-                fetch=True,
+            return len(inserted_daily) + len(inserted_metrics)
+        except Exception as exc:
+            conn.rollback()
+            log.error(
+                "Ошибка при загрузке исторических остатков из %s: %s",
+                file_path.name,
+                exc,
             )
-        conn.commit()
-        log.info(
-            "Исторические остатки загружены: daily=%d (дубликатов=%d), "
-            "metrics=%d (дубликатов=%d)",
-            len(inserted_daily),
-            len(daily_rows) - len(inserted_daily),
-            len(inserted_metrics),
-            len(metrics_rows) - len(inserted_metrics),
-        )
-    except Exception as exc:
-        conn.rollback()
-        log.error("Ошибка при загрузке исторических остатков: %s", exc)
-        raise
-    finally:
-        conn.close()
+            raise
+        finally:
+            conn.close()
+
+    total_inserted = 0
+    for file_path in file_paths:
+        total_inserted += load_file(file_path)
+    return total_inserted
 
 def insert_orders_to_staging(raw_orders):
     """Трансформирует ключи JSON в lowercase_with_underscores и делает пакетный upsert."""
@@ -862,7 +979,7 @@ def load_financial_reports_from_excel(base_dir="data/raw_reports"):
                         continue
 
                     match = re.search(
-                        r"№(?P<report_id>\d+)_(?P<date_from>\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})"
+                        r"№(?P<report_id>\d+)_\s*(?P<date_from>\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})"
                         r"(?:_|-|\s+по\s+)(?P<date_to>\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})",
                         file_path.name,
                     )

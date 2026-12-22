@@ -21,12 +21,12 @@ INSERT INTO core.fct_stock_history_daily (
 SELECT
     history.snapshot_date,
     history.nm_id,
-    sku.chrt_id,
-    sku.barcode,
+    MAX(sku.chrt_id),
+    MAX(sku.barcode),
     COALESCE(sku.tech_size, history.tech_size),
     history.warehouse_name,
     'wb',
-    COALESCE(history.quantity, 0),
+    SUM(COALESCE(history.quantity, 0)),
     0,
     0
 FROM staging.raw_stock_history_daily AS history
@@ -43,4 +43,9 @@ LEFT JOIN LATERAL (
       )
     ORDER BY dim_sku.barcode
     LIMIT 1
-) AS sku ON TRUE;
+) AS sku ON TRUE
+GROUP BY
+    history.snapshot_date,
+    history.nm_id,
+    COALESCE(sku.tech_size, history.tech_size),
+    history.warehouse_name;
