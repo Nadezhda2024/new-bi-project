@@ -235,7 +235,7 @@ table _Меры
 		lineageTag: 19191919-1919-1919-1919-191919191919
 
 	measure 'Выручка (чистая)' = SUM('mart v_all_sales_pnl_daily'[net_revenue])
-		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
+		formatString: #,0.00, "тыс.₽";-#,0.00, "тыс.₽";0.00 "₽"
 		displayFolder: 01. Финансы и P&L
 		lineageTag: 20000001-0000-0000-0000-000000000001
 
