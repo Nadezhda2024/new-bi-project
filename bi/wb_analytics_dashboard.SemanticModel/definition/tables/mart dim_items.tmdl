@@ -60,6 +60,14 @@ table 'mart dim_items'
 
 		annotation SummarizationSetBy = Automatic
 
+	column category_name
+		dataType: string
+		lineageTag: b743b8e0-2ad6-4313-b575-e3a03cf5cea8
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'mart dim_items' = m
 		mode: import
 		source =

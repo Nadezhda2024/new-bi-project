@@ -627,6 +627,55 @@ table _Меры
 			```
 		displayFolder: 02. Заказы и выкупы
 		lineageTag: 4153484d-0031-40b7-8454-52e57869d814
+	measure 'Воронка: Переходы в карточку' = SUM('mart v_all_funnel_daily'[open_count])
+		formatString: #,0
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000001
+
+	measure 'Воронка: Добавления в корзину' = SUM('mart v_all_funnel_daily'[cart_count])
+		formatString: #,0
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000002
+
+	measure 'Воронка: Заказы шт' = SUM('mart v_all_funnel_daily'[order_count])
+		formatString: #,0
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000003
+
+	measure 'Воронка: Выкупы шт' = SUM('mart v_all_funnel_daily'[buyout_count])
+		formatString: #,0
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000004
+
+	measure 'Воронка: CR в корзину %' = DIVIDE([Воронка: Добавления в корзину], [Воронка: Переходы в карточку], 0)
+		formatString: 0.00%
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000005
+
+	measure 'Воронка: CR из корзины в заказ %' = DIVIDE([Воронка: Заказы шт], [Воронка: Добавления в корзину], 0)
+		formatString: 0.00%
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000006
+
+	measure 'Воронка: Процент выкупа %' = DIVIDE([Воронка: Выкупы шт], [Воронка: Заказы шт], 0)
+		formatString: 0.00%
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000007
+
+	measure 'Воронка: Сквозной CR в выкуп %' = DIVIDE([Воронка: Выкупы шт], [Воронка: Переходы в карточку], 0)
+		formatString: 0.00%
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000008
+
+	measure 'Воронка: Индекс локализации %' = AVERAGE('mart v_all_funnel_daily'[localization_percent]) / 100
+		formatString: 0.0%
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000009
+
+	measure 'Воронка: Рейтинг карточки' = AVERAGE('mart v_all_funnel_daily'[product_rating])
+		formatString: 0.00
+		displayFolder: 06. Воронка продаж
+		lineageTag: 60000001-0000-0000-0000-000000000010
 
 	column 'Столбец 1'
 		dataType: string

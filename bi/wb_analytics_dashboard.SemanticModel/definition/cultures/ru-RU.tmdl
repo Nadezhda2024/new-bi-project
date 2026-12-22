@@ -346,16 +346,6 @@ cultureInfo ru-RU
 			          }
 			        },
 			        {
-			          "category": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.736
-			          }
-			        },
-			        {
 			          "genre": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -404,6 +394,16 @@ cultureInfo ru-RU
 			            },
 			            "Weight": 0.727
 			          }
+			        },
+			        {
+			          "advert kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
 			        }
 			      ]
 			    },
@@ -419,16 +419,6 @@ cultureInfo ru-RU
 			        {
 			          "status": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "category": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.736
 			          }
 			        },
 			        {
@@ -581,16 +571,6 @@ cultureInfo ru-RU
 			          }
 			        },
 			        {
-			          "category": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.736
-			          }
-			        },
-			        {
 			          "genre": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -632,6 +612,16 @@ cultureInfo ru-RU
 			        },
 			        {
 			          "payment class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "payment kind": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -710,16 +700,6 @@ cultureInfo ru-RU
 			          }
 			        },
 			        {
-			          "category": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.736
-			          }
-			        },
-			        {
 			          "genre": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -761,6 +741,16 @@ cultureInfo ru-RU
 			        },
 			        {
 			          "bid class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "bid kind": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -17826,962 +17816,1958 @@ cultureInfo ru-RU
 			          }
 			        }
 			      ]
+			    },
+			    "mart_dim_item.category_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_items",
+			          "ConceptualProperty": "category_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "category name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "category_name": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "category": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "classification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "category nickname": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "category title": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "category label": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "category tag": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "grouping": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "classification name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "class name": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "Категория /": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mart v_all_funnel_daily": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.marketplace": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "marketplace"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "marketplace": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "bazaar": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "souk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "market": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "square": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "fair": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "arena": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "sphere": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.period_start": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "period_start"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "period start": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "period_start": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "start": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "period twitch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "period jump": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "period jerk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "period flinch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "period jolt": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "twitch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "jump": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "jerk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "flinch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "jolt": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "mart_v_all_funnel_daily.period_end": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "period_end"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "period end": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "period_end": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "end": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "period completion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "period conclusion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "period expiration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "completion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "conclusion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "expiration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "period close": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "period finish": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "period last": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "period stop": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "mart_v_all_funnel_daily.funnel_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "funnel_date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "funnel date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "funnel_date": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "funnel moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "funnel period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "mart_v_all_funnel_daily.item_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "item_key"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "item key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "item_key": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "product key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "element key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "entry key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "article key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "object key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "piece key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "token key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "main": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "basic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "fundamental": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.open_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "open_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "open count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "open_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "open amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.cart_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "cart_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cart count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cart_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "cart amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.order_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "order_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "order count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "order amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.order_sum": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "order_sum"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "order sum": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "order_sum": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "order summation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "order aggregation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "order total": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "order aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "order amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.buyout_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "buyout_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "buyout count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "buyout_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "buyout amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.buyout_sum": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "buyout_sum"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "buyout sum": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "buyout_sum": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "buyout summation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "buyout aggregation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "buyout total": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "buyout aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "buyout amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.cancel_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "cancel_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cancel count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cancel_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "cancel amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.cancel_sum": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "cancel_sum"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cancel sum": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cancel_sum": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "cancel summation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "cancel aggregation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "cancel total": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "cancel aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "cancel amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.add_to_cart_percent": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "add_to_cart_percent"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "add to cart percent": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "add_to_cart_percent": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "add to tumbril percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "add to wain percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "add to wagon percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "add to dray percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "add to handcart percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "add to pushcart percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "add to cart percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "add to barrow percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "add to cart ratio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "add to cart percentile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.cart_to_order_percent": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "cart_to_order_percent"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "cart to order percent": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "cart_to_order_percent": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "tumbril to order percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "wain to order percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.514
+			          }
+			        },
+			        {
+			          "wagon to order percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "dray to order percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.499
+			          }
+			        },
+			        {
+			          "handcart to order percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "pushcart to order percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "barrow to order percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "trolley to order percent": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.474
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.buyout_percent": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "buyout_percent"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "buyout percent": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "buyout_percent": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "buyout percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "buyout ratio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "buyout percentile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "buyout part": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "buyout proportion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "buyout fraction": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.avg_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "avg_price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "avg price": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "avg_price": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "average price": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "avg value": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "avg worth": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "avg fee": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "avg charge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "avg amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "avg bill": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "avg rate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "avg expense": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "avg cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.add_to_wishlist": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "add_to_wishlist"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "add to wishlist": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "add_to_wishlist": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.localization_percent": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "localization_percent"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "localization percent": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "localization_percent": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "localization percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "localization ratio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "localization percentile": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "localization part": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "localization proportion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "localization fraction": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.product_rating": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "product_rating"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "product rating": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "product_rating": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "rating": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "artifact rating": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "item rating": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "merchandise rating": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "produce rating": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "product assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "product evaluation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "evaluation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "product score": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "product grade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.feedback_rating": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "feedback_rating"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "feedback rating": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "feedback_rating": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "rating": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "feedback assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "feedback evaluation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "assessment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "evaluation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "feedback score": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "feedback grade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "feedback ranking": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "feedback mark": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "score": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "grade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.stocks_wb": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "stocks_wb"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stocks wb": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "stock wb": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "stocks_wb": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "wb": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily.stocks_mp": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_funnel_daily",
+			          "ConceptualProperty": "stocks_mp"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stocks mp": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "stock mp": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "stocks_mp": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "mp": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
-			    "mart_v_all_stocks_daily_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_stocks_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_stocks_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_stocks_daily"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_stocks_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_stocks_dailies_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_stocks_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_v_all_stocks_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_sales_pnl_daily_has_mart_dim_item": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_sales_pnl_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_sales_pnl_daily"
-			          }
-			        },
-			        "mart_dim_item": {
-			          "Target": {
-			            "Entity": "mart_dim_item"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_item"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_items"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_item"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_items_have_mart_v_all_sales_pnl_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_sales_pnl_daily_has_mart_dim_marketplace": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_sales_pnl_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_sales_pnl_daily"
-			          }
-			        },
-			        "mart_dim_marketplace": {
-			          "Target": {
-			            "Entity": "mart_dim_marketplace"
-			          },
-			          "Nouns": [
-			            {
-			              "marketplace": {
-			                "State": "Generated"
-			              }
-			            }
-			          ]
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_marketplace"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_marketplaces"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_marketplace"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_marketplaces_have_mart_v_all_sales_pnl_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_sales_pnl_daily_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_sales_pnl_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_sales_pnl_daily"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_v_all_sales_pnl_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_orders_daily_has_mart_dim_delivery_schema": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_orders_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_orders_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_orders_daily"
-			          }
-			        },
-			        "mart_dim_delivery_schema": {
-			          "Target": {
-			            "Entity": "mart_dim_delivery_schema"
-			          },
-			          "Nouns": [
-			            {
-			              "delivery schema": {
-			                "State": "Generated"
-			              }
-			            },
-			            {
-			              "schema": {
-			                "State": "Generated"
-			              }
-			            }
-			          ]
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_orders_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_delivery_schema"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_orders_dailies_have_mart_dim_delivery_schemas"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_delivery_schema"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_orders_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_delivery_schemas_have_mart_v_all_orders_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_orders_daily_has_mart_dim_item": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_orders_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_orders_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_orders_daily"
-			          }
-			        },
-			        "mart_dim_item": {
-			          "Target": {
-			            "Entity": "mart_dim_item"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_orders_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_item"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_orders_dailies_have_mart_dim_items"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_item"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_orders_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_items_have_mart_v_all_orders_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_orders_daily_has_mart_dim_marketplace": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_orders_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_orders_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_orders_daily"
-			          }
-			        },
-			        "mart_dim_marketplace": {
-			          "Target": {
-			            "Entity": "mart_dim_marketplace"
-			          },
-			          "Nouns": [
-			            {
-			              "marketplace": {
-			                "State": "Generated"
-			              }
-			            }
-			          ]
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_orders_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_marketplace"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_orders_dailies_have_mart_dim_marketplaces"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_marketplace"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_orders_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_marketplaces_have_mart_v_all_orders_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_orders_daily_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_orders_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_orders_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_orders_daily"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_orders_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_orders_dailies_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_orders_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_v_all_orders_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_advert_daily_has_mart_dim_item": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_advert_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_advert_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_advert_daily"
-			          }
-			        },
-			        "mart_dim_item": {
-			          "Target": {
-			            "Entity": "mart_dim_item"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_advert_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_item"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_advert_dailies_have_mart_dim_items"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_item"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_advert_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_items_have_mart_v_all_advert_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_advert_daily_has_mart_dim_marketplace": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_advert_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_advert_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_advert_daily"
-			          }
-			        },
-			        "mart_dim_marketplace": {
-			          "Target": {
-			            "Entity": "mart_dim_marketplace"
-			          },
-			          "Nouns": [
-			            {
-			              "marketplace": {
-			                "State": "Generated"
-			              }
-			            }
-			          ]
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_advert_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_marketplace"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_advert_dailies_have_mart_dim_marketplaces"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_marketplace"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_advert_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_marketplaces_have_mart_v_all_advert_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_advert_daily_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_advert_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_advert_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_advert_daily"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_advert_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_advert_dailies_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_advert_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_v_all_advert_dailies"
-			        }
-			      ]
-			    },
-			    "mart_fct_stocks_daily_sku_has_mart_dim_warehouse": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_stocks_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_stocks_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_stocks_daily_sku"
-			          }
-			        },
-			        "mart_dim_warehouse": {
-			          "Target": {
-			            "Entity": "mart_dim_warehouse"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_warehouse"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_warehouses"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_warehouse"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_warehouses_have_mart_fct_stocks_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_fct_stocks_daily_sku_has_mart_dim_sku": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_stocks_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_stocks_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_stocks_daily_sku"
-			          }
-			        },
-			        "mart_dim_sku": {
-			          "Target": {
-			            "Entity": "mart_dim_sku"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_skus"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_skus_have_mart_fct_stocks_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_fct_stocks_daily_sku_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_stocks_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_stocks_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_stocks_daily_sku"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_fct_stocks_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_fct_sales_pnl_daily_sku_has_mart_dim_sku": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_sales_pnl_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_sales_pnl_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_sales_pnl_daily_sku"
-			          }
-			        },
-			        "mart_dim_sku": {
-			          "Target": {
-			            "Entity": "mart_dim_sku"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_sales_pnl_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_sales_pnl_daily_skus_have_mart_dim_skus"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_sales_pnl_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_skus_have_mart_fct_sales_pnl_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_fct_sales_pnl_daily_sku_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_sales_pnl_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_sales_pnl_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_sales_pnl_daily_sku"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_sales_pnl_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_sales_pnl_daily_skus_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_sales_pnl_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_fct_sales_pnl_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_fct_orders_daily_sku_has_mart_dim_warehouse": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_orders_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_orders_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_orders_daily_sku"
-			          }
-			        },
-			        "mart_dim_warehouse": {
-			          "Target": {
-			            "Entity": "mart_dim_warehouse"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_orders_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_warehouse"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_orders_daily_skus_have_mart_dim_warehouses"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_warehouse"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_orders_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_warehouses_have_mart_fct_orders_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_fct_orders_daily_sku_has_mart_dim_time": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_orders_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_orders_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_orders_daily_sku"
-			          }
-			        },
-			        "mart_dim_time": {
-			          "Target": {
-			            "Entity": "mart_dim_time"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_orders_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_time"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_orders_daily_skus_have_mart_dim_times"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_time"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_orders_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_times_have_mart_fct_orders_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_fct_orders_daily_sku_has_mart_dim_sku": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_orders_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_orders_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_orders_daily_sku"
-			          }
-			        },
-			        "mart_dim_sku": {
-			          "Target": {
-			            "Entity": "mart_dim_sku"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_orders_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_orders_daily_skus_have_mart_dim_skus"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_orders_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_skus_have_mart_fct_orders_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_fct_orders_daily_sku_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_orders_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_orders_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_orders_daily_sku"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_orders_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_orders_daily_skus_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_orders_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_fct_orders_daily_skus"
-			        }
-			      ]
-			    },
 			    "mart_fct_funnel_card_has_mart_dim_date": {
 			      "Binding": {
 			        "ConceptualEntity": "mart fct_funnel_cards"
@@ -19175,6 +20161,732 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_dim_cards_have_mart_dim_skus"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_stocks_mp": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.stocks_mp": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.stocks_mp"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.stocks_mp"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_stocks_mp"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_stocks_wb": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.stocks_wb": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.stocks_wb"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.stocks_wb"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_stocks_wb"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_feedback_rating": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.feedback_rating": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.feedback_rating"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.feedback_rating"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_feedback_rating"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_product_rating": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.product_rating": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.product_rating"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.product_rating"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_product_rating"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_localization_percent": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.localization_percent": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.localization_percent"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.localization_percent"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_localization_percent"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_add_to_wishlist": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.add_to_wishlist": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.add_to_wishlist"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.add_to_wishlist"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_add_to_wishlist"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_avg_price": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.avg_price": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.avg_price"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.avg_price"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_avg_prices"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_buyout_percent": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.buyout_percent": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.buyout_percent"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.buyout_percent"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_buyout_percent"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_cart_to_order_percent": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.cart_to_order_percent": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.cart_to_order_percent"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.cart_to_order_percent"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_cart_to_order_percent"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_add_to_cart_percent": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.add_to_cart_percent": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.add_to_cart_percent"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.add_to_cart_percent"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_add_to_cart_percent"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_cancel_sum": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.cancel_sum": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.cancel_sum"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.cancel_sum"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_cancel_sums"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_cancel_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.cancel_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.cancel_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.cancel_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_cancel_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_buyout_sum": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.buyout_sum": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.buyout_sum"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.buyout_sum"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_buyout_sums"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_buyout_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.buyout_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.buyout_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.buyout_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_buyout_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_order_sum": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.order_sum": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.order_sum"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.order_sum"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_order_sums"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_order_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.order_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.order_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.order_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_order_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_cart_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.cart_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.cart_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.cart_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_cart_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_open_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.open_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.open_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.open_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_open_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_funnel_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.funnel_date": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.funnel_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.funnel_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_funnel_dates"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_period_end": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.period_end": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.period_end"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.period_end"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_period_ends"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_period_start": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.period_start": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.period_start"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily.period_start"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_period_starts"
+			        }
+			      ]
+			    },
+			    "mart_dim_item_has_category_name": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_items"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        },
+			        "mart_dim_item.category_name": {
+			          "Target": {
+			            "Entity": "mart_dim_item.category_name"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item.category_name"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_category_names"
 			        }
 			      ]
 			    },
@@ -28649,6 +30361,48 @@ cultureInfo ru-RU
 			        }
 			      ]
 			    },
+			    "mart_v_all_funnel_daily_is_funnelled_on_funnel_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_v_all_funnel_daily.funnel_date": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily.funnel_date"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "When": {
+			          "Role": "mart_v_all_funnel_daily.funnel_date"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Verb": {
+			            "Verbs": [
+			              {
+			                "funnel": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.9,
+			          "ID": "mart_v_all_funnel_dailies_are_funnelled_on_funnel_dates"
+			        }
+			      ]
+			    },
 			    "mart_v_all_orders_hourly_is_ordered_on_order_date": {
 			      "Binding": {
 			        "ConceptualEntity": "mart v_all_orders_hourly"
@@ -28948,6 +30702,959 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "some_mart_dim_dates_are_weekend_mart_dim_dates"
+			        }
+			      ]
+			    },
+			    "mart_fct_orders_daily_sku_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_orders_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_orders_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_orders_daily_sku"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_orders_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_orders_daily_skus_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_orders_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_fct_orders_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_orders_daily_sku_has_mart_dim_sku": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_orders_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_orders_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_orders_daily_sku"
+			          }
+			        },
+			        "mart_dim_sku": {
+			          "Target": {
+			            "Entity": "mart_dim_sku"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_orders_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_orders_daily_skus_have_mart_dim_skus"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_orders_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_skus_have_mart_fct_orders_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_orders_daily_sku_has_mart_dim_time": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_orders_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_orders_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_orders_daily_sku"
+			          }
+			        },
+			        "mart_dim_time": {
+			          "Target": {
+			            "Entity": "mart_dim_time"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_orders_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_time"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_orders_daily_skus_have_mart_dim_times"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_time"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_orders_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_times_have_mart_fct_orders_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_orders_daily_sku_has_mart_dim_warehouse": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_orders_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_orders_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_orders_daily_sku"
+			          }
+			        },
+			        "mart_dim_warehouse": {
+			          "Target": {
+			            "Entity": "mart_dim_warehouse"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_orders_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_warehouse"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_orders_daily_skus_have_mart_dim_warehouses"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_warehouse"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_orders_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_warehouses_have_mart_fct_orders_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_sales_pnl_daily_sku_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_sales_pnl_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_sales_pnl_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_sales_pnl_daily_sku"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_sales_pnl_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_sales_pnl_daily_skus_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_sales_pnl_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_fct_sales_pnl_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_sales_pnl_daily_sku_has_mart_dim_sku": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_sales_pnl_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_sales_pnl_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_sales_pnl_daily_sku"
+			          }
+			        },
+			        "mart_dim_sku": {
+			          "Target": {
+			            "Entity": "mart_dim_sku"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_sales_pnl_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_sales_pnl_daily_skus_have_mart_dim_skus"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_sales_pnl_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_skus_have_mart_fct_sales_pnl_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_stocks_daily_sku_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_stocks_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_stocks_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_stocks_daily_sku"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_fct_stocks_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_stocks_daily_sku_has_mart_dim_sku": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_stocks_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_stocks_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_stocks_daily_sku"
+			          }
+			        },
+			        "mart_dim_sku": {
+			          "Target": {
+			            "Entity": "mart_dim_sku"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_skus"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_skus_have_mart_fct_stocks_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_stocks_daily_sku_has_mart_dim_warehouse": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_stocks_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_stocks_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_stocks_daily_sku"
+			          }
+			        },
+			        "mart_dim_warehouse": {
+			          "Target": {
+			            "Entity": "mart_dim_warehouse"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_warehouse"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_warehouses"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_warehouse"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_warehouses_have_mart_fct_stocks_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_v_all_advert_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_advert_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_advert_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_advert_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_advert_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_advert_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_advert_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_advert_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_advert_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_advert_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_advert_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_advert_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_advert_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_advert_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_advert_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_advert_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_advert_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_advert_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_advert_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_advert_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_advert_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_advert_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_advert_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_advert_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_orders_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_orders_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_orders_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_orders_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_orders_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_orders_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_mart_dim_delivery_schema": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "mart_dim_delivery_schema": {
+			          "Target": {
+			            "Entity": "mart_dim_delivery_schema"
+			          },
+			          "Nouns": [
+			            {
+			              "delivery schema": {
+			                "State": "Generated"
+			              }
+			            },
+			            {
+			              "schema": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_delivery_schema"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_mart_dim_delivery_schemas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_delivery_schema"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_orders_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_delivery_schemas_have_mart_v_all_orders_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_sales_pnl_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_sales_pnl_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_sales_pnl_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_stocks_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_stocks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_stocks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_stocks_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_stocks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_stocks_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_stocks_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_stocks_dailies"
 			        }
 			      ]
 			    },
@@ -29296,6 +32003,151 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_dim_dates_have_mart_v_all_orders_hourlies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_funnel_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_funnel_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_funnel_dailies"
 			        }
 			      ]
 			    }
