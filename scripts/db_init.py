@@ -15,10 +15,11 @@ MART_BASE_SQL_FILES = {
     "02_dim_times.sql",
 }
 MART_COMMON_SQL_FILES = {
-    "24_dim_marketplace.sql",
-    "25_dim_delivery_schema.sql",
-    "26_dim_items.sql",
-    "27_v_all_orders_hourly.sql",
+    "24_v_all_funnel_daily.sql",
+    "25_dim_marketplace.sql",
+    "26_dim_delivery_schema.sql",
+    "27_dim_items.sql",
+    "28_v_all_orders_hourly.sql",
 }
 
 

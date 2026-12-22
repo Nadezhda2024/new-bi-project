@@ -35,6 +35,12 @@ WITH all_keys AS (
     SELECT marketplace, item_key
     FROM mart.v_all_advert_daily
     WHERE item_key IS NOT NULL
+
+    UNION ALL
+
+    SELECT marketplace, item_key
+    FROM mart.v_all_funnel_daily
+    WHERE item_key IS NOT NULL
 ),
 unique_keys AS (
     SELECT DISTINCT ON (item_key)

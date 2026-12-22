@@ -16298,6 +16298,16 @@ cultureInfo ru-RU
 			            },
 			            "Weight": 0.582
 			          }
+			        },
+			        {
+			          "Товар": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -17794,9 +17804,471 @@ cultureInfo ru-RU
 			          }
 			        }
 			      ]
+			    },
+			    "entity__меры.плитки_товаров_HTML": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Плитки товаров (HTML)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "плитки товаров (HTML)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "плитки товаров": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "mart_v_all_stocks_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_stocks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_stocks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_stocks_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_stocks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_stocks_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_stocks_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_stocks_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_sales_pnl_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_sales_pnl_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_sales_pnl_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_mart_dim_delivery_schema": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "mart_dim_delivery_schema": {
+			          "Target": {
+			            "Entity": "mart_dim_delivery_schema"
+			          },
+			          "Nouns": [
+			            {
+			              "delivery schema": {
+			                "State": "Generated"
+			              }
+			            },
+			            {
+			              "schema": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_delivery_schema"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_mart_dim_delivery_schemas"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_delivery_schema"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_orders_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_delivery_schemas_have_mart_v_all_orders_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_orders_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_orders_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_orders_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_orders_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_orders_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_orders_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_advert_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_advert_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_advert_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_advert_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_advert_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_advert_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_advert_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_advert_dailies"
+			        }
+			      ]
+			    },
 			    "mart_v_all_advert_daily_has_mart_dim_marketplace": {
 			      "Binding": {
 			        "ConceptualEntity": "mart v_all_advert_daily"
@@ -18703,6 +19175,105 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_dim_cards_have_mart_dim_skus"
+			        }
+			      ]
+			    },
+			    "mart_v_all_stocks_daily_has_entity__меры_плитки_товаров_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_stocks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_stocks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_stocks_daily"
+			          }
+			        },
+			        "entity__меры.плитки_товаров_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.плитки_товаров_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_stocks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.плитки_товаров_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_stocks_dailies_have_плитки_товаров_HTML"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_entity__меры_плитки_товаров_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "entity__меры.плитки_товаров_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.плитки_товаров_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.плитки_товаров_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_плитки_товаров_HTML"
+			        }
+			      ]
+			    },
+			    "mart_dim_item_has_entity__меры_плитки_товаров_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_items"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        },
+			        "entity__меры.плитки_товаров_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.плитки_товаров_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.плитки_товаров_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_плитки_товаров_HTML"
 			        }
 			      ]
 			    },
@@ -28377,446 +28948,6 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "some_mart_dim_dates_are_weekend_mart_dim_dates"
-			        }
-			      ]
-			    },
-			    "mart_v_all_advert_daily_has_mart_dim_item": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_advert_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_advert_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_advert_daily"
-			          }
-			        },
-			        "mart_dim_item": {
-			          "Target": {
-			            "Entity": "mart_dim_item"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_advert_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_item"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_advert_dailies_have_mart_dim_items"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_item"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_advert_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_items_have_mart_v_all_advert_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_orders_daily_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_orders_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_orders_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_orders_daily"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_orders_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_orders_dailies_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_orders_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_v_all_orders_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_orders_daily_has_mart_dim_marketplace": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_orders_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_orders_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_orders_daily"
-			          }
-			        },
-			        "mart_dim_marketplace": {
-			          "Target": {
-			            "Entity": "mart_dim_marketplace"
-			          },
-			          "Nouns": [
-			            {
-			              "marketplace": {
-			                "State": "Generated"
-			              }
-			            }
-			          ]
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_orders_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_marketplace"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_orders_dailies_have_mart_dim_marketplaces"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_marketplace"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_orders_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_marketplaces_have_mart_v_all_orders_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_orders_daily_has_mart_dim_item": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_orders_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_orders_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_orders_daily"
-			          }
-			        },
-			        "mart_dim_item": {
-			          "Target": {
-			            "Entity": "mart_dim_item"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_orders_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_item"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_orders_dailies_have_mart_dim_items"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_item"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_orders_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_items_have_mart_v_all_orders_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_orders_daily_has_mart_dim_delivery_schema": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_orders_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_orders_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_orders_daily"
-			          }
-			        },
-			        "mart_dim_delivery_schema": {
-			          "Target": {
-			            "Entity": "mart_dim_delivery_schema"
-			          },
-			          "Nouns": [
-			            {
-			              "delivery schema": {
-			                "State": "Generated"
-			              }
-			            },
-			            {
-			              "schema": {
-			                "State": "Generated"
-			              }
-			            }
-			          ]
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_orders_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_delivery_schema"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_orders_dailies_have_mart_dim_delivery_schemas"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_delivery_schema"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_orders_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_delivery_schemas_have_mart_v_all_orders_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_sales_pnl_daily_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_sales_pnl_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_sales_pnl_daily"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_v_all_sales_pnl_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_sales_pnl_daily_has_mart_dim_marketplace": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_sales_pnl_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_sales_pnl_daily"
-			          }
-			        },
-			        "mart_dim_marketplace": {
-			          "Target": {
-			            "Entity": "mart_dim_marketplace"
-			          },
-			          "Nouns": [
-			            {
-			              "marketplace": {
-			                "State": "Generated"
-			              }
-			            }
-			          ]
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_marketplace"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_marketplaces"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_marketplace"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_marketplaces_have_mart_v_all_sales_pnl_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_sales_pnl_daily_has_mart_dim_item": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_sales_pnl_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_sales_pnl_daily"
-			          }
-			        },
-			        "mart_dim_item": {
-			          "Target": {
-			            "Entity": "mart_dim_item"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_item"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_sales_pnl_dailies_have_mart_dim_items"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_item"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_sales_pnl_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_items_have_mart_v_all_sales_pnl_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_stocks_daily_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_stocks_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_stocks_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_stocks_daily"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_stocks_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_stocks_dailies_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_stocks_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_v_all_stocks_dailies"
 			        }
 			      ]
 			    },
