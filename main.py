@@ -1,9 +1,7 @@
 import time
 import sys
 import os
-
-# Период зафиксирован под текущие финансовые отчёты.
-API_DATE_FROM = "2026-11-02T00:00:00"
+from datetime import date, timedelta
 
 # Подключаем наш wb_client из папки scripts
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -142,6 +140,9 @@ def run_pipeline_optimized_test():
     pipeline_session_id = "pipeline-session-test"
     write_json_log("INFO", pipeline_session_id, "PIPELINE", "START", message="Запуск оптимизированного пайплайна")
     start_time = time.time()
+    yesterday = date.today() - timedelta(days=1)
+    date_from = (yesterday - timedelta(days=13)).isoformat()
+    date_to = yesterday.isoformat()
     
     try:
         # 1. Выгрузка каталога товаров (1 запрос)
@@ -220,7 +221,7 @@ def run_pipeline_optimized_test():
         # 2. Выгрузка ЗАКАЗОВ пакетом (1 запрос вместо 6)
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "ORDERS_START", message="Выгрузка заказов единым пакетом")
         url_orders = "https://statistics-api.wildberries.ru/api/v1/supplier/orders"
-        resp_orders = safe_request("GET", url_orders, headers=headers_stat, params={"dateFrom": API_DATE_FROM, "flag": 0}, timeout=120)
+        resp_orders = safe_request("GET", url_orders, headers=headers_stat, params={"dateFrom": date_from, "flag": 0}, timeout=120)
         raw_orders = resp_orders.json() if isinstance(resp_orders.json(), list) else []
         insert_orders_to_staging(raw_orders)
         
@@ -231,7 +232,7 @@ def run_pipeline_optimized_test():
         # 3. Выгрузка ПРОДАЖ пакетом (1 запрос вместо 6)
         write_json_log("INFO", pipeline_session_id, "PIPELINE", "SALES_START", message="Выгрузка продаж единым пакетом")
         url_sales = "https://statistics-api.wildberries.ru/api/v1/supplier/sales"
-        resp_sales = safe_request("GET", url_sales, headers=headers_stat, params={"dateFrom": API_DATE_FROM, "flag": 0}, timeout=120)
+        resp_sales = safe_request("GET", url_sales, headers=headers_stat, params={"dateFrom": date_from, "flag": 0}, timeout=120)
         raw_sales = resp_sales.json() if isinstance(resp_sales.json(), list) else []
         insert_sales_to_staging(raw_sales)
         
@@ -270,10 +271,16 @@ def run_pipeline_optimized_test():
             message="Выгрузка аналитики воронки продаж",
         )
         try:
-            raw_sales_funnel_products_count = load_raw_sales_funnel_products(
-                period_start=API_DATE_FROM[:10],
-                period_end="2026-11-30",
-            )
+            raw_sales_funnel_products_count = 0
+            for day_offset in range(6, -1, -1):
+                day = yesterday - timedelta(days=day_offset)
+                period = day.isoformat()
+                raw_sales_funnel_products_count += load_raw_sales_funnel_products(
+                    period_start=period,
+                    period_end=period,
+                )
+                if day_offset > 0:
+                    time.sleep(21.0)
             write_json_log(
                 "INFO",
                 pipeline_session_id,
@@ -304,8 +311,8 @@ def run_pipeline_optimized_test():
         )
         try:
             raw_advert_data_counts = load_raw_advert_data(
-                date_from=API_DATE_FROM[:10],
-                date_to="2026-11-30",
+                date_from=date_from,
+                date_to=date_to,
             )
             write_json_log(
                 "INFO",

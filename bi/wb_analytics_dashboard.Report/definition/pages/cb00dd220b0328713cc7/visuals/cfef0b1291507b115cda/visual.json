@@ -4,10 +4,10 @@
   "position": {
     "x": 1089.6621963761161,
     "y": 71.918902028676939,
-    "z": 3,
+    "z": 2000,
     "height": 100,
     "width": 228.57142857142858,
-    "tabOrder": 3
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -37,7 +37,15 @@
     "objects": {
       "general": [
         {
-          "properties": {}
+          "properties": {
+            "selfFilterEnabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
         }
       ]
     },
