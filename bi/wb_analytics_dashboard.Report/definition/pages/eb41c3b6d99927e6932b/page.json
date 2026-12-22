@@ -31,8 +31,6 @@
       {
         "name": "7791b62baad0cc9a041c",
         "boundFilter": "643f4bf1e6e4335124a6",
-        "asAggregation": false,
-        "qnaSingleSelectRequired": false,
         "fieldExpr": {
           "Column": {
             "Expression": {

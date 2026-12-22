@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6e4f881ea8a0b745b6aa",
+  "position": {
+    "x": 1336,
+    "y": 42,
+    "z": 3000,
+    "height": 100,
+    "width": 228.57142857142858,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "advancedSlicerVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart dim_delivery_schema"
+                    }
+                  },
+                  "Property": "delivery_schema"
+                }
+              },
+              "queryRef": "mart dim_delivery_schema.delivery_schema",
+              "nativeQueryRef": "Схема доставки",
+              "displayName": "Схема доставки"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
