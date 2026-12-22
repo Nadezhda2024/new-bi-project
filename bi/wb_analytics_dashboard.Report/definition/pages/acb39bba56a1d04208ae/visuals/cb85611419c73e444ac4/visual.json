@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "cb85611419c73e444ac4",
   "position": {
-    "x": 1010,
-    "y": 586.66666666666674,
-    "z": 19002,
-    "height": 428.33333333333337,
-    "width": 880,
-    "tabOrder": 19002
+    "x": 980.66878015161956,
+    "y": 586.03004824259131,
+    "z": 21000,
+    "height": 428.51330117160575,
+    "width": 873.96388697450027,
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "mart dim_marketplace.marketplace_name",
-              "nativeQueryRef": "marketplace_name",
-              "active": true
+              "nativeQueryRef": "Площадка",
+              "active": true,
+              "displayName": "Площадка"
             }
           ]
         },

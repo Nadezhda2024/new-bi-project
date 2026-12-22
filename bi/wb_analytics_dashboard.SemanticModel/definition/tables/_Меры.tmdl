@@ -235,32 +235,32 @@ table _Меры
 		lineageTag: 19191919-1919-1919-1919-191919191919
 
 	measure 'Выручка (чистая)' = SUM('mart v_all_sales_pnl_daily'[net_revenue])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 01. Финансы и P&L
 		lineageTag: 20000001-0000-0000-0000-000000000001
 
 	measure 'Себестоимость (COGS)' = SUM('mart v_all_sales_pnl_daily'[cogs_rub])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 01. Финансы и P&L
 		lineageTag: 20000001-0000-0000-0000-000000000002
 
 	measure 'Комиссия площадки' = SUM('mart v_all_sales_pnl_daily'[commission_rub])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 01. Финансы и P&L
 		lineageTag: 20000001-0000-0000-0000-000000000003
 
 	measure 'Логистика площадки' = SUM('mart v_all_sales_pnl_daily'[logistics_rub])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 01. Финансы и P&L
 		lineageTag: 20000001-0000-0000-0000-000000000004
 
 	measure 'Прочие удержания' = SUM('mart v_all_sales_pnl_daily'[other_fees_rub])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 01. Финансы и P&L
 		lineageTag: 20000001-0000-0000-0000-000000000005
 
 	measure 'Маржинальная прибыль (все)' = SUM('mart v_all_sales_pnl_daily'[marginal_profit])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 01. Финансы и P&L
 		lineageTag: 20000001-0000-0000-0000-000000000006
 
@@ -270,7 +270,7 @@ table _Меры
 		lineageTag: 20000001-0000-0000-0000-000000000007
 
 	measure 'Маржа после рекламы (все)' = [Маржинальная прибыль (все)] - [Расход на рекламу (все)]
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 01. Финансы и P&L
 		lineageTag: 20000001-0000-0000-0000-000000000008
 
@@ -295,7 +295,7 @@ table _Меры
 		lineageTag: 20000002-0000-0000-0000-000000000003
 
 	measure 'Заказано руб' = SUM('mart v_all_orders_daily'[ordered_sum])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 02. Заказы и выкупы
 		lineageTag: 20000002-0000-0000-0000-000000000004
 
@@ -305,7 +305,7 @@ table _Меры
 		lineageTag: 20000002-0000-0000-0000-000000000005
 
 	measure 'Доставлено руб' = SUM('mart v_all_orders_daily'[delivered_sum])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 02. Заказы и выкупы
 		lineageTag: 20000002-0000-0000-0000-000000000006
 
@@ -315,7 +315,7 @@ table _Меры
 		lineageTag: 20000002-0000-0000-0000-000000000007
 
 	measure 'Отменено руб' = SUM('mart v_all_orders_daily'[cancelled_sum])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 02. Заказы и выкупы
 		lineageTag: 20000002-0000-0000-0000-000000000008
 
@@ -382,7 +382,7 @@ table _Меры
 		lineageTag: 20000004-0000-0000-0000-000000000002
 
 	measure 'Расход на рекламу (все)' = SUM('mart v_all_advert_daily'[ad_spend])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 04. Реклама
 		lineageTag: 20000004-0000-0000-0000-000000000003
 
@@ -392,7 +392,7 @@ table _Меры
 		lineageTag: 20000004-0000-0000-0000-000000000004
 
 	measure 'Рекламные заказы руб' = SUM('mart v_all_advert_daily'[ad_orders_sum])
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 04. Реклама
 		lineageTag: 20000004-0000-0000-0000-000000000005
 
@@ -402,12 +402,12 @@ table _Меры
 		lineageTag: 20000004-0000-0000-0000-000000000006
 
 	measure 'CPC (цена клика)' = DIVIDE([Расход на рекламу (все)], [Клики (все)], 0)
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 04. Реклама
 		lineageTag: 20000004-0000-0000-0000-000000000007
 
 	measure 'CPO (цена заказа)' = DIVIDE([Расход на рекламу (все)], [Рекламные заказы шт], 0)
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 04. Реклама
 		lineageTag: 20000004-0000-0000-0000-000000000008
 
@@ -427,22 +427,22 @@ table _Меры
 		lineageTag: 20000004-0000-0000-0000-000000000011
 
 	measure 'Средний чек (выкуп)' = DIVIDE([Выручка (чистая)], [Продажи (выкупы) шт], 0)
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 05. Юнит-экономика
 		lineageTag: 20000005-0000-0000-0000-000000000001
 
 	measure 'Маржа на 1 шт (UE)' = DIVIDE([Маржинальная прибыль (все)], [Продажи (выкупы) шт], 0)
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 05. Юнит-экономика
 		lineageTag: 20000005-0000-0000-0000-000000000002
 
 	measure 'Логистика на 1 шт' = DIVIDE([Логистика площадки], [Продажи (выкупы) шт], 0)
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 05. Юнит-экономика
 		lineageTag: 20000005-0000-0000-0000-000000000003
 
 	measure 'Чистая прибыль на 1 шт (после рекл.)' = DIVIDE([Маржа после рекламы (все)], [Продажи (выкупы) шт], 0)
-		formatString: #,0.00\ "₽";-#,0.00\ "₽";0.00\ "₽"
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
 		displayFolder: 05. Юнит-экономика
 		lineageTag: 20000005-0000-0000-0000-000000000004
 

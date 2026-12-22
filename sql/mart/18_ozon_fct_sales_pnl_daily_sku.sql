@@ -60,18 +60,20 @@ components AS (
         ) FILTER (
             WHERE accrued_category = 'POSTING'
         ), 0) AS coinvestment_rub,
-        COALESCE(SUM(
+        -COALESCE(SUM(
             COALESCE(commission_amount, 0) * quantity
         ) FILTER (
             WHERE accrued_category = 'POSTING'
         ), 0) AS commission_rub,
-        COALESCE(SUM(delivery_amount) FILTER (
-            WHERE accrued_category = 'POSTING'
-        ), 0)
-        + COALESCE(SUM(accrued_amount) FILTER (
-            WHERE accrued_category = 'ITEM'
-        ), 0) AS logistics_rub,
-        COALESCE(SUM(accrued_amount) FILTER (
+        -(
+            COALESCE(SUM(delivery_amount) FILTER (
+                WHERE accrued_category = 'POSTING'
+            ), 0)
+            + COALESCE(SUM(accrued_amount) FILTER (
+                WHERE accrued_category = 'ITEM'
+            ), 0)
+        ) AS logistics_rub,
+        -COALESCE(SUM(accrued_amount) FILTER (
             WHERE accrued_category IN ('ITEM', 'NON_ITEM', 'CONTAINER')
               AND type_id IS DISTINCT FROM 41
         ), 0) AS other_fees_rub,

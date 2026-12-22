@@ -4,10 +4,10 @@
   "position": {
     "x": 60,
     "y": 586.66666666666674,
-    "z": 19001,
+    "z": 20000,
     "height": 428.33333333333337,
     "width": 878.33333333333337,
-    "tabOrder": 19001
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -47,6 +47,20 @@
               },
               "queryRef": "_Меры.Выручка (чистая)",
               "nativeQueryRef": "Выручка (чистая)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Маржа после рекламы (все)"
+                }
+              },
+              "queryRef": "_Меры.Маржа после рекламы (все)",
+              "nativeQueryRef": "Маржа после рекламы (все)"
             }
           ]
         }
@@ -69,6 +83,41 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Динамика выручки и маржи по дням'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }
