@@ -60,6 +60,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "delivery_schema",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   }
 }

@@ -1947,6 +1947,16 @@ cultureInfo ru-RU
 			          }
 			        },
 			        {
+			          "Дата": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
 			          "Период": {
 			            "State": "Suggested",
 			            "Source": {
@@ -11071,6 +11081,16 @@ cultureInfo ru-RU
 			          "заказано руб": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "на сумму": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -16613,16 +16633,6 @@ cultureInfo ru-RU
 			            },
 			            "Weight": 0.727
 			          }
-			        },
-			        {
-			          "Площадка": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -17045,6 +17055,28 @@ cultureInfo ru-RU
 			              "Agent": "PowerBI.VisualColumnRename"
 			            },
 			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.расходы_все": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Расходы (все)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "расходы (все)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "расходы": {
+			            "State": "Generated",
+			            "Weight": 0.75
 			          }
 			        }
 			      ]
@@ -18305,6 +18337,72 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_dim_cards_have_mart_dim_skus"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_entity__меры_расходы_все": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "entity__меры.расходы_все": {
+			          "Target": {
+			            "Entity": "entity__меры.расходы_все"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.расходы_все"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_расходы_все"
+			        }
+			      ]
+			    },
+			    "mart_v_all_advert_daily_has_entity__меры_расходы_все": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_advert_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_advert_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_advert_daily"
+			          }
+			        },
+			        "entity__меры.расходы_все": {
+			          "Target": {
+			            "Entity": "entity__меры.расходы_все"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_advert_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.расходы_все"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_advert_dailies_have_расходы_все"
 			        }
 			      ]
 			    },

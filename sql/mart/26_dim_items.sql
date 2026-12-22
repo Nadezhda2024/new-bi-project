@@ -4,8 +4,12 @@ CREATE TABLE IF NOT EXISTS mart.dim_items (
     offer_id TEXT,
     barcode TEXT,
     product_name TEXT,
+    photo_url TEXT,
     current_cost_price NUMERIC
 );
+
+ALTER TABLE mart.dim_items
+    ADD COLUMN IF NOT EXISTS photo_url TEXT;
 
 TRUNCATE TABLE mart.dim_items;
 
@@ -61,7 +65,11 @@ wb_sku_attributes AS (
         sku.barcode AS item_key,
         cards.vendor_code AS offer_id,
         sku.barcode AS barcode,
-        cards.title AS product_name
+        cards.title AS product_name,
+        NULLIF(
+            BTRIM(cards.main_photo_url),
+            'UNKNOWN'
+        ) AS photo_url
     FROM mart.dim_sku AS sku
     JOIN mart.dim_cards AS cards
         ON cards.nm_id = sku.nm_id
@@ -76,7 +84,11 @@ wb_card_attributes AS (
             FROM mart.dim_sku AS sku
             WHERE sku.nm_id = cards.nm_id
         ) AS barcode,
-        cards.title AS product_name
+        cards.title AS product_name,
+        NULLIF(
+            BTRIM(cards.main_photo_url),
+            'UNKNOWN'
+        ) AS photo_url
     FROM mart.dim_cards AS cards
 ),
 ozon_attributes AS (
@@ -89,8 +101,20 @@ ozon_attributes AS (
             WHEN cards.sku = 0
                 THEN 'Реклама Ozon (общий расход без SKU)'
             ELSE cards.name
-        END AS product_name
+        END AS product_name,
+        COALESCE(
+            NULLIF(
+                BTRIM(products.raw_payload -> 'primary_image' ->> 0),
+                ''
+            ),
+            NULLIF(
+                BTRIM(products.raw_payload -> 'images' ->> 0),
+                ''
+            )
+        ) AS photo_url
     FROM mart.ozon_dim_cards AS cards
+    LEFT JOIN staging.ozon_products AS products
+        ON products.sku = cards.sku
 ),
 fallback_attributes AS (
     SELECT * FROM wb_sku_attributes
@@ -109,7 +133,8 @@ resolved_attributes AS (
             WHEN keys.item_key = '0' AND keys.marketplace = 'Ozon'
                 THEN 'Реклама Ozon (общий расход без SKU)'
             ELSE COALESCE(sales.product_name, fallback.product_name)
-        END AS product_name
+        END AS product_name,
+        fallback.photo_url
     FROM unique_keys AS keys
     LEFT JOIN sales_attributes AS sales
         ON sales.item_key = keys.item_key
@@ -124,6 +149,7 @@ INSERT INTO mart.dim_items (
     offer_id,
     barcode,
     product_name,
+    photo_url,
     current_cost_price
 )
 SELECT
@@ -132,6 +158,7 @@ SELECT
     attributes.offer_id,
     attributes.barcode,
     attributes.product_name,
+    attributes.photo_url,
     costs.cost_price
 FROM resolved_attributes AS attributes
 LEFT JOIN LATERAL (

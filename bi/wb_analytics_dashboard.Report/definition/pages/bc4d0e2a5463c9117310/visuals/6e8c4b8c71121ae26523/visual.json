@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "6e8c4b8c71121ae26523",
+  "position": {
+    "x": 1160,
+    "y": 426,
+    "z": 1027,
+    "height": 586,
+    "width": 680,
+    "tabOrder": 1027
+  },
+  "visual": {
+    "visualType": "treemap",
+    "query": {
+      "queryState": {
+        "Group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart dim_items"
+                    }
+                  },
+                  "Property": "product_name"
+                }
+              },
+              "queryRef": "mart dim_items.product_name",
+              "nativeQueryRef": "product_name",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Остаток доступный (на дату)"
+                }
+              },
+              "queryRef": "_Меры.Остаток доступный (на дату)",
+              "nativeQueryRef": "Остаток доступный (на дату)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Оборачиваемость (запас в днях)"
+                }
+              },
+              "queryRef": "_Меры.Оборачиваемость (запас в днях)",
+              "nativeQueryRef": "Оборачиваемость (запас в днях)"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Заказано шт"
+                }
+              },
+              "queryRef": "_Меры.Заказано шт",
+              "nativeQueryRef": "Заказано шт"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

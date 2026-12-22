@@ -18,6 +18,7 @@ MART_COMMON_SQL_FILES = {
     "24_dim_marketplace.sql",
     "25_dim_delivery_schema.sql",
     "26_dim_items.sql",
+    "27_v_all_orders_hourly.sql",
 }
 
 

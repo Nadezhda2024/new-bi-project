@@ -65,6 +65,20 @@
               },
               "queryRef": "_Меры.Маржа после рекламы (все)",
               "nativeQueryRef": "Маржа после рекламы (все)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Расходы (все)"
+                }
+              },
+              "queryRef": "_Меры.Расходы (все)",
+              "nativeQueryRef": "Расходы (все)"
             }
           ]
         }
@@ -115,7 +129,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             }
