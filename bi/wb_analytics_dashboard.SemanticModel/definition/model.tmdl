@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["mart dim_adverts","mart dim_cards","mart dim_date","mart dim_sku","mart dim_times","mart dim_warehouses","mart fct_advert_daily_cards","mart fct_feedbacks_daily_cards","mart fct_funnel_cards","mart fct_orders_daily_sku","mart fct_sales_pnl_daily_sku","mart fct_stocks_daily_sku","_Меры","mart v_all_advert_daily","mart v_all_orders_daily","mart v_all_sales_pnl_daily","mart v_all_stocks_daily","mart dim_delivery_schema","mart dim_items","mart dim_marketplace","mart v_all_orders_hourly"]
+annotation PBI_QueryOrder = ["mart dim_adverts","mart dim_cards","mart dim_date","mart dim_sku","mart dim_times","mart dim_warehouses","mart fct_advert_daily_cards","mart fct_feedbacks_daily_cards","mart fct_funnel_cards","mart fct_orders_daily_sku","mart fct_sales_pnl_daily_sku","mart fct_stocks_daily_sku","_Меры","mart v_all_advert_daily","mart v_all_orders_daily","mart v_all_sales_pnl_daily","mart v_all_stocks_daily","mart dim_delivery_schema","mart dim_items","mart dim_marketplace","mart v_all_orders_hourly","mart v_all_funnel_daily"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -34,6 +34,7 @@ ref table 'mart dim_delivery_schema'
 ref table 'mart dim_items'
 ref table 'mart dim_marketplace'
 ref table 'mart v_all_orders_hourly'
+ref table 'mart v_all_funnel_daily'
 
 ref cultureInfo ru-RU
 

@@ -186,3 +186,15 @@ relationship beb846ec-371e-3a68-edb6-2ba34bbc9a8f
 	fromColumn: 'mart v_all_orders_hourly'.order_date
 	toColumn: 'mart dim_date'.date_id
 
+relationship 7aaa773e-eb9d-9889-142f-9572c32202ef
+	fromColumn: 'mart v_all_funnel_daily'.marketplace
+	toColumn: 'mart dim_marketplace'.marketplace
+
+relationship c6c31373-95e4-701d-2bd2-2d63ba41982e
+	fromColumn: 'mart v_all_funnel_daily'.item_key
+	toColumn: 'mart dim_items'.item_key
+
+relationship 8b78c677-ff66-73d6-42af-6ba8f3e2e64b
+	fromColumn: 'mart v_all_funnel_daily'.funnel_date
+	toColumn: 'mart dim_date'.date_id
+

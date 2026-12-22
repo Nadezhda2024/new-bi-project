@@ -1,0 +1,233 @@
+table 'mart v_all_funnel_daily'
+	lineageTag: 225eb1f3-5079-4fa7-b698-6896b20cab26
+
+	column marketplace
+		dataType: string
+		lineageTag: 0458e1b0-a88d-4691-9201-4787180fd699
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 054b8214-d80f-4ca9-9485-7803fc3cfab9
+		summarizeBy: none
+		sourceColumn: period_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column period_end
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e76f77d6-41cb-4a45-b167-1c597ea7df41
+		summarizeBy: none
+		sourceColumn: period_end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column funnel_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 75927834-22fd-4aea-b28b-49a018c1b465
+		summarizeBy: none
+		sourceColumn: funnel_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column item_key
+		dataType: string
+		lineageTag: de0ff7a1-7ef6-40d0-a11d-a308adeb69fe
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 682b258b-2ec0-43bc-a7f1-211331f1cb92
+		summarizeBy: sum
+		sourceColumn: open_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column cart_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e15c385c-0f87-4c3b-9afa-9b8fcf75529a
+		summarizeBy: sum
+		sourceColumn: cart_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 00a9ba68-c69a-4d1e-8eb5-84697f6ddad5
+		summarizeBy: sum
+		sourceColumn: order_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_sum
+		dataType: double
+		lineageTag: 7705bb67-0820-4128-ae1e-65bce57f14b4
+		summarizeBy: sum
+		sourceColumn: order_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buyout_count
+		dataType: int64
+		formatString: 0
+		lineageTag: bb3e2ee7-787a-438e-affa-741eba509100
+		summarizeBy: sum
+		sourceColumn: buyout_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column buyout_sum
+		dataType: double
+		lineageTag: 16034d98-3045-4c05-83ad-2fd20a7ba1c0
+		summarizeBy: sum
+		sourceColumn: buyout_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cancel_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 43403bdc-38e9-4124-ac87-4bad16eca279
+		summarizeBy: sum
+		sourceColumn: cancel_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancel_sum
+		dataType: double
+		lineageTag: 4d329c3a-0bd9-4f11-a167-13d3ab91e804
+		summarizeBy: sum
+		sourceColumn: cancel_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column add_to_cart_percent
+		dataType: double
+		lineageTag: 19ff9400-94bb-4970-adc7-bfae0c39a98f
+		summarizeBy: sum
+		sourceColumn: add_to_cart_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cart_to_order_percent
+		dataType: double
+		lineageTag: fec8a1c7-4344-4967-b423-d247d26ce037
+		summarizeBy: sum
+		sourceColumn: cart_to_order_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column buyout_percent
+		dataType: double
+		lineageTag: a0191b75-0b9d-42f0-ab25-ae372b238bce
+		summarizeBy: sum
+		sourceColumn: buyout_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_price
+		dataType: double
+		lineageTag: fc9b0f61-b604-4b88-bbd2-d2cdc714da2b
+		summarizeBy: sum
+		sourceColumn: avg_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column add_to_wishlist
+		dataType: int64
+		formatString: 0
+		lineageTag: 19c13fbb-f6e0-4a9b-83cf-bdc6bc91e080
+		summarizeBy: sum
+		sourceColumn: add_to_wishlist
+
+		annotation SummarizationSetBy = Automatic
+
+	column localization_percent
+		dataType: double
+		lineageTag: 7ba05867-3af2-467a-b610-c61889f5d59b
+		summarizeBy: sum
+		sourceColumn: localization_percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_rating
+		dataType: double
+		lineageTag: e65fa67e-8cb7-4f00-b865-387496c2672a
+		summarizeBy: sum
+		sourceColumn: product_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column feedback_rating
+		dataType: double
+		lineageTag: 13248d19-cadf-41e8-bfee-9e3e74f489aa
+		summarizeBy: sum
+		sourceColumn: feedback_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stocks_wb
+		dataType: int64
+		formatString: 0
+		lineageTag: b009428b-0eeb-481c-a0a2-81acc2854e73
+		summarizeBy: sum
+		sourceColumn: stocks_wb
+
+		annotation SummarizationSetBy = Automatic
+
+	column stocks_mp
+		dataType: int64
+		formatString: 0
+		lineageTag: 4693ca96-ec9c-4aea-87ce-c246e3f2ffeb
+		summarizeBy: sum
+		sourceColumn: stocks_mp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart v_all_funnel_daily' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "v_all_funnel_daily"]}[Data]
+				in
+				  #"Переходы 1"
+
