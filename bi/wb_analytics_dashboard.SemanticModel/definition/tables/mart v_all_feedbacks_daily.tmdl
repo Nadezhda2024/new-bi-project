@@ -1,0 +1,138 @@
+table 'mart v_all_feedbacks_daily'
+	lineageTag: da4b072a-bcb1-4065-bf43-e193772a0c97
+
+	column marketplace
+		dataType: string
+		lineageTag: 4ad52eb6-82b1-465c-82ee-13b0c8c52c83
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column feedback_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 06ea486f-819b-4bc1-90d3-faaa2dbc6992
+		summarizeBy: none
+		sourceColumn: feedback_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column item_key
+		dataType: string
+		lineageTag: 821c28b7-0d5d-40d7-8ee9-b556cd03313c
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column feedbacks_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f7c42d5f-ea59-47e0-989c-94552d393b1d
+		summarizeBy: sum
+		sourceColumn: feedbacks_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column valuation_sum
+		dataType: int64
+		formatString: 0
+		lineageTag: e06394a5-6eb8-471d-b82a-f6833d7a3b68
+		summarizeBy: sum
+		sourceColumn: valuation_sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column stars_5_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 11fef1c9-5d9e-4fba-af95-fa89e307eadc
+		summarizeBy: sum
+		sourceColumn: stars_5_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column stars_4_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 612127f5-48b4-4052-b06c-b77255e23777
+		summarizeBy: sum
+		sourceColumn: stars_4_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column stars_3_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b22b1eb-0ada-4503-acef-cd45ad584c2a
+		summarizeBy: sum
+		sourceColumn: stars_3_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column stars_2_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cceaa67-b2bd-4b52-a994-138c3a9241d9
+		summarizeBy: sum
+		sourceColumn: stars_2_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column stars_1_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f5ad093-7a43-4913-81cf-b32eeb7adfc2
+		summarizeBy: sum
+		sourceColumn: stars_1_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column negative_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 48af330b-ad65-42d3-a532-f0e608cf7442
+		summarizeBy: sum
+		sourceColumn: negative_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column answered_feedbacks_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e99f0f5-79d1-458a-93df-c8af67eb2704
+		summarizeBy: sum
+		sourceColumn: answered_feedbacks_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column questions_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f5440ea4-318b-4986-b0d0-c668ad902af6
+		summarizeBy: sum
+		sourceColumn: questions_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column answered_questions_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bba72df-8251-47c6-9fbd-c0c7a23a15be
+		summarizeBy: sum
+		sourceColumn: answered_questions_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'mart v_all_feedbacks_daily' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "v_all_feedbacks_daily"]}[Data]
+				in
+				  #"Переходы 1"
+
