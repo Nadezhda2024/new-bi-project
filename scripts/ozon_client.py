@@ -100,6 +100,8 @@ class OzonClient:
         self.load_funnel = os.getenv(
             "OZON_LOAD_FUNNEL", "false"
         ).strip().lower() in {"1", "true", "yes", "on"}
+        self.load_advert_stats = True
+        self.perf_report_timeout_sec = 120
         self._perf_token = None
 
         if not self.client_id or not self.api_key:
@@ -534,7 +536,8 @@ class OzonClient:
         return None
 
     def _wait_for_report(self, uuid_value):
-        for _ in range(60):
+        deadline = time.monotonic() + self.perf_report_timeout_sec
+        while time.monotonic() < deadline:
             response = self.safe_request(
                 "GET",
                 f"{PERFORMANCE_BASE_URL}/api/client/statistics/{uuid_value}",
@@ -555,7 +558,10 @@ class OzonClient:
                 raise OzonAPIError(
                     f"Отчёт Performance API завершился с ошибкой: {payload}"
                 )
-            time.sleep(5)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            time.sleep(min(5, remaining))
         raise OzonAPIError("Таймаут ожидания отчёта Performance API")
 
     def fetch_advert_stats(self, campaigns, date_from=None, date_to=None):
@@ -658,7 +664,10 @@ class OzonClient:
         log.info("Выгрузка Ozon 9/10: campaigns")
         campaigns = self.fetch_campaigns()
         log.info("Выгрузка Ozon 10/10: advert_stats")
-        advert_stats = self.fetch_advert_stats(campaigns, from_day, to_day)
+        if self.load_advert_stats:
+            advert_stats = self.fetch_advert_stats(campaigns, from_day, to_day)
+        else:
+            advert_stats = []
 
         return {
             "period": {

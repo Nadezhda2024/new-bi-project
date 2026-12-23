@@ -685,7 +685,7 @@ table _Меры
 						VAR IsOzonOnly = (SelectedMp = "Ozon")
 						VAR IsAll = (SelectedMp = "Все")
 						
-						// Данные WB (карточная воронка)
+						// Данные WB
 						VAR V_Open = [Воронка: Переходы в карточку]
 						VAR V_Cart = [Воронка: Добавления в корзину]
 						VAR V_Order = [Воронка: Заказы шт]
@@ -695,12 +695,9 @@ table _Меры
 						VAR CR_Buyout = [Воронка: Процент выкупа %]
 						VAR CR_Total = [Воронка: Сквозной CR в выкуп %]
 						
-						// Данные Ozon (заказы, выкупы и рекламный трафик по 21.12)
-						VAR Oz_Views = CALCULATE([Показы (все)], 'mart dim_marketplace'[marketplace] = "Ozon")
-						VAR Oz_Clicks = CALCULATE([Клики (все)], 'mart dim_marketplace'[marketplace] = "Ozon")
-						VAR Oz_Orders = CALCULATE([Заказано шт], 'mart dim_marketplace'[marketplace] = "Ozon")
-						VAR Oz_Buyouts = CALCULATE([Продажи (выкупы) шт], 'mart dim_marketplace'[marketplace] = "Ozon")
-						VAR Oz_CTR = DIVIDE(Oz_Clicks, Oz_Views, 0)
+						// Данные Ozon (считаем только если не выбран WB)
+						VAR Oz_Orders = IF(SelectedMp <> "WB", CALCULATE([Заказано шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
+						VAR Oz_Buyouts = IF(SelectedMp <> "WB", CALCULATE([Продажи (выкупы) шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
 						VAR Oz_BuyoutPct = DIVIDE(Oz_Buyouts, Oz_Orders, 0)
 						
 						// Цвета WB
@@ -720,7 +717,7 @@ table _Меры
 						VAR Oz_B4_Bg = IF(Oz_BuyoutPct < 0.70, "#FEF2F2", "#EFF6FF")
 						VAR Oz_B4_Color = IF(Oz_BuyoutPct < 0.70, "#B91C1C", "#2C4D75")
 						
-									VAR OzonHtml =
+						VAR OzonHtml =
 						    "<div style='font-family:Segoe UI,sans-serif;padding:10px 8px;display:flex;flex-direction:column;gap:8px;'>" &
 						        "<div style='display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#6E6A63;margin-bottom:4px;'>" &
 						            "<span>Ozon · конверсия из заказов в выкупы</span>" &
@@ -742,7 +739,6 @@ table _Меры
 						            "Просмотры карточки и корзины Ozon не передаются в API без подписки Premium" &
 						        "</div>" &
 						    "</div>"
-			
 						
 						VAR OzonFooter =
 						    IF(
@@ -757,7 +753,7 @@ table _Меры
 						VAR WbHtml =
 						    "<div style='font-family:Segoe UI,sans-serif;padding:4px 8px;display:flex;flex-direction:column;gap:4px;'>" &
 						        "<div style='display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#6E6A63;margin-bottom:1px;'>" &
-						            "<span>Wildberries · карточная воронка (02.11–30.11)</span>" &
+						            "<span>Wildberries · карточная воронка</span>" &
 						            "<span style='font-weight:600;color:#2C4D75;'>Сквозной CR в выкуп: " & FORMAT(CR_Total, "0.00%") & "</span>" &
 						        "</div>" &
 						        "<div style='margin:0 auto;width:100%;background:" & C1 & ";color:#FFFFFF;border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;'>" &
@@ -802,6 +798,7 @@ table _Меры
 						
 						VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
 						VAR IsOzonOnly = (SelectedMp = "Ozon")
+						VAR IsAll = (SelectedMp = "Все")
 						
 						// Метрики WB
 						VAR CR_Cart = [Воронка: CR в корзину %]
@@ -810,10 +807,11 @@ table _Меры
 						VAR Loc_Pct = [Воронка: Индекс локализации %]
 						VAR Rating_Val = [Воронка: Рейтинг карточки]
 						
-						// Метрики Ozon
-						VAR Oz_Orders = IF(IsOzonOnly, CALCULATE([Заказано шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
-						VAR Oz_Buyouts = IF(IsOzonOnly, CALCULATE([Продажи (выкупы) шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
+						// Метрики Ozon (считаем только если не выбран WB)
+						VAR Oz_Orders = IF(SelectedMp <> "WB", CALCULATE([Заказано шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
+						VAR Oz_Buyouts = IF(SelectedMp <> "WB", CALCULATE([Продажи (выкупы) шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
 						VAR Oz_BuyoutPct = DIVIDE(Oz_Buyouts, Oz_Orders, 0)
+						VAR Oz_Risk = (Oz_Orders > 0 && Oz_BuyoutPct < 0.70)
 						
 						// Флаги рисков WB
 						VAR Risk_Cart = (CR_Cart < 0.08)
@@ -825,11 +823,11 @@ table _Меры
 						VAR MainTitle =
 						    SWITCH(
 						        TRUE(),
-						        Risk_Loc, "Низкий индекс локализации (" & FORMAT(Loc_Pct, "0.0%") & ")",
-						        Risk_Buyout, "Просадка процента выкупа (" & FORMAT(CR_Buyout, "0.0%") & ")",
-						        Risk_Cart, "Слабая конверсия в корзину (" & FORMAT(CR_Cart, "0.0%") & ")",
-						        Risk_Order, "Просадка из корзины в заказ (" & FORMAT(CR_Order, "0.0%") & ")",
-						        "Критических просадок по этапам воронки нет"
+						        Risk_Loc, "WB: Низкий индекс локализации (" & FORMAT(Loc_Pct, "0.0%") & ")",
+						        Risk_Buyout, "WB: Просадка процента выкупа (" & FORMAT(CR_Buyout, "0.0%") & ")",
+						        Risk_Cart, "WB: Слабая конверсия в корзину (" & FORMAT(CR_Cart, "0.0%") & ")",
+						        Risk_Order, "WB: Просадка из корзины в заказ (" & FORMAT(CR_Order, "0.0%") & ")",
+						        "WB: Критических просадок по этапам воронки нет"
 						    )
 						
 						VAR MainDesc =
@@ -864,46 +862,57 @@ table _Меры
 						VAR Bg_Loc = IF(Risk_Loc, "#FEF2F2", "#F8FAFC")
 						VAR St_Loc = IF(Loc_Pct = 0, "Нет данных", IF(Risk_Loc, "Риск пессимизации (< 70%)", "Норма (≥ 70%)"))
 						
+						// Плашка контроля Ozon при сброшенном фильтре площадки
+						VAR OzonControlBar =
+						    IF(
+						        IsAll && Oz_Orders > 0,
+						        "<div style='margin-top:2px;padding:6px 10px;border-radius:6px;background:" & IF(Oz_Risk, "#FEF2F2", "#F8FAFC") & ";border:1px solid " & IF(Oz_Risk, "#FECACA", "#E2E8F0") & ";display:flex;justify-content:space-between;align-items:center;font-size:11px;'>" &
+						            "<span style='font-weight:600;color:" & IF(Oz_Risk, "#B91C1C", "#2C4D75") & ";'>Контроль Ozon:</span>" &
+						            "<span style='color:#334155;'>Выкуп <b>" & FORMAT(Oz_BuyoutPct, "0.0%") & "</b> (" & IF(Oz_Risk, "<span style='color:#D96B52;font-weight:700;'>Ниже нормы 70%</span>", "Норма ≥ 70%") & ")</span>" &
+						        "</div>",
+						        ""
+						    )
+						
 						VAR WbSignalsHtml =
-						    "<div style='font-family:Segoe UI,sans-serif;padding:4px 6px;display:flex;flex-direction:column;gap:8px;'>" &
+						    "<div style='font-family:Segoe UI,sans-serif;padding:4px 6px;display:flex;flex-direction:column;gap:7px;'>" &
 						        "<div style='background:" & BannerBg & ";border-left:4px solid " & BannerBorder & ";border-radius:6px;padding:8px 12px;'>" &
 						            "<div style='font-size:12.5px;font-weight:700;color:" & BannerTitleColor & ";margin-bottom:3px;'>" & MainTitle & "</div>" &
 						            "<div style='font-size:11.5px;color:#334155;line-height:1.35;'>" & MainDesc & "</div>" &
 						        "</div>" &
-						        "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>" &
-						            "<div style='background:" & Bg_Cart & ";border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;'>" &
+						        "<div style='display:grid;grid-template-columns:1fr 1fr;gap:7px;'>" &
+						            "<div style='background:" & Bg_Cart & ";border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;'>" &
 						                "<div style='font-size:11px;color:#64748B;'>1. CR в корзину</div>" &
-						                "<div style='font-size:16px;font-weight:700;color:" & C_Cart & ";margin:2px 0;'>" & FORMAT(CR_Cart, "0.0%") & "</div>" &
+						                "<div style='font-size:15.5px;font-weight:700;color:" & C_Cart & ";margin:1px 0;'>" & FORMAT(CR_Cart, "0.0%") & "</div>" &
 						                "<div style='font-size:10.5px;color:" & C_Cart & ";font-weight:600;'>" & St_Cart & "</div>" &
 						            "</div>" &
-						            "<div style='background:" & Bg_Order & ";border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;'>" &
+						            "<div style='background:" & Bg_Order & ";border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;'>" &
 						                "<div style='font-size:11px;color:#64748B;'>2. CR в заказ</div>" &
-						                "<div style='font-size:16px;font-weight:700;color:" & C_Order & ";margin:2px 0;'>" & FORMAT(CR_Order, "0.0%") & "</div>" &
+						                "<div style='font-size:15.5px;font-weight:700;color:" & C_Order & ";margin:1px 0;'>" & FORMAT(CR_Order, "0.0%") & "</div>" &
 						                "<div style='font-size:10.5px;color:" & C_Order & ";font-weight:600;'>" & St_Order & "</div>" &
 						            "</div>" &
-						            "<div style='background:" & Bg_Buy & ";border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;'>" &
+						            "<div style='background:" & Bg_Buy & ";border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;'>" &
 						                "<div style='font-size:11px;color:#64748B;'>3. Процент выкупа</div>" &
-						                "<div style='font-size:16px;font-weight:700;color:" & C_Buy & ";margin:2px 0;'>" & FORMAT(CR_Buyout, "0.0%") & "</div>" &
+						                "<div style='font-size:15.5px;font-weight:700;color:" & C_Buy & ";margin:1px 0;'>" & FORMAT(CR_Buyout, "0.0%") & "</div>" &
 						                "<div style='font-size:10.5px;color:" & C_Buy & ";font-weight:600;'>" & St_Buy & "</div>" &
 						            "</div>" &
-						            "<div style='background:" & Bg_Loc & ";border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;'>" &
+						            "<div style='background:" & Bg_Loc & ";border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;'>" &
 						                "<div style='font-size:11px;color:#64748B;'>4. Индекс локализации</div>" &
-						                "<div style='font-size:16px;font-weight:700;color:" & C_Loc & ";margin:2px 0;'>" & IF(Loc_Pct = 0, "—", FORMAT(Loc_Pct, "0.0%")) & "</div>" &
+						                "<div style='font-size:15.5px;font-weight:700;color:" & C_Loc & ";margin:1px 0;'>" & IF(Loc_Pct = 0, "—", FORMAT(Loc_Pct, "0.0%")) & "</div>" &
 						                "<div style='font-size:10.5px;color:" & C_Loc & ";font-weight:600;'>" & St_Loc & "</div>" &
 						            "</div>" &
 						        "</div>" &
 						        "<div style='font-size:11px;color:#64748B;display:flex;justify-content:space-between;padding:0 2px;'>" &
 						            "<span>Средний рейтинг карточек WB: <b style='color:#2C4D75;'>" & IF(Rating_Val = 0, "—", FORMAT(Rating_Val, "0.00")) & "</b></span>" &
-						            "<span>База анализа: Wildberries (02.11–30.11)</span>" &
+						            "<span>Карточная воронка: Wildberries</span>" &
 						        "</div>" &
+						        OzonControlBar &
 						    "</div>"
 						
 						// Вариант для Ozon
-						VAR Oz_Risk = (Oz_BuyoutPct > 0 && Oz_BuyoutPct < 0.70)
 						VAR Oz_BannerBg = IF(Oz_Risk, "#FEF2F2", "#F0F9FF")
 						VAR Oz_BannerBorder = IF(Oz_Risk, "#D96B52", "#4F81BD")
 						VAR Oz_TitleColor = IF(Oz_Risk, "#B91C1C", "#2C4D75")
-						VAR Oz_MainTitle = IF(Oz_Risk, "Просадка процента выкупа на Ozon (" & FORMAT(Oz_BuyoutPct, "0.0%") & ")", "Выкуп на Ozon в норме (" & FORMAT(Oz_BuyoutPct, "0.0%") & ")")
+						VAR Oz_MainTitle = IF(Oz_Risk, "Ozon: Просадка процента выкупа (" & FORMAT(Oz_BuyoutPct, "0.0%") & ")", "Ozon: Выкуп в норме (" & FORMAT(Oz_BuyoutPct, "0.0%") & ")")
 						VAR Oz_MainDesc = IF(Oz_Risk, "Доля выкупленных заказов ниже целевого ориентира 70%. Проверьте причины возвратов и отмен по выбранным артикулам.", "Доля выкупленных заказов превышает порог 70%. Основные потери на этапе доставки отсутствуют.")
 						
 						VAR OzonSignalsHtml =
@@ -928,12 +937,146 @@ table _Меры
 						
 						RETURN
 						    IF(IsOzonOnly, OzonSignalsHtml, WbSignalsHtml)
-						
-				
-			
 			```
 		displayFolder: 02. Заказы и выкупы
 		lineageTag: a506bfce-6e1d-4335-afdd-21e4cf477e1f
+
+	measure 'Очередь действий (HTML)' = ```
+			
+						
+						VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+						VAR IsOzonOnly = (SelectedMp = "Ozon")
+						VAR IsAll = (SelectedMp = "Все")
+						
+						// Метрики WB
+						VAR CR_Cart = [Воронка: CR в корзину %]
+						VAR CR_Order = [Воронка: CR из корзины в заказ %]
+						VAR CR_Buyout = [Воронка: Процент выкупа %]
+						VAR Loc_Pct = [Воронка: Индекс локализации %]
+						
+						// Метрики Ozon (считаем только если не выбран WB)
+						VAR Oz_Orders = IF(SelectedMp <> "WB", CALCULATE([Заказано шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
+						VAR Oz_Buyouts = IF(SelectedMp <> "WB", CALCULATE([Продажи (выкупы) шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
+						VAR Oz_BuyoutPct = DIVIDE(Oz_Buyouts, Oz_Orders, 0)
+						VAR Oz_Risk = (Oz_Orders > 0 && Oz_BuyoutPct < 0.70)
+						
+						// Приоритет 1 WB
+						VAR Step1_Title =
+						    SWITCH(
+						        TRUE(),
+						        Loc_Pct > 0 && Loc_Pct < 0.70, "WB: Подсортировать региональные склады (локализация " & FORMAT(Loc_Pct, "0.0%") & ")",
+						        CR_Buyout < 0.70, "WB: Снизить возвраты и поднять выкуп (" & FORMAT(CR_Buyout, "0.0%") & ")",
+						        "WB: Поддерживать индекс локализации (" & FORMAT(Loc_Pct, "0.0%") & ") и выкуп (" & FORMAT(CR_Buyout, "0.0%") & ")"
+						    )
+						VAR Step1_Desc =
+						    SWITCH(
+						        TRUE(),
+						        Loc_Pct > 0 && Loc_Pct < 0.70, "Отгрузить топ-артикулы на ключевые региональные склады (Казань, Краснодар, Екатеринбург), чтобы поднять локализацию выше 70%.",
+						        CR_Buyout < 0.70, "Проверить последние негативные отзывы, усилить защитную упаковку и уточнить габариты/совместимость в описании.",
+						        "Контролировать остатки на региональных складах, чтобы не допустить падения локализации ниже 70%."
+						    )
+						VAR Step1_BadgeBg = IF((Loc_Pct > 0 && Loc_Pct < 0.70) || CR_Buyout < 0.70, "#D96B52", "#2C4D75")
+						
+						// Приоритет 2 WB
+						VAR Step2_Title =
+						    SWITCH(
+						        TRUE(),
+						        CR_Cart < 0.08, "WB: Доработать главный слайд, инфографику и цену (CR в корзину " & FORMAT(CR_Cart, "0.0%") & ")",
+						        CR_Order < 0.25, "WB: Ускорить оформление заказа из корзины (CR в заказ " & FORMAT(CR_Order, "0.0%") & ")",
+						        "WB: Провести A/B-тест обложки для роста CR в корзину (" & FORMAT(CR_Cart, "0.0%") & ")"
+						    )
+						VAR Step2_Desc =
+						    SWITCH(
+						        TRUE(),
+						        CR_Cart < 0.08, "Вынести ключевую выгоду и комплектацию на первый слайд, сравнить итоговую цену с топ-3 конкурентами.",
+						        CR_Order < 0.25, "Проверить участие в ближайшей акции WB и наличие товара на складах с быстрой доставкой 1–2 дня.",
+						        "Конверсии в корзину и заказ выше нормы — протестируйте новые визуальные акценты на 2–3 флагманских SKU."
+						    )
+						VAR Step2_BadgeBg = IF(CR_Cart < 0.08 || CR_Order < 0.25, "#D96B52", "#4F81BD")
+						
+						// Приоритет 3 WB
+						VAR Step3_Title =
+						    IF(
+						        (Loc_Pct > 0 && Loc_Pct < 0.70) || CR_Buyout < 0.70 || CR_Cart < 0.08,
+						        "WB: Удерживать текущие ставки в рекламе до устранения просадок",
+						        "WB: Масштабировать авторекламу и поиск на конверсионных карточках"
+						    )
+						VAR Step3_Desc =
+						    IF(
+						        (Loc_Pct > 0 && Loc_Pct < 0.70) || CR_Buyout < 0.70 || CR_Cart < 0.08,
+						        "Не увеличивать рекламный бюджет, пока не исправлены узкие места в карточке или логистике, чтобы не терять ДРР.",
+						        "Воронка работает стабильно: можно плавно повышать ставки и подключать кластеры с высоким CTR и выкупом."
+						    )
+						
+						VAR OzonActionNote =
+						    IF(
+						        IsAll && Oz_Orders > 0,
+						        "<div style='margin-top:2px;padding:6px 10px;border-radius:6px;background:" & IF(Oz_Risk, "#FEF2F2", "#F8FAFC") & ";border:1px solid " & IF(Oz_Risk, "#FECACA", "#E2E8F0") & ";font-size:11px;color:#334155;'>" &
+						            "<b style='color:" & IF(Oz_Risk, "#B91C1C", "#2C4D75") & ";'>Ozon:</b> " &
+						            IF(Oz_Risk, "разобрать возвраты и отмены (выкуп " & FORMAT(Oz_BuyoutPct, "0.0%") & " < 70%).", "удерживать остатки FBO и контролировать ставки «Оплаты за заказ» (выкуп " & FORMAT(Oz_BuyoutPct, "0.0%") & ").") &
+						        "</div>",
+						        ""
+						    )
+						
+						VAR WbActionsHtml =
+						    "<div style='font-family:Segoe UI,sans-serif;padding:4px 6px;display:flex;flex-direction:column;gap:7px;'>" &
+						        "<div style='display:flex;gap:10px;align-items:flex-start;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;'>" &
+						            "<div style='min-width:22px;height:22px;border-radius:50%;background:" & Step1_BadgeBg & ";color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;'>1</div>" &
+						            "<div>" &
+						                "<div style='font-size:12px;font-weight:700;color:#1E293B;margin-bottom:2px;'>" & Step1_Title & "</div>" &
+						                "<div style='font-size:11px;color:#475569;line-height:1.35;'>" & Step1_Desc & "</div>" &
+						            "</div>" &
+						        "</div>" &
+						        "<div style='display:flex;gap:10px;align-items:flex-start;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;'>" &
+						            "<div style='min-width:22px;height:22px;border-radius:50%;background:" & Step2_BadgeBg & ";color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;'>2</div>" &
+						            "<div>" &
+						                "<div style='font-size:12px;font-weight:700;color:#1E293B;margin-bottom:2px;'>" & Step2_Title & "</div>" &
+						                "<div style='font-size:11px;color:#475569;line-height:1.35;'>" & Step2_Desc & "</div>" &
+						            "</div>" &
+						        "</div>" &
+						        "<div style='display:flex;gap:10px;align-items:flex-start;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;'>" &
+						            "<div style='min-width:22px;height:22px;border-radius:50%;background:#6D96C9;color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;'>3</div>" &
+						            "<div>" &
+						                "<div style='font-size:12px;font-weight:700;color:#1E293B;margin-bottom:2px;'>" & Step3_Title & "</div>" &
+						                "<div style='font-size:11px;color:#475569;line-height:1.35;'>" & Step3_Desc & "</div>" &
+						            "</div>" &
+						        "</div>" &
+						        OzonActionNote &
+						    "</div>"
+						
+						VAR Oz_Step1_Title = IF(Oz_BuyoutPct < 0.70, "Ozon: Разобрать причины возвратов и отмен (" & FORMAT(Oz_BuyoutPct, "0.0%") & ")", "Ozon: Поддерживать высокий процент выкупа (" & FORMAT(Oz_BuyoutPct, "0.0%") & ")")
+						VAR Oz_Step1_Desc = IF(Oz_BuyoutPct < 0.70, "Проверить отчёт по возвратам в ЛК Ozon, качество упаковки и соответствие комплектации описанию.", "Доля выкупов выше 70% — удерживайте текущее качество упаковки и актуальность фото.")
+						
+						VAR OzonActionsHtml =
+						    "<div style='font-family:Segoe UI,sans-serif;padding:4px 6px;display:flex;flex-direction:column;gap:8px;'>" &
+						        "<div style='display:flex;gap:10px;align-items:flex-start;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;'>" &
+						            "<div style='min-width:22px;height:22px;border-radius:50%;background:" & IF(Oz_BuyoutPct < 0.70, "#D96B52", "#2C4D75") & ";color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;'>1</div>" &
+						            "<div>" &
+						                "<div style='font-size:12px;font-weight:700;color:#1E293B;margin-bottom:2px;'>" & Oz_Step1_Title & "</div>" &
+						                "<div style='font-size:11px;color:#475569;line-height:1.35;'>" & Oz_Step1_Desc & "</div>" &
+						            "</div>" &
+						        "</div>" &
+						        "<div style='display:flex;gap:10px;align-items:flex-start;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;'>" &
+						            "<div style='min-width:22px;height:22px;border-radius:50%;background:#4F81BD;color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;'>2</div>" &
+						            "<div>" &
+						                "<div style='font-size:12px;font-weight:700;color:#1E293B;margin-bottom:2px;'>Ozon: Контролировать остатки ходовых SKU на складах FBO</div>" &
+						                "<div style='font-size:11px;color:#475569;line-height:1.35;'>Своевременная поставка в ключевые кластеры сокращает время доставки и повышает конверсию в заказ.</div>" &
+						            "</div>" &
+						        "</div>" &
+						        "<div style='display:flex;gap:10px;align-items:flex-start;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;'>" &
+						            "<div style='min-width:22px;height:22px;border-radius:50%;background:#6D96C9;color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;'>3</div>" &
+						            "<div>" &
+						                "<div style='font-size:12px;font-weight:700;color:#1E293B;margin-bottom:2px;'>Ozon: Оптимизировать ставки «Оплаты за заказ» и акции</div>" &
+						                "<div style='font-size:11px;color:#475569;line-height:1.35;'>Сверять долю рекламных расходов с чистой маржой в P&L по каждой категории.</div>" &
+						            "</div>" &
+						        "</div>" &
+						    "</div>"
+						
+						RETURN
+						    IF(IsOzonOnly, OzonActionsHtml, WbActionsHtml)
+			```
+		displayFolder: 06. Воронка продаж
+		lineageTag: a00c0b31-8fd8-4bfa-af2f-2e834af3df73
 
 	column 'Столбец 1'
 		dataType: string

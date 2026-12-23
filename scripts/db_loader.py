@@ -1374,9 +1374,21 @@ def _ozon_accrual_by_day_rows(accruals):
 
 def load_ozon_to_staging(date_from=None, date_to=None):
     """Загружает данные Ozon в staging с пакетным идемпотентным upsert."""
+    import os
+
     from scripts.ozon_client import OzonClient
 
     client = OzonClient()
+    load_advert_stats = os.getenv(
+        "OZON_LOAD_ADVERT_STATS", "true"
+    ).strip().lower() in {"1", "true", "yes", "on"}
+    perf_report_timeout_sec = int(
+        os.getenv("OZON_PERF_REPORT_TIMEOUT_SEC", "120")
+    )
+    if perf_report_timeout_sec <= 0:
+        raise ValueError("OZON_PERF_REPORT_TIMEOUT_SEC должен быть > 0")
+    client.load_advert_stats = False
+    client.perf_report_timeout_sec = perf_report_timeout_sec
     conn = None
     try:
         data = client.fetch_all(date_from=date_from, date_to=date_to)
@@ -1676,6 +1688,47 @@ def load_ozon_to_staging(date_from=None, date_to=None):
                 campaign_rows,
             )
 
+            # Сейчас у селлера в основном используется «Оплата за заказ»:
+            # расходы рекламы учитываются в ozon_accrual_by_day, а в кабинете
+            # уже появляются новые кампании (108 → 110). Поэтому шаг 10/10
+            # управляется флагом OZON_LOAD_ADVERT_STATS и изолирован в try/except,
+            # чтобы зависание очереди Performance API не блокировало пересборку
+            # core и mart. При OZON_LOAD_ADVERT_STATS=true штатно загружается
+            # статистика в staging.ozon_advert_stats.
+            advert_stats_succeeded = False
+            if not load_advert_stats:
+                data["advert_stats"] = []
+                log.info(
+                    "Выгрузка Ozon 10/10: advert_stats — пропущено "
+                    "(OZON_LOAD_ADVERT_STATS=false)"
+                )
+            else:
+                period_from = _ozon_date(data["period"]["date_from"])
+                period_to = _ozon_date(data["period"]["date_to"])
+                selected_campaigns = client.filter_campaigns(
+                    data["campaigns"], period_from, period_to
+                )
+                if not selected_campaigns:
+                    data["advert_stats"] = []
+                    log.info(
+                        "Выгрузка Ozon 10/10: advert_stats — пропущено "
+                        "(нет активных кампаний для отчёта за период)"
+                    )
+                else:
+                    try:
+                        data["advert_stats"] = client.fetch_advert_stats(
+                            selected_campaigns, period_from, period_to
+                        )
+                        advert_stats_succeeded = True
+                    except Exception as exc:
+                        data["advert_stats"] = []
+                        log.warning(
+                            "WARNING: Выгрузка Ozon 10/10: advert_stats "
+                            "завершилась с ошибкой/таймаутом (%s). "
+                            "Продолжаем пайплайн и пересборку витрин.",
+                            exc,
+                        )
+
             advert_rows = []
             for item in data["advert_stats"]:
                 raw_payload = item
@@ -1714,6 +1767,12 @@ def load_ozon_to_staging(date_from=None, date_to=None):
                 ["stat_date", "campaign_id", "sku"],
                 advert_rows,
             )
+            if advert_stats_succeeded:
+                log.info(
+                    "Выгрузка Ozon 10/10: advert_stats — успешно "
+                    "(загружено строк: %s)",
+                    counts["ozon_advert_stats"],
+                )
         conn.commit()
         log.info("Ozon staging load завершён: %s", counts)
         return counts
