@@ -1,3 +1,28 @@
+# Секреты, токены и конфиги окружения
 .env
-*.env
+**/.env
+scripts/.env
+*.pem
 *.key
+*secret*
+*token*
+*password*
+
+# Сырые данные, отчёты, дампы и бинарные файлы Power BI
+data/
+export_fastboard/
+**/.pbi/
+*.xlsx
+*.csv
+*.zip
+*.pbix
+*.abf
+*dump*
+*damp*
+*.backup
+
+# Системные и кэш-папки
+.venv/
+venv/
+**/__pycache__/
+*.pyc

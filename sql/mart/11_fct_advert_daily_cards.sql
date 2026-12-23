@@ -4,6 +4,7 @@ CREATE TABLE mart.fct_advert_daily_cards (
     date DATE NOT NULL REFERENCES mart.dim_date (date_id),
     advert_id BIGINT NOT NULL REFERENCES mart.dim_adverts (advert_id),
     nm_id BIGINT NOT NULL REFERENCES mart.dim_cards (nm_id),
+    item_key TEXT NOT NULL,
     views BIGINT NOT NULL,
     clicks BIGINT NOT NULL,
     ctr NUMERIC(10, 4),
@@ -30,6 +31,9 @@ CREATE TABLE mart.fct_advert_daily_cards (
     max_cpo_rub NUMERIC(16, 2),
     PRIMARY KEY (date, advert_id, nm_id)
 );
+
+CREATE INDEX IF NOT EXISTS idx_fct_advert_daily_cards_item_key
+ON mart.fct_advert_daily_cards (item_key);
 
 TRUNCATE TABLE mart.fct_advert_daily_cards CASCADE;
 
@@ -78,7 +82,7 @@ card_profit AS (
     GROUP BY sku.nm_id
 )
 INSERT INTO mart.fct_advert_daily_cards (
-    date, advert_id, nm_id, views, clicks, ctr, cpc, ad_spend, direct_atbs,
+    date, advert_id, nm_id, item_key, views, clicks, ctr, cpc, ad_spend, direct_atbs,
     multicard_atbs, associated_atbs, direct_orders, multicard_orders, associated_orders,
     total_attributed_orders, ad_orders_sum, direct_sum_price, multicard_sum_price, associated_sum_price,
     pos_median, pos_noboost_median, pos_lift, drr_orders_percent,
@@ -88,6 +92,7 @@ SELECT
     stats.date,
     stats.advert_id,
     stats.nm_id,
+    stats.nm_id::TEXT AS item_key,
     stats.views,
     stats.clicks,
     ROUND(100.0 * stats.clicks / NULLIF(stats.views, 0), 4),

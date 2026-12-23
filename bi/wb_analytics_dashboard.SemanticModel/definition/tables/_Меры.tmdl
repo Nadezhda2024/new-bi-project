@@ -938,7 +938,7 @@ table _Меры
 						RETURN
 						    IF(IsOzonOnly, OzonSignalsHtml, WbSignalsHtml)
 			```
-		displayFolder: 02. Заказы и выкупы
+		displayFolder: 06. Воронка продаж
 		lineageTag: a506bfce-6e1d-4335-afdd-21e4cf477e1f
 
 	measure 'Очередь действий (HTML)' = ```
@@ -1077,6 +1077,102 @@ table _Меры
 			```
 		displayFolder: 06. Воронка продаж
 		lineageTag: a00c0b31-8fd8-4bfa-af2f-2e834af3df73
+
+	measure 'Позиция с бустом (медиана)' = AVERAGE('mart fct_advert_daily_cards'[pos_median])
+		formatString: 0.0
+		displayFolder: 04. Реклама
+		lineageTag: 097db6d0-1993-4625-9cff-c6542d3b7622
+
+	measure 'Позиция без буста (медиана)' = AVERAGE('mart fct_advert_daily_cards'[pos_noboost_median])
+		formatString: 0.0
+		displayFolder: 04. Реклама
+		lineageTag: bae5159c-7c7d-49a1-81bf-3bc923cfa9e5
+
+	measure 'Буст позиций (мест)' = AVERAGE('mart fct_advert_daily_cards'[pos_lift])
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 04. Реклама
+		lineageTag: c3195fdc-ba34-4b1b-ae28-b500bb59d708
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Предельный CPO (Max CPO)' = [Маржа на 1 шт (UE)]
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
+		displayFolder: 04. Реклама
+		lineageTag: bcd5a103-5216-4e11-ac0a-a655c6051a89
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Сигналы рекламы (HTML)' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			VAR IsOzonOnly = (SelectedMp = "Ozon")
+			VAR Spend = [Расход на рекламу (все)]
+			VAR Views = [Показы (все)]
+			VAR Clicks = [Клики (все)]
+			VAR AdOrders = [Рекламные заказы шт]
+			VAR CtrVal = [CTR %]
+			VAR CpoFact = [CPO (цена заказа)]
+			VAR MaxCpo = [Предельный CPO (Max CPO)]
+			VAR DrrAd = [ДРР рекламный %]
+			VAR DrrTotal = [ДРР общий (TACoS) %]
+			VAR MarginPct = [Маржинальность %]
+			
+			VAR Risk_Cpo = (AdOrders > 0 && MaxCpo > 0 && CpoFact > MaxCpo)
+			VAR Risk_Ctr = (Views >= 1000 && CtrVal < 0.01)
+			VAR Risk_Drr = (DrrTotal > MarginPct && MarginPct > 0)
+			
+			VAR MainTitle =
+			    IF(IsOzonOnly,
+			        "Ozon: Продвижение по модели «Оплата за заказ»",
+			        SWITCH(TRUE(),
+			            Risk_Cpo, "WB: Фактический CPO (" & FORMAT(CpoFact, "#,0 ₽") & ") выше предельного (" & FORMAT(MaxCpo, "#,0 ₽") & ")",
+			            Risk_Ctr, "WB: Низкий CTR авторекламы (" & FORMAT(CtrVal, "0.00%") & " < 1.0%)",
+			            Risk_Drr, "Реклама съедает маржу: общий ДРР " & FORMAT(DrrTotal, "0.0%") & " > маржинальности " & FORMAT(MarginPct, "0.0%"),
+			            "Реклама работает в пределах юнит-экономики"
+			        )
+			    )
+			
+			VAR MainDesc =
+			    IF(IsOzonOnly,
+			        "На Ozon расход учтён из начислений («Оплата за заказ»). Показы и клики не передаются без кликовых кампаний — контролируйте общий ДРР (" & FORMAT(DrrTotal, "0.0%") & ") относительно маржи (" & FORMAT(MarginPct, "0.0%") & ").",
+			        SWITCH(TRUE(),
+			            Risk_Cpo, "Привлечение заказа обходится дороже чистой маржи с единицы товара. Снизьте ставку CPM в авторекламе или исключите нецелевые кластеры.",
+			            Risk_Ctr, "Карточка получает показы, но плохо цепляет в выдаче. Замените главное фото, проверьте цену с СПП и инфографику.",
+			            Risk_Drr, "Доля рекламных расходов превышает операционную маржу. Переведите бюджет только на карточки с положительной прибылью после рекламы.",
+			            "Цена заказа укладывается в запас маржи, а кликабельность соответствует норме. Можно удерживать ставки или аккуратно масштабировать бюджет."
+			        )
+			    )
+			
+			VAR HasRisk = IF(IsOzonOnly, Risk_Drr, (Risk_Cpo || Risk_Ctr || Risk_Drr))
+			VAR BannerBg = IF(HasRisk, "#FEF2F2", "#F0F9FF")
+			VAR BannerBorder = IF(HasRisk, "#D96B52", "#4F81BD")
+			VAR TitleColor = IF(HasRisk, "#B91C1C", "#2C4D75")
+			
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;padding:6px 8px;display:flex;flex-direction:column;gap:8px;'>" &
+			    "<div style='background:" & BannerBg & ";border-left:4px solid " & BannerBorder & ";border-radius:6px;padding:8px 12px;'>" &
+			        "<div style='font-size:12.5px;font-weight:700;color:" & TitleColor & ";margin-bottom:3px;'>" & MainTitle & "</div>" &
+			        "<div style='font-size:11.5px;color:#334155;line-height:1.35;'>" & MainDesc & "</div>" &
+			    "</div>" &
+			    "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>" &
+			        "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;'>" &
+			            "<div style='font-size:11px;color:#64748B;'>CPO факт / Max CPO</div>" &
+			            "<div style='font-size:14.5px;font-weight:700;color:" & IF(Risk_Cpo, "#D96B52", "#2C4D75") & ";margin-top:2px;'>" &
+			                IF(AdOrders > 0, FORMAT(CpoFact, "#,0 ₽") & " / " & FORMAT(MaxCpo, "#,0 ₽"), "— / " & FORMAT(MaxCpo, "#,0 ₽")) &
+			            "</div>" &
+			        "</div>" &
+			        "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;'>" &
+			            "<div style='font-size:11px;color:#64748B;'>Общий ДРР / Маржа %</div>" &
+			            "<div style='font-size:14.5px;font-weight:700;color:" & IF(Risk_Drr, "#D96B52", "#2C4D75") & ";margin-top:2px;'>" &
+			                FORMAT(DrrTotal, "0.0%") & " / " & FORMAT(MarginPct, "0.0%") &
+			            "</div>" &
+			        "</div>" &
+			    "</div>" &
+			"</div>"
+			
+			```
+		displayFolder: 04. Реклама
+		lineageTag: 1d3e2a28-4415-485c-912f-5d3fb1c0372c
 
 	column 'Столбец 1'
 		dataType: string

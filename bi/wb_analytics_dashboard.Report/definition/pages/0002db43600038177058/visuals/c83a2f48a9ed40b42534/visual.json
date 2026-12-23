@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c83a2f48a9ed40b42534",
+  "position": {
+    "x": 977.14285714285722,
+    "y": 757.14285714285722,
+    "z": 20000,
+    "height": 265.71428571428572,
+    "width": 871.42857142857144,
+    "tabOrder": 20000
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Сигналы рекламы (HTML)"
+                }
+              },
+              "queryRef": "_Меры.Сигналы рекламы (HTML)",
+              "nativeQueryRef": "Сигналы рекламы (HTML)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
