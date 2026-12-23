@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
-        "y": 6.0336998065774035
+        "x": 1224.4359262174466,
+        "y": 0
       },
       "nodes": [
         {
@@ -296,8 +296,8 @@
         },
         {
           "location": {
-            "x": 3010.7028463946453,
-            "y": 1028.7355670434195
+            "x": 3389.1275106009793,
+            "y": 470.96903024726726
           },
           "nodeIndex": "mart v_all_feedbacks_daily",
           "nodeLineageTag": "da4b072a-bcb1-4065-bf43-e193772a0c97",
@@ -309,7 +309,7 @@
         }
       ],
       "name": "Все таблицы",
-      "zoomValue": 39.776591018849906,
+      "zoomValue": 56.058468207030153,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

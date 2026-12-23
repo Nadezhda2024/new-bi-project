@@ -542,27 +542,36 @@ table _Меры
 			
 			VAR TopItems =
 			    TOPN(
-			        40,
+			        14,
 			        FILTER(
 			            ALLSELECTED('mart dim_items'),
-			            [Заказано шт] > 0 || [Остаток доступный (на дату)] > 0
+			            'mart dim_items'[item_key] <> "0" && ([Заказано шт] > 0 || [Остаток доступный (на дату)] > 0)
 			        ),
 			        [Заказано шт], DESC
 			    )
-			VAR MaxOrders =
-			    MAXX(TopItems, [Заказано шт])
+			VAR MaxOrders = MAXX(TopItems, [Заказано шт])
+			
 			VAR CssStyle =
-			    "<style>" &
-			        ".pbi-card{position:relative;flex:1 1 var(--fb);min-width:108px;background:#FFFFFF;border:1px solid #E2DFD7;border-radius:8px;padding:6px 4px;text-align:center;font-family:Segoe UI,sans-serif;box-sizing:border-box;cursor:help;}" &
-			        ".pbi-tip{visibility:hidden;opacity:0;transition:opacity 0.15s ease;position:fixed;bottom:14px;left:14px;right:14px;z-index:9999;padding:10px 14px;border-radius:8px;font-size:13.5px;line-height:1.35;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,0.12);pointer-events:none;}" &
-			        ".pbi-card:hover .pbi-tip{visibility:visible;opacity:1;}" &
-			    "</style>"
+			"<style>" &
+			    "html,body{margin:0;padding:0;overflow:hidden;font-family:'Segoe UI',sans-serif;}" &
+			    ".tree-wrap{width:100%;height:560px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:2px;position:relative;}" &
+			    ".tree-leg{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12px;color:#4B5563;flex-shrink:0;}" &
+			    ".tree-grid{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);grid-auto-flow:dense;gap:7px;overflow:hidden;}" &
+			    ".pbi-card{position:relative;background:#FFFFFF;border:1.5px solid #E2DFD7;border-radius:10px;padding:5px 4px;text-align:center;box-sizing:border-box;cursor:help;display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;}" &
+			    ".pbi-card.sz-lg{grid-column:span 2;grid-row:span 2;padding:10px 8px;}" &
+			    ".pbi-card.sz-md{grid-column:span 2;grid-row:span 1;flex-direction:row;text-align:left;padding:6px 10px;gap:8px;}" &
+			    ".pbi-card.sz-sm{grid-column:span 1;grid-row:span 1;}" &
+			    ".pbi-tip{visibility:hidden;opacity:0;transition:opacity 0.15s ease;position:fixed;bottom:10px;left:10px;right:10px;z-index:9999;padding:16px 12px;border-radius:8px;font-size:22px;line-height:1.35;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,0.14);pointer-events:none;}" &
+			    ".pbi-card:hover .pbi-tip{visibility:visible;opacity:1;}" &
+			"</style>"
+			
 			VAR LegendHtml =
-			    "<div style='display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:Segoe UI,sans-serif;font-size:11px;color:#4B5563;margin-bottom:8px;padding:0 4px;'>" &
-			        "<span style='display:inline-flex;align-items:center;gap:4px;'><span style='width:10px;height:10px;border-radius:3px;background:#F9C6C2;display:inline-block;'></span>Дефицит (&lt;7 дн. / &lt;15 шт) — везти поставку</span>" &
+			    "<div class='tree-leg'>" &
+			        "<span style='display:inline-flex;align-items:center;gap:4px;'><span style='width:10px;height:10px;border-radius:3px;background:#F9C6C2;display:inline-block;'></span>Дефицит (&lt;7 дн. / &lt;15 шт)</span>" &
 			        "<span style='display:inline-flex;align-items:center;gap:4px;'><span style='width:10px;height:10px;border-radius:3px;background:#C6E7D1;display:inline-block;'></span>Норма (7–30 дн.)</span>" &
-			        "<span style='display:inline-flex;align-items:center;gap:4px;'><span style='width:10px;height:10px;border-radius:3px;background:#FDE68A;display:inline-block;'></span>Спящий (&gt;30 дн.) — акция / реклама</span>" &
+			        "<span style='display:inline-flex;align-items:center;gap:4px;'><span style='width:10px;height:10px;border-radius:3px;background:#FDE68A;display:inline-block;'></span>Спящий (&gt;30 дн.)</span>" &
 			    "</div>"
+			
 			VAR CardsHtml =
 			    CONCATENATEX(
 			        TopItems,
@@ -573,23 +582,18 @@ table _Меры
 			        VAR ProdName = 'mart dim_items'[product_name]
 			        VAR PhotoUrl = 'mart dim_items'[photo_url]
 			        VAR Ratio = DIVIDE(OrdersQty, MaxOrders, 0)
-			        VAR FlexBasis =
-			            IF(Ratio >= 0.65, "30%",
-			            IF(Ratio >= 0.30, "21%", "14%"))
+			
+			        VAR SizeClass = IF(Ratio >= 0.72, "sz-lg", IF(Ratio >= 0.34, "sz-md", "sz-sm"))
+			        VAR ImgPx = IF(Ratio >= 0.72, "86px", IF(Ratio >= 0.34, "52px", "36px"))
+			        VAR NumPx = IF(Ratio >= 0.72, "22px", IF(Ratio >= 0.34, "16px", "13.5px"))
+			
 			        VAR IsDeficit = (StockQty < 15) || (NOT ISBLANK(DaysLeft) && DaysLeft > 0 && DaysLeft < 7)
 			        VAR IsOverstock = NOT IsDeficit && StockQty >= 15 && (ISBLANK(DaysLeft) || DaysLeft > 30 || OrdersQty < 10)
-			        VAR BadgeBg =
-			            IF(IsDeficit, "#F9C6C2",
-			            IF(IsOverstock, "#FDE68A", "#C6E7D1"))
-			        VAR BadgeColor =
-			            IF(IsDeficit, "#8A1F11",
-			            IF(IsOverstock, "#92400E", "#1B5E34"))
-			        VAR TipBg =
-			            IF(IsDeficit, "#FEF2F2",
-			            IF(IsOverstock, "#FFFBEB", "#F0FDF4"))
-			        VAR TipBorder =
-			            IF(IsDeficit, "#FCA5A5",
-			            IF(IsOverstock, "#FCD34D", "#86EFAC"))
+			        VAR BadgeBg = IF(IsDeficit, "#F9C6C2", IF(IsOverstock, "#FDE68A", "#C6E7D1"))
+			        VAR BadgeColor = IF(IsDeficit, "#8A1F11", IF(IsOverstock, "#92400E", "#1B5E34"))
+			        VAR CardBorder = IF(IsDeficit, "#F5A8A2", IF(IsOverstock, "#FCD34D", "#B7DEC4"))
+			        VAR TipBg = IF(IsDeficit, "#FEF2F2", IF(IsOverstock, "#FFFBEB", "#F0FDF4"))
+			
 			        VAR DaysText = IF(ISBLANK(DaysLeft), "нет продаж", FORMAT(DaysLeft, "0") & " дн.")
 			        VAR AdviceText =
 			            IF(
@@ -597,23 +601,37 @@ table _Меры
 			                "<b>ДЕФИЦИТ (запас: " & DaysText & ")</b> — Срочно запланировать поставку, иначе карточка потеряет позиции в выдаче.",
 			                IF(
 			                    IsOverstock,
-			                    "<b>ЗАТОВАРИВАНИЕ / СПЯЩИЙ (запас: " & DaysText & ")</b> — Спрос низкий: запустить акцию, скидку или рекламу для ускорения оборачиваемости.",
+			                    "<b>СПЯЩИЙ (запас: " & DaysText & ")</b> — Спрос низкий: запустить акцию или рекламу для ускорения оборачиваемости.",
 			                    "<b>НОРМА (запас: " & DaysText & ")</b> — Сбалансированный темп продаж и остатков, поддерживать плановые поставки."
 			                )
 			            )
+			
 			        VAR ImgTag =
 			            IF(
 			                NOT ISBLANK(PhotoUrl) && LEN(PhotoUrl) > 5,
-			                "<img src='" & PhotoUrl & "' style='width:44px;height:44px;object-fit:contain;border-radius:4px;margin:3px auto;display:block;' onerror=""this.style.display='none'""/>",
-			                "<div style='width:44px;height:44px;margin:3px auto;background:#F3F2EE;border-radius:4px;'></div>"
+			                "<img src='" & PhotoUrl & "' style='width:" & ImgPx & ";height:" & ImgPx & ";object-fit:contain;border-radius:6px;flex-shrink:0;' onerror=""this.style.display='none'""/>",
+			                "<div style='width:" & ImgPx & ";height:" & ImgPx & ";background:#F3F2EE;border-radius:6px;flex-shrink:0;'></div>"
 			            )
-			        RETURN
-			            "<div class='pbi-card' style='--fb:" & FlexBasis & ";'>" &
-			                "<div style='font-size:10px;color:#6E6A63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & OfferId & "</div>" &
+			
+			        VAR InnerContent =
+			            IF(
+			                SizeClass = "sz-md",
 			                ImgTag &
-			                "<div style='font-size:15px;font-weight:700;color:#2C4D75;line-height:1.2;'>" & FORMAT(COALESCE(OrdersQty, 0), "#,0") & " <span style='font-size:10px;font-weight:400;color:#6E6A63;'>шт</span></div>" &
-			                "<div style='margin-top:4px;background:" & BadgeBg & ";color:" & BadgeColor & ";border-radius:5px;padding:2px 6px;font-size:11px;font-weight:600;display:inline-block;'>ост. " & FORMAT(StockQty, "#,0") & "</div>" &
-			                "<div class='pbi-tip' style='background:" & TipBg & ";border:1px solid " & TipBorder & ";color:" & BadgeColor & ";'>" &
+			                "<div style='min-width:0;flex:1;'>" &
+			                    "<div style='font-size:10px;color:#6E6A63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & OfferId & "</div>" &
+			                    "<div style='font-size:" & NumPx & ";font-weight:700;color:#2C4D75;line-height:1.15;'>" & FORMAT(COALESCE(OrdersQty, 0), "#,0") & " <span style='font-size:10px;font-weight:400;color:#6E6A63;'>шт</span></div>" &
+			                    "<div style='margin-top:3px;background:" & BadgeBg & ";color:" & BadgeColor & ";border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:600;display:inline-block;'>ост. " & FORMAT(StockQty, "#,0") & "</div>" &
+			                "</div>",
+			                "<div style='width:100%;font-size:10px;color:#6E6A63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & OfferId & "</div>" &
+			                ImgTag &
+			                "<div style='font-size:" & NumPx & ";font-weight:700;color:#2C4D75;line-height:1.15;'>" & FORMAT(COALESCE(OrdersQty, 0), "#,0") & " <span style='font-size:10px;font-weight:400;color:#6E6A63;'>шт</span></div>" &
+			                "<div style='background:" & BadgeBg & ";color:" & BadgeColor & ";border-radius:5px;padding:2px 6px;font-size:10.5px;font-weight:600;display:inline-block;'>ост. " & FORMAT(StockQty, "#,0") & "</div>"
+			            )
+			
+			        RETURN
+			            "<div class='pbi-card " & SizeClass & "' style='border-color:" & CardBorder & ";'>" &
+			                InnerContent &
+			                "<div class='pbi-tip' style='background:" & TipBg & ";border:1px solid " & CardBorder & ";color:" & BadgeColor & ";'>" &
 			                    "<div style='font-weight:600;color:#1F2937;margin-bottom:2px;'>" & ProdName & "</div>" &
 			                    "<div>" & AdviceText & "</div>" &
 			                "</div>" &
@@ -621,8 +639,9 @@ table _Меры
 			        "",
 			        [Заказано шт], DESC
 			    )
+			
 			RETURN
-			    CssStyle & "<div style='padding:2px 2px 54px 2px;'>" & LegendHtml & "<div style='display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;'>" & CardsHtml & "</div></div>"
+			    CssStyle & "<div class='tree-wrap'>" & LegendHtml & "<div class='tree-grid'>" & CardsHtml & "</div></div>"
 			
 			```
 		displayFolder: 02. Заказы и выкупы
@@ -1229,7 +1248,7 @@ table _Меры
 		displayFolder: 07. Отзывы и рейтинг
 		lineageTag: 35d52d8a-d868-4e91-a521-31c2668a3e1c
 
-	measure 'Средний рейтинг' = ```
+	measure 'Средний рейтинг (все)' = ```
 			
 			DIVIDE(SUM('mart v_all_feedbacks_daily'[valuation_sum]), [Отзывы (все)], 0)
 			
@@ -1350,67 +1369,756 @@ table _Меры
 			
 			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
 			VAR IsOzonOnly = (SelectedMp = "Ozon")
-			VAR Rating = [Средний рейтинг]
-			VAR NegativePct = [Доля негатива %]
-			VAR AnswerPct = [Процент ответов %]
-			VAR Unanswered = [Неотвеченные отзывы шт]
-
-			VAR Risk_Rating = (Rating > 0 && Rating < 4.5)
-			VAR Risk_Negative = (NegativePct > 0.08)
-			VAR Risk_Answers = (AnswerPct < 0.80)
-
+			VAR RatingVal = [Средний рейтинг (все)]
+			VAR NegPct = [Доля негатива %]
+			VAR AnsPct = [Процент ответов %]
+			VAR UnansCnt = [Неотвеченные отзывы шт]
+			VAR OzonOrders = [Заказано шт]
+			VAR OzonCancelPct = [Процент отмен (заказы)]
+			
+			VAR Risk_Rating = (RatingVal > 0 && RatingVal < 4.5)
+			VAR Risk_Neg = (NegPct > 0.08)
+			VAR Risk_Ans = (AnsPct < 0.80)
+			VAR Risk_OzonCancel = (OzonCancelPct > 0.10)
+			
 			VAR MainTitle =
 			    IF(IsOzonOnly,
-			        "Ozon: отзывы и рейтинг недоступны",
+			        "Ozon: Отзывы недоступны без подписки Premium Plus",
 			        SWITCH(TRUE(),
-			            Risk_Rating, "WB: Риск падения рейтинга карточки",
-			            Risk_Negative, "WB: Рост доли негативных оценок",
-			            Risk_Answers, "WB: Низкий процент ответов на отзывы",
-			            "Отзывы и рейтинг стабильны"
+			            Risk_Rating, "WB: Риск падения рейтинга (" & FORMAT(RatingVal, "0.00") & " < 4.50)",
+			            Risk_Neg, "WB: Высокая доля негативных отзывов (" & FORMAT(NegPct, "0.00%") & ")",
+			            Risk_Ans, "WB: Низкий процент ответов на отзывы (" & FORMAT(AnsPct, "0.0%") & ")",
+			            "WB: Рейтинг и работа с отзывами в норме"
 			        )
 			    )
-
+			
 			VAR MainDesc =
 			    IF(IsOzonOnly,
-			        "Отзывы и рейтинг Ozon недоступны в API и ЛК без подписки Ozon Premium Plus, поэтому на экране отображаются данные Wildberries. При подключении подписки данные появятся автоматически.",
+			        "На графике слева показаны заказы и доля отмен Ozon как косвенный сигнал качества товара. При подключении подписки отзывы подтянутся автоматически.",
 			        SWITCH(TRUE(),
-			            Risk_Rating, "Средний рейтинг ниже 4.5. Проверьте качество товара, упаковку и причины возвратов, чтобы снизить риск падения рейтинга карточки и конверсии.",
-			            Risk_Negative, "Доля оценок 1–3★ превысила 8%. Разберите основные причины негатива и устраните повторяющиеся проблемы в карточке или поставке.",
-			            Risk_Answers, "Процент ответов на отзывы ниже 80%. Ответьте на " & FORMAT(Unanswered, "#,0") & " неотвеченных отзывов, чтобы повысить качество обратной связи.",
-			            "Средний рейтинг и доля негатива находятся в стабильной зоне, а процент ответов на отзывы высокий."
+			            Risk_Rating, "Средний рейтинг ниже 4.50 — это напрямую режет конверсию в заказ. Разберите причины возвратов и брака по проблемным карточкам.",
+			            Risk_Neg, "Доля оценок 1–3★ превышает 8%. Проверьте карточки с наибольшим числом негатива в таблице слева.",
+			            Risk_Ans, "Процент ответов ниже 80%. Своевременные ответы поднимают доверие покупателей перед покупкой.",
+			            "Рейтинг выше 4.50, доля негатива в норме. Продолжайте регулярно отвечать на новые отзывы."
 			        )
 			    )
-
-			VAR HasRisk = IF(IsOzonOnly, FALSE(), (Risk_Rating || Risk_Negative || Risk_Answers))
+			
+			VAR Card1Label = IF(IsOzonOnly, "Заказано (Ozon)", "Рейтинг / Негатив %")
+			VAR Card1Value = IF(IsOzonOnly, FORMAT(OzonOrders, "#,0") & " шт", FORMAT(RatingVal, "0.00") & " / " & FORMAT(NegPct, "0.00%"))
+			VAR Card1Color = IF(IsOzonOnly, "#2C4D75", IF(Risk_Rating || Risk_Neg, "#D96B52", "#2C4D75"))
+			
+			VAR Card2Label = IF(IsOzonOnly, "Доля отмен (Ozon)", "Ответы / Неотвечено")
+			VAR Card2Value = IF(IsOzonOnly, FORMAT(OzonCancelPct, "0.00%"), FORMAT(AnsPct, "0.0%") & " / " & FORMAT(UnansCnt, "#,0"))
+			VAR Card2Color = IF(IsOzonOnly, IF(Risk_OzonCancel, "#D96B52", "#2C4D75"), IF(Risk_Ans, "#D96B52", "#2C4D75"))
+			
+			VAR Action1 =
+			    IF(IsOzonOnly,
+			        "1. Отслеживайте всплески отмен на графике выше — резкий рост отмен сигнализирует о браке или несоответствии описания.",
+			        "1. Отработайте в первую очередь " & FORMAT(UnansCnt, "#,0") & " неотвеченных отзывов, начиная с оценок 1–3★."
+			    )
+			
+			VAR Action2 =
+			    IF(IsOzonOnly,
+			        "2. Проверьте в карточках Ozon фото, размеры и комплектацию по товарам с высокой долей отмен на Экране 2.",
+			        "2. Проверьте фото, описание и размерную сетку в личном кабинете WB у топ-3 проблемных товаров"
+			    )
+			
+			VAR HasRisk = IF(IsOzonOnly, Risk_OzonCancel, (Risk_Rating || Risk_Neg || Risk_Ans))
 			VAR BannerBg = IF(HasRisk, "#FEF2F2", "#F0F9FF")
 			VAR BannerBorder = IF(HasRisk, "#D96B52", "#4F81BD")
 			VAR TitleColor = IF(HasRisk, "#B91C1C", "#2C4D75")
-
+			
 			RETURN
-			"<div style='font-family:Segoe UI,sans-serif;padding:4px 6px;display:flex;flex-direction:column;gap:10px;'>" &
-			    "<div style='background:" & BannerBg & ";border-left:5px solid " & BannerBorder & ";border-radius:8px;padding:11px 14px;'>" &
-			        "<div style='font-size:14.5px;font-weight:700;color:" & TitleColor & ";margin-bottom:5px;line-height:1.3;'>" & MainTitle & "</div>" &
-			        "<div style='font-size:13px;color:#1E293B;line-height:1.4;'>" & MainDesc & "</div>" &
+			"<div style='font-family:Segoe UI,sans-serif;padding:4px 6px;display:flex;flex-direction:column;gap:8px;'>" &
+			    "<div style='background:" & BannerBg & ";border-left:5px solid " & BannerBorder & ";border-radius:8px;padding:9px 12px;'>" &
+			        "<div style='font-size:14px;font-weight:700;color:" & TitleColor & ";margin-bottom:4px;line-height:1.25;'>" & MainTitle & "</div>" &
+			        "<div style='font-size:12.5px;color:#1E293B;line-height:1.35;'>" & MainDesc & "</div>" &
 			    "</div>" &
-			    "<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;'>" &
-			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:10px 12px;'>" &
-			            "<div style='font-size:12px;font-weight:600;color:#475569;'>Рейтинг / Негатив %</div>" &
-			            "<div style='font-size:17px;font-weight:700;color:" & IF(Risk_Rating || Risk_Negative, "#D96B52", "#2C4D75") & ";margin-top:4px;'>" &
-			                FORMAT(Rating, "0.00") & " / " & FORMAT(NegativePct, "0.00%") &
-			            "</div>" &
+			    "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>" &
+			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;'>" &
+			            "<div style='font-size:11.5px;font-weight:600;color:#475569;'>" & Card1Label & "</div>" &
+			            "<div style='font-size:16px;font-weight:700;color:" & Card1Color & ";margin-top:3px;'>" & Card1Value & "</div>" &
 			        "</div>" &
-			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:10px 12px;'>" &
-			            "<div style='font-size:12px;font-weight:600;color:#475569;'>Процент ответов / Неотвечено</div>" &
-			            "<div style='font-size:17px;font-weight:700;color:" & IF(Risk_Answers, "#D96B52", "#2C4D75") & ";margin-top:4px;'>" &
-			                FORMAT(AnswerPct, "0.00%") & " / " & FORMAT(Unanswered, "#,0") &
-			            "</div>" &
+			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;'>" &
+			            "<div style='font-size:11.5px;font-weight:600;color:#475569;'>" & Card2Label & "</div>" &
+			            "<div style='font-size:16px;font-weight:700;color:" & Card2Color & ";margin-top:3px;'>" & Card2Value & "</div>" &
 			        "</div>" &
+			    "</div>" &
+			    "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 11px;display:flex;flex-direction:column;gap:4px;'>" &
+			        "<div style='font-size:12px;font-weight:700;color:#2C4D75;'>Что сделать сейчас:</div>" &
+			        "<div style='font-size:12px;color:#334155;line-height:1.35;'>" & Action1 & "</div>" &
+			        "<div style='font-size:12px;color:#334155;line-height:1.35;'>" & Action2 & "</div>" &
 			    "</div>" &
 			"</div>"
-
+			
 			```
 		displayFolder: 07. Отзывы и рейтинг
 		lineageTag: f0b083d7-efdc-4236-99d8-e2c81b41796f
+
+	measure 'Распределение оценок (HTML)' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			VAR Total = [Отзывы (все)]
+			VAR S5 = [Отзывы 5 ★]
+			VAR S4 = [Отзывы 4 ★]
+			VAR S3 = [Отзывы 3 ★]
+			VAR S2 = [Отзывы 2 ★]
+			VAR S1 = [Отзывы 1 ★]
+			VAR MaxVal = MAX(MAX(MAX(S5, S4), MAX(S3, S2)), S1)
+			
+			VAR W5 = IF(MaxVal > 0, ROUND(DIVIDE(S5, MaxVal, 0) * 100, 0), 0)
+			VAR W4 = IF(MaxVal > 0, ROUND(DIVIDE(S4, MaxVal, 0) * 100, 0), 0)
+			VAR W3 = IF(MaxVal > 0, ROUND(DIVIDE(S3, MaxVal, 0) * 100, 0), 0)
+			VAR W2 = IF(MaxVal > 0, ROUND(DIVIDE(S2, MaxVal, 0) * 100, 0), 0)
+			VAR W1 = IF(MaxVal > 0, ROUND(DIVIDE(S1, MaxVal, 0) * 100, 0), 0)
+			
+			VAR P5 = FORMAT(DIVIDE(S5, Total, 0), "0.0%")
+			VAR P4 = FORMAT(DIVIDE(S4, Total, 0), "0.0%")
+			VAR P3 = FORMAT(DIVIDE(S3, Total, 0), "0.0%")
+			VAR P2 = FORMAT(DIVIDE(S2, Total, 0), "0.0%")
+			VAR P1 = FORMAT(DIVIDE(S1, Total, 0), "0.0%")
+			
+			RETURN
+			IF(
+			    SelectedMp = "Ozon",
+			    "<div style='font-family:Segoe UI,sans-serif;height:340px;box-sizing:border-box;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;color:#475569;font-size:15px;line-height:1.5;'>" &
+			        "<div style='font-weight:700;color:#2C4D75;font-size:18px;margin-bottom:10px;'>Распределение оценок недоступно для Ozon</div>" &
+			        "Ozon закрыл выгрузку отзывов и оценок без подписки Premium Plus. Выберите «Все» или «WB», чтобы посмотреть статистику оценок Wildberries." &
+			    "</div>",
+			    "<div style='font-family:Segoe UI,sans-serif;height:340px;box-sizing:border-box;padding:12px 18px;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			        "<div style='font-size:17px;font-weight:700;color:#1E293B;'>Распределение оценок по звёздам</div>" &
+			        
+			        "<div style='display:flex;align-items:center;gap:14px;'>" &
+			            "<div style='width:48px;font-size:17px;font-weight:700;color:#2C4D75;text-align:right;'>5 <span style='color:#F59E0B;'>★</span></div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
+			                "<div style='width:" & W5 & "%;height:100%;background:#2C4D75;border-radius:10px;'></div>" &
+			            "</div>" &
+			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S5, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P5 & ")</span></div>" &
+			        "</div>" &
+			
+			        "<div style='display:flex;align-items:center;gap:14px;'>" &
+			            "<div style='width:48px;font-size:17px;font-weight:700;color:#2C4D75;text-align:right;'>4 <span style='color:#F59E0B;'>★</span></div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
+			                "<div style='width:" & W4 & "%;height:100%;background:#4F81BD;border-radius:10px;'></div>" &
+			            "</div>" &
+			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S4, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P4 & ")</span></div>" &
+			        "</div>" &
+			
+			        "<div style='display:flex;align-items:center;gap:14px;'>" &
+			            "<div style='width:48px;font-size:17px;font-weight:700;color:#475569;text-align:right;'>3 <span style='color:#F59E0B;'>★</span></div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
+			                "<div style='width:" & W3 & "%;height:100%;background:#8EA9DB;border-radius:10px;'></div>" &
+			            "</div>" &
+			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S3, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P3 & ")</span></div>" &
+			        "</div>" &
+			
+			        "<div style='display:flex;align-items:center;gap:14px;'>" &
+			            "<div style='width:48px;font-size:17px;font-weight:700;color:#B91C1C;text-align:right;'>2 <span style='color:#F59E0B;'>★</span></div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
+			                "<div style='width:" & W2 & "%;height:100%;background:#D96B52;border-radius:10px;'></div>" &
+			            "</div>" &
+			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S2, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P2 & ")</span></div>" &
+			        "</div>" &
+			
+			        "<div style='display:flex;align-items:center;gap:14px;'>" &
+			            "<div style='width:48px;font-size:17px;font-weight:700;color:#B91C1C;text-align:right;'>1 <span style='color:#F59E0B;'>★</span></div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
+			                "<div style='width:" & W1 & "%;height:100%;background:#D96B52;border-radius:10px;'></div>" &
+			            "</div>" &
+			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S1, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P1 & ")</span></div>" &
+			        "</div>" &
+			    "</div>"
+			)
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 38efe0b2-c17b-40bf-b353-4d30ee47a625
+
+	measure 'Заголовок правого графика отзывов' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(
+			    SelectedMp = "Ozon",
+			    "Ozon: Динамика заказов и доли отмен (косвенный сигнал качества)",
+			    "Динамика отзывов и рейтинга по дням (Wildberries)"
+			)
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 96ee276f-efc1-4084-b9a4-886ac1d9a1f5
+
+	measure 'График отзывов: Столбцы' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(
+			    SelectedMp = "Ozon",
+			    [Заказано шт],
+			    [Отзывы (все)]
+			)
+			
+			```
+		formatString: 0
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 91e90758-b469-4cca-bd8e-b4e0f81df435
+
+	measure 'График отзывов: Линия' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(
+			    SelectedMp = "Ozon",
+			    [Процент отмен (заказы)] * 100,
+			    [Средний рейтинг (все)]
+			)
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: be7a8945-0350-45e2-8aa1-759dbcc1bdc6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Карточка отзывов 1: Значение' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(SelectedMp = "Ozon", [Заказано шт], [Отзывы (все)])
+			
+			```
+		formatString: 0
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: f1ca5917-fd81-4619-8e39-41850c45de7b
+
+	measure 'Карточка отзывов 1: Заголовок' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(SelectedMp = "Ozon", "Заказано (Ozon)", "Всего отзывов")
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 191ac936-c9c8-4532-948d-80cc6a2d615b
+
+	measure 'Карточка отзывов 2: Значение' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(SelectedMp = "Ozon", [Процент отмен (заказы)] * 100, [Средний рейтинг (все)])
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 265d64ab-5786-455c-b2b8-4764ccbd264c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Карточка отзывов 2: Заголовок' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(SelectedMp = "Ozon", "Доля отмен % (Ozon)", "Средний рейтинг")
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 9c22ce26-74af-46e2-930d-0b07cacfde68
+
+	measure 'Себестоимость на 1 шт' = ```
+			DIVIDE([Себестоимость (COGS)], [Продажи (выкупы) шт], 0)
+			
+			```
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
+		displayFolder: 08. ABC и Юнит-экономика
+		lineageTag: eb73af84-574a-4cec-a380-c0511714031f
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Комиссия и логистика на 1 шт' = ```
+			DIVIDE([Комиссия площадки] + [Логистика площадки] + [Прочие удержания], [Продажи (выкупы) шт], 0)
+			
+			```
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
+		displayFolder: 08. ABC и Юнит-экономика
+		lineageTag: b923f8b2-5b10-4dfd-8779-1242832f5bcf
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Реклама на 1 шт' = ```
+			DIVIDE([Расход на рекламу (все)], [Продажи (выкупы) шт], 0)
+			
+			```
+		formatString: #,0.00 "₽";-#,0.00 "₽";0.00 "₽"
+		displayFolder: 08. ABC и Юнит-экономика
+		lineageTag: d4e174f2-6433-435d-a43f-d0b69a8ce877
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'ABC-группа (выручка)' = ```
+			
+			VAR CurrentRev = [Выручка (чистая)]
+			VAR TotalRev = CALCULATE([Выручка (чистая)], ALLSELECTED('mart dim_items'))
+			VAR CumRev =
+			    CALCULATE(
+			        [Выручка (чистая)],
+			        FILTER(
+			            ALLSELECTED('mart dim_items'),
+			            [Выручка (чистая)] >= CurrentRev && [Выручка (чистая)] > 0
+			        )
+			    )
+			VAR CumShare = DIVIDE(CumRev, TotalRev, 0)
+			RETURN
+			IF(
+			    NOT ISINSCOPE('mart dim_items'[product_name]) || CurrentRev <= 0,
+			    BLANK(),
+			    SWITCH(
+			        TRUE(),
+			        CumShare <= 0.80, "A",
+			        CumShare <= 0.95, "B",
+			        "C"
+			    )
+			)
+			
+			```
+		displayFolder: 08. ABC и Юнит-экономика
+		lineageTag: 9c6f69af-f92b-4c57-8d66-e788cc2960dc
+
+	measure 'Таблица юнит-экономики (HTML)' = ```
+			
+			VAR DaysCount = DATEDIFF(MIN('mart dim_date'[date_id]), MAX('mart dim_date'[date_id]), DAY) + 1
+			VAR ItemsTable =
+			    FILTER(
+			        ALLSELECTED('mart dim_items'),
+			        'mart dim_items'[item_key] <> "0" && [Выручка (чистая)] > 0
+			    )
+			VAR TotalRevAll = SUMX(ItemsTable, [Выручка (чистая)])
+			
+			VAR TotQty = [Продажи (выкупы) шт]
+			VAR TotRev = [Выручка (чистая)]
+			VAR TotPrevRev = CALCULATE([Выручка (чистая)], DATEADD('mart dim_date'[date_id], -DaysCount, DAY))
+			VAR TotDeltaPct = IF(TotPrevRev > 0, DIVIDE(TotRev - TotPrevRev, TotPrevRev), BLANK())
+			VAR TotAvgPrice = [Средний чек (выкуп)]
+			VAR TotCogsUnit = [Себестоимость на 1 шт]
+			VAR TotFeesUnit = [Комиссия и логистика на 1 шт]
+			VAR TotMarginUnit = [Маржа на 1 шт (UE)]
+			VAR TotAdUnit = COALESCE([Реклама на 1 шт], 0)
+			VAR TotNetUnit = [Чистая прибыль на 1 шт (после рекл.)]
+			VAR TotRosPct = [Рентабельность после рекламы %]
+			
+			VAR TotDeltaHtml =
+			    IF(
+			        ISBLANK(TotDeltaPct),
+			        "<span class='pill pill-neu'>—</span>",
+			        "<span class='pill " & IF(TotDeltaPct >= 0, "pill-pos", "pill-neg") & "'>" & FORMAT(TotDeltaPct, "+0.0%;-0.0%;0.0%") & "</span>"
+			    )
+			VAR TotNetHtml =
+			    "<span class='pill " & IF(TotNetUnit > 0, "pill-pos", IF(TotNetUnit < 0, "pill-neg", "pill-neu")) & "'>" & FORMAT(TotNetUnit, "#,0.00 ₽") & "</span>"
+			
+			VAR Css =
+			"<style>" &
+			    ".ue-wrap{font-family:Segoe UI,sans-serif;width:100%;max-height:900px;overflow-y:auto;background:#FFFFFF;border-radius:16px;border:1px solid #E5E7EB;box-shadow:0 3px 12px rgba(0,0,0,0.05);}" &
+			    ".ue-table{width:100%;border-collapse:collapse;font-size:14.5px;color:#1F2937;}" &
+			    ".ue-table thead th{position:sticky;top:0;z-index:2;background:#F8FAFC;color:#475569;font-weight:700;font-size:16px;text-align:right;padding:13px 14px;border-bottom:1px solid #E2E8F0;white-space:nowrap;}" &
+			    ".ue-table thead th:first-child{text-align:left;padding-left:18px;}" &
+			    ".ue-table th.center,.ue-table td.center{text-align:center;}" &
+			    ".ue-table td{padding:10px 14px;border-bottom:1px solid #F1F5F9;text-align:right;vertical-align:middle;white-space:nowrap;}" &
+			    ".ue-table td:first-child{text-align:left;padding-left:18px;white-space:normal;min-width:340px;max-width:440px;}" &
+			    ".ue-total td{background:#F1F5F9;font-weight:700;font-size:15px;color:#0F172A;border-bottom:2px solid #CBD5E1;padding:12px 14px;}" &
+			    ".ue-table tbody tr:not(.ue-total):hover{background:#F8FAFC;}" &
+			    ".ue-prod{display:flex;align-items:center;gap:14px;}" &
+			    ".ue-img{width:52px;height:52px;border-radius:10px;object-fit:contain;border:1px solid #E2E8F0;background:#FFF;flex-shrink:0;}" &
+			    ".ue-noimg{width:52px;height:52px;border-radius:10px;background:#F1F5F9;flex-shrink:0;}" &
+			    ".ue-title{font-weight:600;font-size:14px;color:#1E293B;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}" &
+			    ".ue-sku{font-size:12.5px;color:#64748B;margin-top:3px;}" &
+			    ".abc-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:13.5px;}" &
+			    ".abc-A{background:#DCFCE7;color:#166534;border:1px solid #86EFAC;}" &
+			    ".abc-B{background:#DBEAFE;color:#1E40AF;border:1px solid #93C5FD;}" &
+			    ".abc-C{background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;}" &
+			    ".pill{display:inline-block;padding:4px 10px;border-radius:7px;font-weight:700;font-size:13.5px;}" &
+			    ".pill-pos{background:#DCFCE7;color:#166534;}" &
+			    ".pill-neg{background:#FEE2E2;color:#991B1B;}" &
+			    ".pill-neu{background:#F1F5F9;color:#475569;}" &
+			"</style>"
+			
+			VAR TotalRowHtml =
+			"<tr class='ue-total'>" &
+			    "<td>ИТОГО по выборке</td>" &
+			    "<td class='center'>—</td>" &
+			    "<td>" & FORMAT(TotQty, "#,0") & "</td>" &
+			    "<td>" & FORMAT(TotRev, "#,0 ₽") & "</td>" &
+			    "<td>" & TotDeltaHtml & "</td>" &
+			    "<td>" & FORMAT(TotAvgPrice, "#,0 ₽") & "</td>" &
+			    "<td>" & FORMAT(TotCogsUnit, "#,0.00 ₽") & "</td>" &
+			    "<td>" & FORMAT(TotFeesUnit, "#,0.00 ₽") & "</td>" &
+			    "<td style='color:#2C4D75;'>" & FORMAT(TotMarginUnit, "#,0.00 ₽") & "</td>" &
+			    "<td>" & FORMAT(TotAdUnit, "#,0.00 ₽") & "</td>" &
+			    "<td>" & TotNetHtml & "</td>" &
+			    "<td>" & FORMAT(TotRosPct, "0.0%") & "</td>" &
+			"</tr>"
+			
+			VAR RowsHtml =
+			    CONCATENATEX(
+			        ItemsTable,
+			        VAR CurRev = [Выручка (чистая)]
+			        VAR PrevRev = CALCULATE([Выручка (чистая)], DATEADD('mart dim_date'[date_id], -DaysCount, DAY))
+			        VAR DeltaPct = IF(PrevRev > 0, DIVIDE(CurRev - PrevRev, PrevRev), BLANK())
+			        VAR CumRev = SUMX(FILTER(ItemsTable, [Выручка (чистая)] >= CurRev), [Выручка (чистая)])
+			        VAR CumShare = DIVIDE(CumRev, TotalRevAll, 0)
+			        VAR AbcLetter = IF(CumShare <= 0.80, "A", IF(CumShare <= 0.95, "B", "C"))
+			        VAR AbcClass = "abc-" & AbcLetter
+			
+			        VAR Qty = [Продажи (выкупы) шт]
+			        VAR AvgPrice = [Средний чек (выкуп)]
+			        VAR CogsUnit = [Себестоимость на 1 шт]
+			        VAR FeesUnit = [Комиссия и логистика на 1 шт]
+			        VAR MarginUnit = [Маржа на 1 шт (UE)]
+			        VAR AdUnit = COALESCE([Реклама на 1 шт], 0)
+			        VAR NetUnit = [Чистая прибыль на 1 шт (после рекл.)]
+			        VAR RosPct = [Рентабельность после рекламы %]
+			
+			        VAR OfferId = 'mart dim_items'[offer_id]
+			        VAR ProdName = 'mart dim_items'[product_name]
+			        VAR PhotoUrl = 'mart dim_items'[photo_url]
+			        VAR ImgHtml = IF(NOT ISBLANK(PhotoUrl) && LEN(PhotoUrl) > 5, "<img class='ue-img' src='" & PhotoUrl & "' onerror=""this.style.display='none'""/>", "<div class='ue-noimg'></div>")
+			
+			        VAR DeltaHtml =
+			            IF(
+			                ISBLANK(DeltaPct),
+			                "<span class='pill pill-neu'>—</span>",
+			                "<span class='pill " & IF(DeltaPct >= 0, "pill-pos", "pill-neg") & "'>" & FORMAT(DeltaPct, "+0.0%;-0.0%;0.0%") & "</span>"
+			            )
+			        VAR NetUnitHtml =
+			            "<span class='pill " & IF(NetUnit > 0, "pill-pos", IF(NetUnit < 0, "pill-neg", "pill-neu")) & "'>" & FORMAT(NetUnit, "#,0.00 ₽") & "</span>"
+			
+			        RETURN
+			        "<tr>" &
+			            "<td><div class='ue-prod'>" & ImgHtml & "<div><div class='ue-title'>" & ProdName & "</div><div class='ue-sku'>" & OfferId & "</div></div></div></td>" &
+			            "<td class='center'><span class='abc-badge " & AbcClass & "'>" & AbcLetter & "</span></td>" &
+			            "<td>" & FORMAT(Qty, "#,0") & "</td>" &
+			            "<td style='font-weight:600;'>" & FORMAT(CurRev, "#,0 ₽") & "</td>" &
+			            "<td>" & DeltaHtml & "</td>" &
+			            "<td>" & FORMAT(AvgPrice, "#,0 ₽") & "</td>" &
+			            "<td>" & FORMAT(CogsUnit, "#,0.00 ₽") & "</td>" &
+			            "<td>" & FORMAT(FeesUnit, "#,0.00 ₽") & "</td>" &
+			            "<td style='font-weight:600;color:#2C4D75;'>" & FORMAT(MarginUnit, "#,0.00 ₽") & "</td>" &
+			            "<td>" & FORMAT(AdUnit, "#,0.00 ₽") & "</td>" &
+			            "<td>" & NetUnitHtml & "</td>" &
+			            "<td style='font-weight:600;'>" & FORMAT(RosPct, "0.0%") & "</td>" &
+			        "</tr>",
+			        "",
+			        [Выручка (чистая)], DESC
+			    )
+			
+			RETURN
+			Css &
+			"<div class='ue-wrap'>" &
+			    "<table class='ue-table'>" &
+			        "<thead><tr>" &
+			            "<th>Товар / Артикул</th>" &
+			            "<th class='center'>ABC</th>" &
+			            "<th>Выкупы, шт</th>" &
+			            "<th>Выручка</th>" &
+			            "<th>Δ к пред. пер.</th>" &
+			            "<th>Ср. чек</th>" &
+			            "<th>Себест. / шт</th>" &
+			            "<th>Комис.+лог. / шт</th>" &
+			            "<th>Маржа / шт</th>" &
+			            "<th>Реклама / шт</th>" &
+			            "<th>Чист. приб. / шт</th>" &
+			            "<th>Рентаб. %</th>" &
+			        "</tr></thead>" &
+			        "<tbody>" & TotalRowHtml & RowsHtml & "</tbody>" &
+			    "</table>" &
+			"</div>"
+			
+			```
+		displayFolder: 08. ABC и Юнит-экономика
+		lineageTag: d3bdfc0a-0592-42bf-b862-07975f8ced4b
+
+	measure 'Паспорт товара (HTML)' = ```
+			
+			VAR SelItem = MIN('mart dim_items'[item_key])
+			VAR ProdName = SELECTEDVALUE('mart dim_items'[product_name], MIN('mart dim_items'[product_name]))
+			VAR OfferId = MIN('mart dim_items'[offer_id])
+			VAR BarcodeVal = MIN('mart dim_items'[barcode])
+			VAR CatName = MIN('mart dim_items'[category_name])
+			VAR MpName = MIN('mart dim_items'[marketplace])
+			VAR CostPrice = AVERAGE('mart dim_items'[current_cost_price])
+			VAR PhotoUrl = MIN('mart dim_items'[photo_url])
+			
+			VAR MarginUnit = [Маржа на 1 шт (UE)]
+			VAR NetUnit = [Чистая прибыль на 1 шт (после рекл.)]
+			VAR StockVal = [Остаток доступный (на дату)]
+			VAR DaysLeft = [Оборачиваемость (запас в днях)]
+			
+			VAR ImgHtml =
+			    IF(
+			        NOT ISBLANK(PhotoUrl) && LEN(PhotoUrl) > 5,
+			        "<img src='" & PhotoUrl & "' style='width:210px;height:210px;object-fit:contain;border-radius:14px;border:1px solid #E2E8F0;background:#FFF;display:block;margin:0 auto 14px auto;box-shadow:0 2px 6px rgba(0,0,0,0.04);'/>",
+			        "<div style='width:210px;height:210px;border-radius:14px;background:#F1F5F9;margin:0 auto 14px auto;'></div>"
+			    )
+			
+			RETURN
+			IF(
+			    NOT ISFILTERED('mart dim_items'[product_name]),
+			    "<div style='font-family:Segoe UI,sans-serif;height:760px;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;color:#64748B;font-size:17px;'>Выберите товар в списке слева, чтобы увидеть его фото, характеристики и юнит-экономику.</div>",
+			    "<div style='font-family:Segoe UI,sans-serif;height:760px;box-sizing:border-box;padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			        "<div>" &
+			            ImgHtml &
+			            "<div style='text-align:center;'>" &
+			                "<div style='font-size:18px;font-weight:700;color:#1E293B;line-height:1.3;margin-bottom:6px;'>" & ProdName & "</div>" &
+			                "<div style='font-size:14px;color:#475569;'>Площадка: <b style='color:#2C4D75;'>" & MpName & "</b> · Артикул продавца: <b>" & OfferId & "</b></div>" &
+			            "</div>" &
+			        "</div>" &
+			        "<div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;'>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;'>" &
+			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Себестоимость</div>" &
+			                "<div style='font-size:20px;font-weight:700;color:#2C4D75;margin-top:4px;'>" & FORMAT(CostPrice, "#,0.00 ₽") & "</div>" &
+			            "</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;'>" &
+			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Чист. прибыль / шт</div>" &
+			                "<div style='font-size:20px;font-weight:700;color:" & IF(NetUnit > 0, "#166534", "#B91C1C") & ";margin-top:4px;'>" & FORMAT(NetUnit, "#,0.00 ₽") & "</div>" &
+			            "</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;'>" &
+			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Маржа на 1 шт (UE)</div>" &
+			                "<div style='font-size:18px;font-weight:700;color:#1E293B;margin-top:4px;'>" & FORMAT(MarginUnit, "#,0.00 ₽") & "</div>" &
+			            "</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;'>" &
+			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Остаток / Запас</div>" &
+			                "<div style='font-size:18px;font-weight:700;color:#1E293B;margin-top:4px;'>" & FORMAT(StockVal, "#,0") & " шт (" & IF(ISBLANK(DaysLeft), "—", FORMAT(DaysLeft, "0") & " дн.") & ")</div>" &
+			            "</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;'>" &
+			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Баркод (ШК)</div>" &
+			                "<div style='font-size:15.5px;font-weight:600;color:#334155;margin-top:4px;'>" & BarcodeVal & "</div>" &
+			            "</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;'>" &
+			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Артикул WB / SKU</div>" &
+			                "<div style='font-size:15.5px;font-weight:600;color:#334155;margin-top:4px;'>" & SelItem & "</div>" &
+			            "</div>" &
+			        "</div>" &
+			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;'>" &
+			            "<div style='font-size:13px;font-weight:600;color:#64748B;'>Категория</div>" &
+			            "<div style='font-size:15px;font-weight:600;color:#1E293B;margin-top:3px;'>" & CatName & "</div>" &
+			        "</div>" &
+			    "</div>"
+			)
+			
+			```
+		displayFolder: 08. ABC и Юнит-экономика
+		lineageTag: 6f12c2c6-d5a5-48c0-9d9c-1e6d4dba08b0
+
+	measure 'Динамика карточки (HTML)' = ```
+			
+			VAR DatesTable =
+			    FILTER(
+			        ALLSELECTED('mart dim_date'[date_id]),
+			        'mart dim_date'[date_id] >= MIN('mart dim_date'[date_id]) &&
+			        'mart dim_date'[date_id] <= MAX('mart dim_date'[date_id])
+			    )
+			VAR Css =
+			"<style>" &
+			    "html,body{margin:0;padding:0;overflow:hidden;font-family:'Segoe UI',sans-serif;}" &
+			    ".dyn-wrap{width:100%;height:770px;overflow-x:auto;overflow-y:hidden;background:#FFFFFF;border-radius:14px;border:1px solid #E5E7EB;box-sizing:border-box;}" &
+			    ".dyn-tbl{border-collapse:collapse;font-size:16px;color:#1E293B;width:max-content;min-width:100%;height:100%;}" &
+			    ".dyn-tbl th{background:#F8FAFC;color:#334155;font-weight:700;font-size:16px;padding:16px 16px;border-bottom:1px solid #CBD5E1;text-align:right;white-space:nowrap;}" &
+			    ".dyn-tbl th:first-child,.dyn-tbl td:first-child{position:sticky;left:0;z-index:3;background:#F8FAFC;text-align:left;padding-left:18px;font-weight:600;font-size:16px;color:#1E293B;border-right:1px solid #E2E8F0;min-width:215px;}" &
+			    ".dyn-tbl th:first-child{z-index:4;font-weight:700;color:#334155;}" &
+			    ".dyn-tbl td{padding:16px 16px;border-bottom:1px solid #F1F5F9;text-align:right;white-space:nowrap;font-size:16px;}" &
+			    ".dyn-tbl tr:last-child td{border-bottom:none;}" &
+			    ".dyn-tbl tr:hover td:not(:first-child){background:#F8FAFC;}" &
+			    ".c-pos{background:#DCFCE7;color:#166534;font-weight:700;border-radius:7px;padding:4px 10px;display:inline-block;}" &
+			    ".c-neg{background:#FEE2E2;color:#991B1B;font-weight:700;border-radius:7px;padding:4px 10px;display:inline-block;}" &
+			"</style>"
+			
+			VAR HeaderCols =
+			    CONCATENATEX(
+			        DatesTable,
+			        VAR Dt = 'mart dim_date'[date_id]
+			        VAR Wd = SWITCH(WEEKDAY(Dt, 2), 1, "Пн", 2, "Вт", 3, "Ср", 4, "Чт", 5, "Пт", 6, "Сб", 7, "Вс", "")
+			        RETURN "<th>" & FORMAT(Dt, "dd.MM") & " <span style='color:#64748B;font-weight:500;font-size:14px;'>(" & Wd & ")</span></th>",
+			        "",
+			        'mart dim_date'[date_id], ASC
+			    )
+			
+			VAR RowOrd = CONCATENATEX(DatesTable, VAR V = [Заказано шт] RETURN "<td>" & IF(V > 0, "<b>" & FORMAT(V, "#,0") & "</b>", "<span style='color:#94A3B8;'>0</span>") & "</td>", "", 'mart dim_date'[date_id], ASC)
+			VAR RowBuy = CONCATENATEX(DatesTable, VAR V = [Продажи (выкупы) шт] RETURN "<td>" & IF(V > 0, "<span class='c-pos'>" & FORMAT(V, "#,0") & "</span>", "<span style='color:#94A3B8;'>0</span>") & "</td>", "", 'mart dim_date'[date_id], ASC)
+			VAR RowBuyPct = CONCATENATEX(DatesTable, VAR V = [Процент выкупа (заказы)] RETURN "<td>" & IF(V > 0, FORMAT(V, "0.0%"), "—") & "</td>", "", 'mart dim_date'[date_id], ASC)
+			VAR RowRev = CONCATENATEX(DatesTable, VAR V = [Выручка (чистая)] RETURN "<td>" & IF(V > 0, "<b>" & FORMAT(V, "#,0 ₽") & "</b>", "—") & "</td>", "", 'mart dim_date'[date_id], ASC)
+			VAR RowLog = CONCATENATEX(DatesTable, VAR V = [Логистика площадки] RETURN "<td>" & IF(V <> 0, FORMAT(V, "#,0 ₽"), "—") & "</td>", "", 'mart dim_date'[date_id], ASC)
+			VAR RowMar = CONCATENATEX(DatesTable, VAR V = [Маржинальная прибыль (все)] RETURN "<td>" & IF(V > 0, "<span class='c-pos'>" & FORMAT(V, "#,0 ₽") & "</span>", IF(V < 0, "<span class='c-neg'>" & FORMAT(V, "#,0 ₽") & "</span>", "—")) & "</td>", "", 'mart dim_date'[date_id], ASC)
+			VAR RowAd = CONCATENATEX(DatesTable, VAR V = [Расход на рекламу (все)] RETURN "<td>" & IF(V > 0, FORMAT(V, "#,0 ₽"), "—") & "</td>", "", 'mart dim_date'[date_id], ASC)
+			VAR RowDrr = CONCATENATEX(DatesTable, VAR V = [ДРР общий (TACoS) %] RETURN "<td>" & IF(V > 0, FORMAT(V, "0.0%"), "—") & "</td>", "", 'mart dim_date'[date_id], ASC)
+			VAR RowFun = CONCATENATEX(DatesTable, VAR V = [Воронка: Переходы в карточку] RETURN "<td>" & IF(V > 0, FORMAT(V, "#,0"), "—") & "</td>", "", 'mart dim_date'[date_id], ASC)
+			
+			RETURN
+			IF(
+			    NOT ISFILTERED('mart dim_items'[product_name]),
+			    "<div style='font-family:Segoe UI,sans-serif;height:770px;display:flex;align-items:center;justify-content:center;color:#64748B;font-size:17px;'>Выберите товар слева для просмотра динамики по дням</div>",
+			    Css &
+			    "<div class='dyn-wrap'>" &
+			        "<table class='dyn-tbl'>" &
+			            "<thead><tr><th>Показатель</th>" & HeaderCols & "</tr></thead>" &
+			            "<tbody>" &
+			                "<tr><td>Заказы, шт</td>" & RowOrd & "</tr>" &
+			                "<tr><td>Выкупы, шт</td>" & RowBuy & "</tr>" &
+			                "<tr><td>% выкупа</td>" & RowBuyPct & "</tr>" &
+			                "<tr><td>Выручка чистая</td>" & RowRev & "</tr>" &
+			                "<tr><td>Логистика</td>" & RowLog & "</tr>" &
+			                "<tr><td>Маржа</td>" & RowMar & "</tr>" &
+			                "<tr><td>Расход на рекламу</td>" & RowAd & "</tr>" &
+			                "<tr><td>Общий ДРР %</td>" & RowDrr & "</tr>" &
+			                "<tr><td>Переходы в карточку</td>" & RowFun & "</tr>" &
+			            "</tbody>" &
+			        "</table>" &
+			    "</div>"
+			)
+			
+			```
+		displayFolder: 08. ABC и Юнит-экономика
+		lineageTag: a5f989a1-2802-4eb9-ad69-325a79d93d60
+
+	measure 'Остаток FBO (на дату)' = ```
+			CALCULATE([Остаток доступный (на дату)], 'mart dim_delivery_schema'[delivery_schema] = "FBO")
+			
+			```
+		formatString: 0
+		displayFolder: 03. Остатки
+		lineageTag: bea99e37-da0b-43b1-866a-86ac131c340c
+
+	measure 'Остаток FBS (на дату)' = ```
+			CALCULATE([Остаток доступный (на дату)], 'mart dim_delivery_schema'[delivery_schema] = "FBS")
+			
+			```
+		formatString: 0
+		displayFolder: 03. Остатки
+		lineageTag: 6e83ade0-eb58-4a9d-ab5a-e93714f09524
+
+	measure 'Таблица SKU карточки (HTML)' = ```
+			
+			VAR SkuTable =
+			    FILTER(
+			        ALLSELECTED('mart dim_items'),
+			        'mart dim_items'[item_key] <> "0" &&
+			        ([Остаток доступный (на дату)] > 0 || [Заказано шт] > 0 || [Выручка (чистая)] > 0)
+			    )
+			
+			VAR Css =
+			"<style>" &
+			    "html,body{margin:0;padding:0;overflow:hidden;font-family:'Segoe UI',sans-serif;}" &
+			    ".sku-box{width:100%;height:172px;overflow-y:auto;overflow-x:hidden;background:#FFFFFF;border-radius:12px;border:1px solid #E2E8F0;box-sizing:border-box;padding:10px 14px;}" &
+			    ".sku-hdr{font-size:15px;font-weight:700;color:#1E293B;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}" &
+			    ".sku-tbl{width:100%;border-collapse:collapse;font-size:13.5px;color:#1E293B;}" &
+			    ".sku-tbl th{background:#F8FAFC;color:#64748B;font-weight:600;font-size:12px;padding:7px 10px;border-bottom:1px solid #E2E8F0;text-align:right;white-space:nowrap;}" &
+			    ".sku-tbl th:first-child,.sku-tbl td:first-child{text-align:left;}" &
+			    ".sku-tbl th:nth-child(2),.sku-tbl td:nth-child(2){text-align:left;}" &
+			    ".sku-tbl td{padding:8px 10px;border-bottom:1px solid #F1F5F9;text-align:right;white-space:nowrap;}" &
+			    ".sku-tbl tr:last-child td{border-bottom:none;}" &
+			    ".st-pill{display:inline-block;padding:3px 9px;border-radius:6px;font-weight:700;font-size:12.5px;}" &
+			"</style>"
+			
+			VAR RowsHtml =
+			    CONCATENATEX(
+			        SkuTable,
+			        VAR ItemKey = 'mart dim_items'[item_key]
+			        VAR BarcodeVal = COALESCE('mart dim_items'[barcode], "—")
+			        VAR StockFbo = [Остаток FBO (на дату)]
+			        VAR InWay = [В пути к клиенту (на дату)]
+			        VAR OrdQty = [Заказано шт]
+			        VAR BuyQty = [Продажи (выкупы) шт]
+			        VAR RevVal = [Выручка (чистая)]
+			        VAR DaysLeft = [Оборачиваемость (запас в днях)]
+			
+			        VAR IsDeficit = (StockFbo < 15) || (NOT ISBLANK(DaysLeft) && DaysLeft > 0 && DaysLeft < 7)
+			        VAR IsOverstock = NOT IsDeficit && StockFbo >= 15 && (ISBLANK(DaysLeft) || DaysLeft > 30 || OrdQty < 10)
+			        VAR PillBg = IF(IsDeficit, "#F9C6C2", IF(IsOverstock, "#FDE68A", "#C6E7D1"))
+			        VAR PillCol = IF(IsDeficit, "#8A1F11", IF(IsOverstock, "#92400E", "#1B5E34"))
+			        VAR StatusTxt = IF(IsDeficit, "Дефицит", IF(IsOverstock, "Спящий", "Норма"))
+			
+			        RETURN
+			        "<tr>" &
+			            "<td style='font-weight:600;color:#2C4D75;'>" & ItemKey & "</td>" &
+			            "<td style='color:#475569;'>" & BarcodeVal & "</td>" &
+			            "<td><span class='st-pill' style='background:" & PillBg & ";color:" & PillCol & ";'>" & FORMAT(StockFbo, "#,0") & " шт · " & StatusTxt & "</span></td>" &
+			            "<td>" & FORMAT(InWay, "#,0") & "</td>" &
+			            "<td style='font-weight:600;'>" & FORMAT(OrdQty, "#,0") & "</td>" &
+			            "<td>" & FORMAT(BuyQty, "#,0") & "</td>" &
+			            "<td style='font-weight:700;'>" & FORMAT(RevVal, "#,0.00 ₽") & "</td>" &
+			        "</tr>",
+			        "",
+			        [Выручка (чистая)], DESC
+			    )
+			
+			RETURN
+			IF(
+			    NOT ISFILTERED('mart dim_items'[product_name]),
+			    Css & "<div class='sku-box' style='display:flex;align-items:center;justify-content:center;color:#64748B;font-size:14px;'>Провалитесь в карточку товара с любого экрана (правый клик → Детализация), чтобы увидеть остатки по SKU.</div>",
+			    Css &
+			    "<div class='sku-box'>" &
+			        "<div class='sku-hdr'><span>Размеры и штрихкоды (SKU)</span><span style='font-size:11.5px;font-weight:400;color:#64748B;'>Статус запаса FBO</span></div>" &
+			        "<table class='sku-tbl'>" &
+			            "<thead><tr>" &
+			                "<th>Артикул / SKU</th>" &
+			                "<th>Штрихкод (ШК)</th>" &
+			                "<th>Остаток FBO</th>" &
+			                "<th>В пути</th>" &
+			                "<th>Заказано</th>" &
+			                "<th>Выкупы</th>" &
+			                "<th>Выручка</th>" &
+			            "</tr></thead>" &
+			            "<tbody>" & RowsHtml & "</tbody>" &
+			        "</table>" &
+			    "</div>"
+			)
+			
+			```
+		displayFolder: 03. Остатки
+		lineageTag: 9ff11b08-fe3e-4ac7-a614-206af07c1599
+
+	measure 'Записка по артикулу (HTML)' = ```
+			
+			VAR StockQty = [Остаток доступный (на дату)]
+			VAR DaysLeft = [Оборачиваемость (запас в днях)]
+			VAR OrdQty = [Заказано шт]
+			VAR NetUnit = [Чистая прибыль на 1 шт (после рекл.)]
+			VAR DrrTotal = [ДРР общий (TACoS) %]
+			VAR MarginPct = [Маржинальность %]
+			
+			VAR IsDeficit = (StockQty < 15) || (NOT ISBLANK(DaysLeft) && DaysLeft > 0 && DaysLeft < 7)
+			VAR IsOverstock = NOT IsDeficit && StockQty >= 15 && (ISBLANK(DaysLeft) || DaysLeft > 30 || OrdQty < 10)
+			VAR IsLoss = (NetUnit < 0) || (DrrTotal > MarginPct && MarginPct > 0)
+			
+			VAR BadgeBg = IF(IsLoss || IsDeficit, "#F9C6C2", IF(IsOverstock, "#FDE68A", "#C6E7D1"))
+			VAR BadgeCol = IF(IsLoss || IsDeficit, "#8A1F11", IF(IsOverstock, "#92400E", "#1B5E34"))
+			VAR StatusLabel =
+			    SWITCH(TRUE(),
+			        IsLoss, "Убыток после рекламы",
+			        IsDeficit, "Риск обнуления FBO",
+			        IsOverstock, "Медленная оборачиваемость",
+			        "Здоровая юнит-экономика"
+			    )
+			
+			VAR AdviceLine =
+			    SWITCH(TRUE(),
+			        IsLoss, "Снизьте ставку рекламы или поднимите цену: текущие расходы съедают чистую прибыль на 1 шт (" & FORMAT(NetUnit, "#,0.00 ₽") & ").",
+			        IsDeficit, "Запланируйте отгрузку на склад FBO: текущего остатка (" & FORMAT(StockQty, "#,0") & " шт) хватит менее чем на 7 дней.",
+			        IsOverstock, "Запас на " & FORMAT(DaysLeft, "0") & " дн. — подключите акцию или авторекламу для ускорения продаж.",
+			        "Прибыль " & FORMAT(NetUnit, "#,0.00 ₽") & "/шт и запас " & FORMAT(DaysLeft, "0") & " дн. в норме. Удерживайте текущую цену и ставки."
+			    )
+			
+			RETURN
+			"<div style='font-family:Segoe UI,sans-serif;width:100%;height:172px;box-sizing:border-box;background:#FFFFFF;border-radius:12px;border:1px solid #E2E8F0;padding:11px 13px;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			    "<div style='display:flex;justify-content:space-between;align-items:center;gap:6px;'>" &
+			        "<span style='font-size:13.5px;font-weight:700;color:#1E293B;'>Вывод по артикулу</span>" &
+			        "<span style='background:" & BadgeBg & ";color:" & BadgeCol & ";padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap;'>" & StatusLabel & "</span>" &
+			    "</div>" &
+			    "<div style='font-size:12.5px;color:#334155;line-height:1.38;'>" & AdviceLine & "</div>" &
+			    "<div style='display:flex;justify-content:space-between;border-top:1px solid #F1F5F9;padding-top:6px;font-size:11.5px;color:#64748B;'>" &
+			        "<span>Запас: <b style='color:#1E293B;'>" & IF(ISBLANK(DaysLeft), "—", FORMAT(DaysLeft, "0") & " дн.") & "</b></span>" &
+			        "<span>ДРР: <b style='color:#2C4D75;'>" & FORMAT(DrrTotal, "0.0%") & "</b></span>" &
+			        "<span>Приб/шт: <b style='color:" & IF(NetUnit >= 0, "#1B5E34", "#8A1F11") & ";'>" & FORMAT(NetUnit, "#,0 ₽") & "</b></span>" &
+			    "</div>" &
+			"</div>"
+			
+			```
+		lineageTag: b5978e26-fd4a-43d6-abcf-0dcfc2643e54
 
 	column 'Столбец 1'
 		dataType: string

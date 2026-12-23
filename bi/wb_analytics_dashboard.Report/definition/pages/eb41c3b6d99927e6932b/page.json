@@ -5,40 +5,43 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
-  "filterConfig": {
-    "filters": [
+  "objects": {
+    "background": [
       {
-        "name": "643f4bf1e6e4335124a6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_cards"
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
               }
-            },
-            "Property": "nm_id"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      }
-    ]
-  },
-  "pageBinding": {
-    "name": "fa45d2e13b85a4d53ab0",
-    "type": "Drillthrough",
-    "parameters": [
-      {
-        "name": "7791b62baad0cc9a041c",
-        "boundFilter": "643f4bf1e6e4335124a6",
-        "fieldExpr": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_cards"
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'604570062f7cfa7363fb3eb049902bfb.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "604570062f7cfa7363fb3eb049902b3713837208976837.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
               }
-            },
-            "Property": "nm_id"
+            }
           }
         }
       }

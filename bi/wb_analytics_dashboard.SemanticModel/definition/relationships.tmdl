@@ -202,3 +202,15 @@ relationship 888cbf41-749f-0c9f-a1a8-08e38650704d
 	fromColumn: 'mart fct_advert_daily_cards'.item_key
 	toColumn: 'mart dim_items'.item_key
 
+relationship 3559dd12-5f02-bcec-3f94-c46b5ed26dbb
+	fromColumn: 'mart v_all_feedbacks_daily'.feedback_date
+	toColumn: 'mart dim_date'.date_id
+
+relationship 483f2d27-e37d-eb02-5c90-07b5f4e49aef
+	fromColumn: 'mart v_all_feedbacks_daily'.item_key
+	toColumn: 'mart dim_items'.item_key
+
+relationship f1b254f0-b196-2fab-9aba-6d4d6c376928
+	fromColumn: 'mart v_all_feedbacks_daily'.marketplace
+	toColumn: 'mart dim_marketplace'.marketplace
+

@@ -20351,9 +20351,1476 @@ cultureInfo ru-RU
 			          }
 			        }
 			      ]
+			    },
+			    "entity__меры.отзывы_все": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Отзывы (все)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "отзывы (все)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "отзывы": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.средний_рейтинг_все": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Средний рейтинг (все)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "средний рейтинг (все)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "средний рейтинг": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.негативные_отзывы_13": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Негативные отзывы (1-3★)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "негативные отзывы (1-3★)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "негативные отзывы": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "негативные отзывы (1 3★)": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.доля_негатива_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Доля негатива %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "доля негатива %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "доля негатива percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "доля негатива pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.отвеченные_отзывы_шт": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Отвеченные отзывы шт"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "отвеченные отзывы шт": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.неотвеченные_отзывы_шт": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Неотвеченные отзывы шт"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "неотвеченные отзывы шт": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.процент_ответов_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Процент ответов %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "процент ответов %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "процент ответов percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "процент ответов pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.отзывы_5_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Отзывы 5 ★"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "отзывы 5 ★": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.отзывы_4_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Отзывы 4 ★"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "отзывы 4 ★": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.отзывы_3_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Отзывы 3 ★"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "отзывы 3 ★": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.отзывы_2_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Отзывы 2 ★"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "отзывы 2 ★": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.отзывы_1_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Отзывы 1 ★"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "отзывы 1 ★": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.вопросы_все": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Вопросы (все)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "вопросы (все)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "вопросы": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.процент_ответов_на_вопросы_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Процент ответов на вопросы %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "процент ответов на вопросы %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "процент ответов на вопросы percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "процент ответов на вопросы pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.757
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.сигналы_отзывов_HTML": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Сигналы отзывов (HTML)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "сигналы отзывов (HTML)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "сигналы отзывов": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.распределение_оценок_HTML": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Распределение оценок (HTML)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "распределение оценок (HTML)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "распределение оценок": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mart v_all_feedbacks_daily": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.marketplace": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "marketplace"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "marketplace": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "bazaar": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "souk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "market": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "square": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "fair": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "arena": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "sphere": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.feedback_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "feedback_date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "feedback date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "feedback_date": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "feedback moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "feedback period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "mart_v_all_feedbacks_daily.item_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "item_key"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "item key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "item_key": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "product key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "element key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "entry key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "article key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "object key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "piece key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "token key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "main": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "basic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "fundamental": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.feedbacks_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "feedbacks_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "feedbacks count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "feedback count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "feedbacks_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "feedback amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.valuation_sum": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "valuation_sum"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "valuation sum": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "valuation_sum": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "valuation summation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "valuation aggregation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "valuation total": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "valuation aggregate": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "valuation amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.stars_5_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "stars_5_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stars 5 count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "star 5 count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "stars_5_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "5 count": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "star 5 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "5 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.stars_4_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "stars_4_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stars 4 count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "star 4 count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "stars_4_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "4 count": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "star 4 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "4 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.stars_3_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "stars_3_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stars 3 count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "star 3 count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "stars_3_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "3 count": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "star 3 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "3 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.stars_2_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "stars_2_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stars 2 count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "star 2 count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "stars_2_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "2 count": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "star 2 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "2 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.stars_1_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "stars_1_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "stars 1 count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "star 1 count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "stars_1_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "1 count": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "star 1 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "1 amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.negative_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "negative_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "negative count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "negative_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "negative amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.answered_feedbacks_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "answered_feedbacks_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "answered feedbacks count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "answered feedback count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "answered_feedbacks_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "answered feedback amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.questions_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "questions_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "questions count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "question count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "questions_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "question amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily.answered_questions_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_feedbacks_daily",
+			          "ConceptualProperty": "answered_questions_count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "answered questions count": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "answered question count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "answered_questions_count": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "answered question amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.заголовок_правого_графика_отзывов": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Заголовок правого графика отзывов"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "заголовок правого графика отзывов": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.график_отзывов_столбцы": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "График отзывов: Столбцы"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "график отзывов: столбцы": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Отзывы / Заказы Ozon": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.график_отзывов_линия": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "График отзывов: Линия"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "график отзывов: линия": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Рейтинг / Доля отмен %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.карточка_отзывов_1_значение": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Карточка отзывов 1: Значение"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "карточка отзывов 1: значение": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.карточка_отзывов_1_заголовок": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Карточка отзывов 1: Заголовок"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "карточка отзывов 1: заголовок": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.карточка_отзывов_2_значение": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Карточка отзывов 2: Значение"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "карточка отзывов 2: значение": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.карточка_отзывов_2_заголовок": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Карточка отзывов 2: Заголовок"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "карточка отзывов 2: заголовок": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "mart_v_all_funnel_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_funnel_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_funnel_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_funnel_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_funnel_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_funnel_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_funnel_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_funnel_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_funnel_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_funnel_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_hourly_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_hourly"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_hourly": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_hourly"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_hourly"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_hourlies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_orders_hourly"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_orders_hourlies"
+			        }
+			      ]
+			    },
 			    "mart_v_all_orders_hourly_has_mart_dim_time": {
 			      "Binding": {
 			        "ConceptualEntity": "mart v_all_orders_hourly"
@@ -22048,6 +23515,1524 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_dim_cards_have_mart_dim_skus"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_карточка_отзывов_2_заголовок": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.карточка_отзывов_2_заголовок": {
+			          "Target": {
+			            "Entity": "entity__меры.карточка_отзывов_2_заголовок"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.карточка_отзывов_2_заголовок"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_карточка_отзывов_2_заголовок"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_entity__меры_карточка_отзывов_2_значение": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "entity__меры.карточка_отзывов_2_значение": {
+			          "Target": {
+			            "Entity": "entity__меры.карточка_отзывов_2_значение"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.карточка_отзывов_2_значение"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_карточка_отзывов_2_значение"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_карточка_отзывов_2_значение": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.карточка_отзывов_2_значение": {
+			          "Target": {
+			            "Entity": "entity__меры.карточка_отзывов_2_значение"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.карточка_отзывов_2_значение"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_карточка_отзывов_2_значение"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_карточка_отзывов_2_значение": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.карточка_отзывов_2_значение": {
+			          "Target": {
+			            "Entity": "entity__меры.карточка_отзывов_2_значение"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.карточка_отзывов_2_значение"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_карточка_отзывов_2_значение"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_карточка_отзывов_1_заголовок": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.карточка_отзывов_1_заголовок": {
+			          "Target": {
+			            "Entity": "entity__меры.карточка_отзывов_1_заголовок"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.карточка_отзывов_1_заголовок"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_карточка_отзывов_1_заголовок"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_entity__меры_карточка_отзывов_1_значение": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "entity__меры.карточка_отзывов_1_значение": {
+			          "Target": {
+			            "Entity": "entity__меры.карточка_отзывов_1_значение"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.карточка_отзывов_1_значение"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_карточка_отзывов_1_значение"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_карточка_отзывов_1_значение": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.карточка_отзывов_1_значение": {
+			          "Target": {
+			            "Entity": "entity__меры.карточка_отзывов_1_значение"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.карточка_отзывов_1_значение"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_карточка_отзывов_1_значение"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_карточка_отзывов_1_значение": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.карточка_отзывов_1_значение": {
+			          "Target": {
+			            "Entity": "entity__меры.карточка_отзывов_1_значение"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.карточка_отзывов_1_значение"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_карточка_отзывов_1_значение"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_entity__меры_график_отзывов_линия": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "entity__меры.график_отзывов_линия": {
+			          "Target": {
+			            "Entity": "entity__меры.график_отзывов_линия"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.график_отзывов_линия"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_график_отзывов_линия"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_график_отзывов_линия": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.график_отзывов_линия": {
+			          "Target": {
+			            "Entity": "entity__меры.график_отзывов_линия"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.график_отзывов_линия"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_график_отзывов_линия"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_график_отзывов_линия": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.график_отзывов_линия": {
+			          "Target": {
+			            "Entity": "entity__меры.график_отзывов_линия"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.график_отзывов_линия"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_график_отзывов_линия"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_entity__меры_график_отзывов_столбцы": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "entity__меры.график_отзывов_столбцы": {
+			          "Target": {
+			            "Entity": "entity__меры.график_отзывов_столбцы"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.график_отзывов_столбцы"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_график_отзывов_столбцы"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_график_отзывов_столбцы": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.график_отзывов_столбцы": {
+			          "Target": {
+			            "Entity": "entity__меры.график_отзывов_столбцы"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.график_отзывов_столбцы"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_график_отзывов_столбцы"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_график_отзывов_столбцы": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.график_отзывов_столбцы": {
+			          "Target": {
+			            "Entity": "entity__меры.график_отзывов_столбцы"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.график_отзывов_столбцы"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_график_отзывов_столбцы"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_заголовок_правого_графика_отзывов": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.заголовок_правого_графика_отзывов": {
+			          "Target": {
+			            "Entity": "entity__меры.заголовок_правого_графика_отзывов"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.заголовок_правого_графика_отзывов"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_заголовок_правого_графика_отзывов"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_answered_questions_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.answered_questions_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.answered_questions_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.answered_questions_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_answered_questions_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_questions_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.questions_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.questions_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.questions_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_questions_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_answered_feedbacks_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.answered_feedbacks_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.answered_feedbacks_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.answered_feedbacks_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_answered_feedbacks_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_negative_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.negative_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.negative_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.negative_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_negative_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_stars_1_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.stars_1_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.stars_1_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.stars_1_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_stars_1_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_stars_2_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.stars_2_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.stars_2_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.stars_2_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_stars_2_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_stars_3_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.stars_3_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.stars_3_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.stars_3_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_stars_3_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_stars_4_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.stars_4_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.stars_4_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.stars_4_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_stars_4_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_stars_5_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.stars_5_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.stars_5_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.stars_5_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_stars_5_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_valuation_sum": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.valuation_sum": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.valuation_sum"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.valuation_sum"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_valuation_sums"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_feedbacks_count": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.feedbacks_count": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.feedbacks_count"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.feedbacks_count"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_feedbacks_counts"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_feedback_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_v_all_feedbacks_daily.feedback_date": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily.feedback_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily.feedback_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_feedback_dates"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_распределение_оценок_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.распределение_оценок_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.распределение_оценок_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.распределение_оценок_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_распределение_оценок_HTML"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_распределение_оценок_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.распределение_оценок_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.распределение_оценок_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.распределение_оценок_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_распределение_оценок_HTML"
+			        }
+			      ]
+			    },
+			    "mart_v_all_orders_daily_has_entity__меры_сигналы_отзывов_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_orders_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_orders_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_orders_daily"
+			          }
+			        },
+			        "entity__меры.сигналы_отзывов_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.сигналы_отзывов_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_orders_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.сигналы_отзывов_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_orders_dailies_have_сигналы_отзывов_HTML"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_сигналы_отзывов_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.сигналы_отзывов_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.сигналы_отзывов_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.сигналы_отзывов_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_сигналы_отзывов_HTML"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_сигналы_отзывов_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.сигналы_отзывов_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.сигналы_отзывов_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.сигналы_отзывов_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_сигналы_отзывов_HTML"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_процент_ответов_на_вопросы_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.процент_ответов_на_вопросы_": {
+			          "Target": {
+			            "Entity": "entity__меры.процент_ответов_на_вопросы_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.процент_ответов_на_вопросы_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_процент_ответов_на_вопросы_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_вопросы_все": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.вопросы_все": {
+			          "Target": {
+			            "Entity": "entity__меры.вопросы_все"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.вопросы_все"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_вопросы_все"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_отзывы_1_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.отзывы_1_": {
+			          "Target": {
+			            "Entity": "entity__меры.отзывы_1_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.отзывы_1_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_отзывы_1_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_отзывы_2_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.отзывы_2_": {
+			          "Target": {
+			            "Entity": "entity__меры.отзывы_2_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.отзывы_2_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_отзывы_2_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_отзывы_3_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.отзывы_3_": {
+			          "Target": {
+			            "Entity": "entity__меры.отзывы_3_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.отзывы_3_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_отзывы_3_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_отзывы_4_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.отзывы_4_": {
+			          "Target": {
+			            "Entity": "entity__меры.отзывы_4_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.отзывы_4_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_отзывы_4_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_отзывы_5_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.отзывы_5_": {
+			          "Target": {
+			            "Entity": "entity__меры.отзывы_5_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.отзывы_5_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_отзывы_5_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_процент_ответов_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.процент_ответов_": {
+			          "Target": {
+			            "Entity": "entity__меры.процент_ответов_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.процент_ответов_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_процент_ответов_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_неотвеченные_отзывы_шт": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.неотвеченные_отзывы_шт": {
+			          "Target": {
+			            "Entity": "entity__меры.неотвеченные_отзывы_шт"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.неотвеченные_отзывы_шт"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_неотвеченные_отзывы_шт"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_отвеченные_отзывы_шт": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.отвеченные_отзывы_шт": {
+			          "Target": {
+			            "Entity": "entity__меры.отвеченные_отзывы_шт"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.отвеченные_отзывы_шт"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_отвеченные_отзывы_шт"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_доля_негатива_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.доля_негатива_": {
+			          "Target": {
+			            "Entity": "entity__меры.доля_негатива_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.доля_негатива_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_доля_негатива_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_негативные_отзывы_13": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.негативные_отзывы_13": {
+			          "Target": {
+			            "Entity": "entity__меры.негативные_отзывы_13"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.негативные_отзывы_13"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_негативные_отзывы_13"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_средний_рейтинг_все": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.средний_рейтинг_все": {
+			          "Target": {
+			            "Entity": "entity__меры.средний_рейтинг_все"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.средний_рейтинг_все"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_средний_рейтинг_все"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_entity__меры_отзывы_все": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "entity__меры.отзывы_все": {
+			          "Target": {
+			            "Entity": "entity__меры.отзывы_все"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.отзывы_все"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_отзывы_все"
 			        }
 			      ]
 			    },
@@ -33780,151 +36765,6 @@ cultureInfo ru-RU
 			        }
 			      ]
 			    },
-			    "mart_v_all_orders_hourly_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_orders_hourly"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_orders_hourly": {
-			          "Target": {
-			            "Entity": "mart_v_all_orders_hourly"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_orders_hourly"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_orders_hourlies_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_orders_hourly"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_v_all_orders_hourlies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_funnel_daily_has_mart_dim_marketplace": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_funnel_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_funnel_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_funnel_daily"
-			          }
-			        },
-			        "mart_dim_marketplace": {
-			          "Target": {
-			            "Entity": "mart_dim_marketplace"
-			          },
-			          "Nouns": [
-			            {
-			              "marketplace": {
-			                "State": "Generated"
-			              }
-			            }
-			          ]
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_funnel_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_marketplace"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_funnel_dailies_have_mart_dim_marketplaces"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_marketplace"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_funnel_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_marketplaces_have_mart_v_all_funnel_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_funnel_daily_has_mart_dim_item": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_funnel_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_funnel_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_funnel_daily"
-			          }
-			        },
-			        "mart_dim_item": {
-			          "Target": {
-			            "Entity": "mart_dim_item"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_funnel_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_item"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_funnel_dailies_have_mart_dim_items"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_item"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_funnel_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_items_have_mart_v_all_funnel_dailies"
-			        }
-			      ]
-			    },
 			    "mart_v_all_funnel_daily_has_mart_dim_date": {
 			      "Binding": {
 			        "ConceptualEntity": "mart v_all_funnel_daily"
@@ -33968,6 +36808,151 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_dim_dates_have_mart_v_all_funnel_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_feedbacks_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_feedbacks_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_feedbacks_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_feedbacks_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_feedbacks_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_feedbacks_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_feedbacks_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_feedbacks_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_feedbacks_dailies"
 			        }
 			      ]
 			    }
