@@ -42,11 +42,12 @@
                       "Entity": "_Меры"
                     }
                   },
-                  "Property": "Позиция с бустом (медиана)"
+                  "Property": "Правый график: Линия 1"
                 }
               },
-              "queryRef": "_Меры.Позиция с бустом (медиана)",
-              "nativeQueryRef": "Позиция с бустом (медиана)"
+              "queryRef": "_Меры.Правый график: Линия 1",
+              "nativeQueryRef": "С бустом / ДРР Ozon %",
+              "displayName": "С бустом / ДРР Ozon %"
             },
             {
               "field": {
@@ -56,11 +57,12 @@
                       "Entity": "_Меры"
                     }
                   },
-                  "Property": "Позиция без буста (медиана)"
+                  "Property": "Правый график: Линия 2"
                 }
               },
-              "queryRef": "_Меры.Позиция без буста (медиана)",
-              "nativeQueryRef": "Позиция без буста (медиана)"
+              "queryRef": "_Меры.Правый график: Линия 2",
+              "nativeQueryRef": "Без буста",
+              "displayName": "Без буста"
             }
           ]
         }
@@ -92,6 +94,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -128,7 +137,40 @@
             }
           },
           "selector": {
-            "metadata": "_Меры.Позиция с бустом (медиана)"
+            "metadata": "_Меры.Правый график: Линия 1"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
           }
         }
       ]
@@ -139,8 +181,13 @@
           "properties": {
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Позиции с бустом'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Заголовок правого графика рекламы"
                 }
               }
             },
@@ -148,6 +195,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

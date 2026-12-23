@@ -261,6 +261,14 @@ table 'mart fct_advert_daily_cards'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column item_key
+		dataType: string
+		lineageTag: e18c7e2d-bc7e-49db-819c-579abd6da691
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'mart fct_advert_daily_cards' = m
 		mode: import
 		source =

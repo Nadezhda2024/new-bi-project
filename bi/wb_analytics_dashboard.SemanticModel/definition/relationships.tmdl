@@ -198,3 +198,7 @@ relationship 8b78c677-ff66-73d6-42af-6ba8f3e2e64b
 	fromColumn: 'mart v_all_funnel_daily'.funnel_date
 	toColumn: 'mart dim_date'.date_id
 
+relationship 888cbf41-749f-0c9f-a1a8-08e38650704d
+	fromColumn: 'mart fct_advert_daily_cards'.item_key
+	toColumn: 'mart dim_items'.item_key
+

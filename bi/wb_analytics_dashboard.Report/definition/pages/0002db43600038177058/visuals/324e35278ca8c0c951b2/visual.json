@@ -43,7 +43,7 @@
               },
               "queryRef": "mart dim_items.product_name",
               "nativeQueryRef": "product_name",
-              "active": true
+              "active": false
             },
             {
               "field": {
@@ -164,6 +164,7 @@
             "queryRefs": [
               "mart dim_items.category_name"
             ],
+            "isCollapsed": true,
             "identityKeys": [
               {
                 "Column": {

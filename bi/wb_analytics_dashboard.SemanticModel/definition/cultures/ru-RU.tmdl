@@ -11317,6 +11317,16 @@ cultureInfo ru-RU
 			            "State": "Generated",
 			            "Weight": 0.75
 			          }
+			        },
+			        {
+			          "Расход на рекламу тыс.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -20141,6 +20151,206 @@ cultureInfo ru-RU
 			          }
 			        }
 			      ]
+			    },
+			    "mart_fct_advert_daily_card.item_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart fct_advert_daily_cards",
+			          "ConceptualProperty": "item_key"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "item key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "item_key": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "product key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "element key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "entry key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "article key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "object key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "piece key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "token key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "main": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "basic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "fundamental": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.заголовок_правого_графика_рекламы": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Заголовок правого графика рекламы"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "заголовок правого графика рекламы": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.правый_график_линия_1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Правый график: Линия 1"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "правый график: линия 1": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "С бустом / ДРР Ozon %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.правый_график_линия_2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Правый график: Линия 2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "правый график: линия 2": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Без буста": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
@@ -21597,6 +21807,52 @@ cultureInfo ru-RU
 			        }
 			      ]
 			    },
+			    "mart_fct_advert_daily_card_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_advert_daily_cards"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_advert_daily_card": {
+			          "Target": {
+			            "Entity": "mart_fct_advert_daily_card"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_advert_daily_card"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_advert_daily_cards_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_advert_daily_card"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_fct_advert_daily_cards"
+			        }
+			      ]
+			    },
 			    "mart_fct_advert_daily_card_has_mart_dim_date": {
 			      "Binding": {
 			        "ConceptualEntity": "mart fct_advert_daily_cards"
@@ -21792,6 +22048,237 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_dim_cards_have_mart_dim_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_advert_daily_card_has_entity__меры_правый_график_линия_2": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_advert_daily_cards"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_advert_daily_card": {
+			          "Target": {
+			            "Entity": "mart_fct_advert_daily_card"
+			          }
+			        },
+			        "entity__меры.правый_график_линия_2": {
+			          "Target": {
+			            "Entity": "entity__меры.правый_график_линия_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_advert_daily_card"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.правый_график_линия_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_advert_daily_cards_have_правый_график_линия_2"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_правый_график_линия_2": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.правый_график_линия_2": {
+			          "Target": {
+			            "Entity": "entity__меры.правый_график_линия_2"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.правый_график_линия_2"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_правый_график_линия_2"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_entity__меры_правый_график_линия_1": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "entity__меры.правый_график_линия_1": {
+			          "Target": {
+			            "Entity": "entity__меры.правый_график_линия_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.правый_график_линия_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_правый_график_линия_1"
+			        }
+			      ]
+			    },
+			    "mart_v_all_advert_daily_has_entity__меры_правый_график_линия_1": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_advert_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_advert_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_advert_daily"
+			          }
+			        },
+			        "entity__меры.правый_график_линия_1": {
+			          "Target": {
+			            "Entity": "entity__меры.правый_график_линия_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_advert_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.правый_график_линия_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_advert_dailies_have_правый_график_линия_1"
+			        }
+			      ]
+			    },
+			    "mart_fct_advert_daily_card_has_entity__меры_правый_график_линия_1": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_advert_daily_cards"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_advert_daily_card": {
+			          "Target": {
+			            "Entity": "mart_fct_advert_daily_card"
+			          }
+			        },
+			        "entity__меры.правый_график_линия_1": {
+			          "Target": {
+			            "Entity": "entity__меры.правый_график_линия_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_advert_daily_card"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.правый_график_линия_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_advert_daily_cards_have_правый_график_линия_1"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_правый_график_линия_1": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.правый_график_линия_1": {
+			          "Target": {
+			            "Entity": "entity__меры.правый_график_линия_1"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.правый_график_линия_1"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_правый_график_линия_1"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_заголовок_правого_графика_рекламы": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.заголовок_правого_графика_рекламы": {
+			          "Target": {
+			            "Entity": "entity__меры.заголовок_правого_графика_рекламы"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.заголовок_правого_графика_рекламы"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_заголовок_правого_графика_рекламы"
 			        }
 			      ]
 			    },
