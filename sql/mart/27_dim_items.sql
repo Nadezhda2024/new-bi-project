@@ -15,6 +15,23 @@ ALTER TABLE mart.dim_items
 ALTER TABLE mart.dim_items
     ADD COLUMN IF NOT EXISTS category_name TEXT;
 
+ALTER TABLE mart.dim_items
+    ADD COLUMN IF NOT EXISTS content_rating NUMERIC(5, 2),
+    ADD COLUMN IF NOT EXISTS media_rating INTEGER,
+    ADD COLUMN IF NOT EXISTS text_rating INTEGER,
+    ADD COLUMN IF NOT EXISTS attributes_rating INTEGER,
+    ADD COLUMN IF NOT EXISTS photos_count INTEGER,
+    ADD COLUMN IF NOT EXISTS has_video BOOLEAN,
+    ADD COLUMN IF NOT EXISTS has_8_plus_images BOOLEAN,
+    ADD COLUMN IF NOT EXISTS has_rich_content BOOLEAN,
+    ADD COLUMN IF NOT EXISTS has_70_plus_attributes BOOLEAN,
+    ADD COLUMN IF NOT EXISTS filled_attributes_count INTEGER,
+    ADD COLUMN IF NOT EXISTS default_attributes_count INTEGER,
+    ADD COLUMN IF NOT EXISTS title_length INTEGER,
+    ADD COLUMN IF NOT EXISTS description_length INTEGER,
+    ADD COLUMN IF NOT EXISTS improve_tips TEXT,
+    ADD COLUMN IF NOT EXISTS is_content_ready BOOLEAN;
+
 TRUNCATE TABLE mart.dim_items;
 
 WITH all_keys AS (
@@ -193,7 +210,22 @@ INSERT INTO mart.dim_items (
     product_name,
     category_name,
     photo_url,
-    current_cost_price
+    current_cost_price,
+    content_rating,
+    media_rating,
+    text_rating,
+    attributes_rating,
+    photos_count,
+    has_video,
+    has_8_plus_images,
+    has_rich_content,
+    has_70_plus_attributes,
+    filled_attributes_count,
+    default_attributes_count,
+    title_length,
+    description_length,
+    improve_tips,
+    is_content_ready
 )
 SELECT
     attributes.item_key,
@@ -217,8 +249,51 @@ SELECT
         END
     ) AS category_name,
     attributes.photo_url,
-    costs.cost_price
+    costs.cost_price,
+    ozon_cards.content_rating,
+    ozon_cards.media_rating,
+    ozon_cards.text_rating,
+    ozon_cards.attributes_rating,
+    CASE
+        WHEN attributes.marketplace = 'WB' THEN wb_cards.photos_count
+        ELSE ozon_cards.photos_count
+    END AS photos_count,
+    CASE
+        WHEN attributes.marketplace = 'WB' THEN wb_cards.has_video
+        ELSE ozon_cards.has_video
+    END AS has_video,
+    ozon_cards.has_8_plus_images,
+    ozon_cards.has_rich_content,
+    ozon_cards.has_70_plus_attributes,
+    ozon_cards.filled_attributes_count,
+    ozon_cards.default_attributes_count,
+    ozon_cards.title_length,
+    ozon_cards.description_length,
+    ozon_cards.improve_tips,
+    ozon_cards.is_content_ready
 FROM resolved_attributes AS attributes
+LEFT JOIN mart.ozon_dim_cards AS ozon_cards
+    ON attributes.marketplace = 'Ozon'
+   AND ozon_cards.sku::TEXT = attributes.item_key
+LEFT JOIN LATERAL (
+    SELECT
+        cards.photos_count,
+        cards.has_video
+    FROM mart.dim_cards AS cards
+    LEFT JOIN mart.dim_sku AS sku
+        ON sku.nm_id = cards.nm_id
+    WHERE attributes.marketplace = 'WB'
+      AND (
+          cards.nm_id::TEXT = attributes.item_key
+          OR sku.barcode = attributes.item_key
+      )
+    ORDER BY
+        CASE
+            WHEN cards.nm_id::TEXT = attributes.item_key THEN 0
+            ELSE 1
+        END
+    LIMIT 1
+) AS wb_cards ON TRUE
 LEFT JOIN LATERAL (
     SELECT NULLIF(BTRIM(cp.subject_name), '') AS subject_name
     FROM staging.cost_prices AS cp
