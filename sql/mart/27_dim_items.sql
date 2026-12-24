@@ -115,11 +115,14 @@ ozon_attributes AS (
         END AS category_name,
         COALESCE(
             NULLIF(BTRIM(products.raw_payload -> 'primary_image' ->> 0), ''),
-            NULLIF(BTRIM(products.raw_payload -> 'images' ->> 0), '')
+            NULLIF(BTRIM(products.raw_payload -> 'images' ->> 0), ''),
+            attrs.primary_image
         ) AS photo_url
     FROM mart.ozon_dim_cards AS cards
     LEFT JOIN staging.ozon_products AS products
         ON products.sku = cards.sku
+    LEFT JOIN core.ozon_product_attributes AS attrs
+        ON attrs.product_id = cards.product_id
 ),
 fallback_attributes AS (
     SELECT * FROM wb_sku_attributes

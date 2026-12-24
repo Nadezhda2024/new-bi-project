@@ -1240,6 +1240,10 @@ def _ozon_row(raw_payload):
     )
 
 
+def _ozon_json(value):
+    return psycopg2.extras.Json(value)
+
+
 def _ozon_posting_rows(postings):
     rows = []
     for posting in postings:
@@ -1436,6 +1440,89 @@ def load_ozon_to_staging(date_from=None, date_to=None):
                 ],
                 ["product_id"],
                 product_rows,
+            )
+
+            product_attribute_rows = []
+            for item in data["product_attributes"]:
+                product_id = _ozon_int(item.get("id") or item.get("product_id"))
+                if not product_id:
+                    continue
+                raw_payload = item
+                product_attribute_rows.append(
+                    (
+                        product_id,
+                        _ozon_int(item.get("sku")),
+                        item.get("offer_id"),
+                        item.get("barcode"),
+                        item.get("name"),
+                        _ozon_int(item.get("description_category_id")),
+                        _ozon_int(item.get("type_id")),
+                        _ozon_int(item.get("height")),
+                        _ozon_int(item.get("depth")),
+                        _ozon_int(item.get("width")),
+                        item.get("dimension_unit"),
+                        _ozon_int(item.get("weight")),
+                        item.get("weight_unit"),
+                        item.get("primary_image"),
+                        item.get("color_image"),
+                        _ozon_json(item.get("images")),
+                        _ozon_json(item.get("pdf_list")),
+                        _ozon_json(item.get("model_info")),
+                        _ozon_json(item.get("attributes")),
+                        _ozon_json(item.get("complex_attributes")),
+                        _ozon_json(item.get("attributes_with_defaults")),
+                        *_ozon_row(raw_payload),
+                    )
+                )
+            counts["ozon_product_attributes"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_product_attributes",
+                [
+                    "product_id",
+                    "sku",
+                    "offer_id",
+                    "barcode",
+                    "name",
+                    "description_category_id",
+                    "type_id",
+                    "height",
+                    "depth",
+                    "width",
+                    "dimension_unit",
+                    "weight",
+                    "weight_unit",
+                    "primary_image",
+                    "color_image",
+                    "images",
+                    "pdf_list",
+                    "model_info",
+                    "attributes",
+                    "complex_attributes",
+                    "attributes_with_defaults",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["product_id"],
+                product_attribute_rows,
+            )
+
+            product_rating_rows = []
+            for item in data["product_ratings"]:
+                raw_payload = item
+                product_rating_rows.append(
+                    (
+                        _ozon_int(item.get("sku")),
+                        _ozon_decimal(item.get("rating")),
+                        _ozon_json(item.get("groups")),
+                        *_ozon_row(raw_payload),
+                    )
+                )
+            counts["ozon_product_rating"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_product_rating",
+                ["sku", "rating", "groups", "raw_payload", "_row_hash"],
+                ["sku"],
+                product_rating_rows,
             )
 
             posting_columns = [

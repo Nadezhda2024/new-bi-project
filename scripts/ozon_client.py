@@ -283,6 +283,39 @@ class OzonClient:
             products.extend(items if isinstance(items, list) else [])
         return products
 
+    def fetch_product_attributes(self, product_ids):
+        rows = []
+        clean_ids = list(dict.fromkeys(int(product_id) for product_id in product_ids if product_id))
+        for offset in range(0, len(clean_ids), 100):
+            batch = clean_ids[offset : offset + 100]
+            response = self._seller_request(
+                "/v4/product/info/attributes",
+                {
+                    "filter": {
+                        "product_id": batch,
+                        "visibility": "ALL",
+                    },
+                    "limit": 100,
+                },
+            )
+            result = response.get("result", [])
+            items = result if isinstance(result, list) else []
+            rows.extend(items)
+        return rows
+
+    def fetch_product_ratings(self, skus):
+        rows = []
+        clean_skus = list(dict.fromkeys(int(sku) for sku in skus if sku))
+        for offset in range(0, len(clean_skus), 100):
+            batch = clean_skus[offset : offset + 100]
+            response = self._seller_request(
+                "/v1/product/rating-by-sku",
+                {"skus": batch},
+            )
+            products = response.get("products", [])
+            rows.extend(products if isinstance(products, list) else [])
+        return rows
+
     def fetch_postings(self, date_from=None, date_to=None):
         from_day, to_day = self.resolve_period(date_from, date_to)
         output = {"fbo": [], "fbs": []}
@@ -627,15 +660,24 @@ class OzonClient:
 
     def fetch_all(self, date_from=None, date_to=None):
         from_day, to_day = self.resolve_period(date_from, date_to)
-        log.info("Выгрузка Ozon 1/10: products")
+        log.info("Выгрузка Ozon 1/12: products")
         products = self.fetch_products()
         product_skus = [
             item.get("sku")
             for item in products
             if item.get("is_archived") is False and item.get("sku")
         ]
-        log.info("Выгрузка Ozon 2/10: postings_fbo")
-        log.info("Выгрузка Ozon 3/10: postings_fbs")
+        log.info("Выгрузка Ozon 2/12: product_attributes")
+        product_attributes = self.fetch_product_attributes(
+            [
+                item.get("id") or item.get("product_id")
+                for item in products
+            ]
+        )
+        log.info("Выгрузка Ozon 3/12: product_ratings")
+        product_ratings = self.fetch_product_ratings(product_skus)
+        log.info("Выгрузка Ozon 4/12: postings_fbo")
+        log.info("Выгрузка Ozon 5/12: postings_fbs")
         postings = self.fetch_postings(from_day, to_day)
         posting_numbers = [
             item.get("posting_number")
@@ -643,27 +685,27 @@ class OzonClient:
             for item in postings[kind]
             if item.get("posting_number")
         ]
-        log.info("Выгрузка Ozon 4/10: stocks")
+        log.info("Выгрузка Ozon 6/12: stocks")
         stocks = self.fetch_stocks(product_skus)
-        log.info("Выгрузка Ozon 5/10: accrual_types")
+        log.info("Выгрузка Ozon 7/12: accrual_types")
         accrual_types = self.fetch_accrual_types()
-        log.info("Выгрузка Ozon 6/10: accrual_postings")
+        log.info("Выгрузка Ozon 8/12: accrual_postings")
         if self.load_accrual_postings:
             accrual_postings = self.fetch_accrual_postings(
                 posting_numbers, from_day, to_day
             )
         else:
             accrual_postings = []
-        log.info("Выгрузка Ozon 7/10: accrual_by_day")
+        log.info("Выгрузка Ozon 9/12: accrual_by_day")
         accrual_by_day = self.fetch_accrual_by_day(from_day, to_day)
-        log.info("Выгрузка Ozon 8/10: funnel")
+        log.info("Выгрузка Ozon 10/12: funnel")
         if self.load_funnel:
             funnel = self.fetch_funnel(from_day, to_day)
         else:
             funnel = []
-        log.info("Выгрузка Ozon 9/10: campaigns")
+        log.info("Выгрузка Ozon 11/12: campaigns")
         campaigns = self.fetch_campaigns()
-        log.info("Выгрузка Ozon 10/10: advert_stats")
+        log.info("Выгрузка Ozon 12/12: advert_stats")
         if self.load_advert_stats:
             advert_stats = self.fetch_advert_stats(campaigns, from_day, to_day)
         else:
@@ -675,6 +717,8 @@ class OzonClient:
                 "date_to": to_day.isoformat(),
             },
             "products": products,
+            "product_attributes": product_attributes,
+            "product_ratings": product_ratings,
             "postings_fbo": postings["fbo"],
             "postings_fbs": postings["fbs"],
             "stocks": stocks,
