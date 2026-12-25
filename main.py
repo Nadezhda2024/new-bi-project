@@ -1,7 +1,9 @@
+import base64
+import json
 import time
 import sys
 import os
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 # Подключаем наш wb_client из папки scripts
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -20,7 +22,9 @@ from scripts.wb_client import (
     load_raw_sales_funnel_products_history_stub,
     load_raw_advert_data,
     safe_request,
-    WB_TOKEN_STAT
+    WB_TOKEN_ANALYTICS,
+    WB_TOKEN_CONTENT,
+    WB_TOKEN_STAT,
 )
 from scripts.db_loader import (
     insert_orders_to_staging,
@@ -32,6 +36,27 @@ from scripts.db_loader import (
     load_stock_history_from_excel,
     get_db_connection,
 )
+
+
+def get_min_wb_token_ttl_days():
+    now = datetime.now(timezone.utc)
+    ttl_days = []
+
+    for token in (WB_TOKEN_STAT, WB_TOKEN_CONTENT, WB_TOKEN_ANALYTICS):
+        if not token:
+            continue
+
+        payload_b64 = token.split(".")[1]
+        payload_b64 += "=" * (-len(payload_b64) % 4)
+        payload = json.loads(
+            base64.urlsafe_b64decode(payload_b64).decode("utf-8")
+        )
+        exp_timestamp = payload.get("exp")
+        if exp_timestamp:
+            exp_datetime = datetime.fromtimestamp(exp_timestamp, tz=timezone.utc)
+            ttl_days.append((exp_datetime - now).days)
+
+    return min(ttl_days) if ttl_days else "N/A"
 
 
 def update_core_layer(pipeline_session_id):
@@ -320,6 +345,19 @@ def run_pipeline_optimized_test():
                 "PIPELINE",
                 "RAW_ADVERT_DATA_SUCCESS",
                 message=f"Сырые данные рекламного кабинета загружены: {raw_advert_data_counts}",
+            )
+            staging_counts = {
+                "products": raw_content_cards_count,
+                "feedbacks": raw_feedbacks_count,
+                "questions": raw_questions_count,
+                "orders": len(raw_orders),
+                "sales": len(raw_sales),
+                "funnel": raw_sales_funnel_products_count,
+                "advert_stats": raw_advert_data_counts["raw_advert_v4_fullstats"],
+            }
+            print(
+                f"WB staging load завершён: {staging_counts}"
+                f" | Мин. TTL токенов WB: {get_min_wb_token_ttl_days()} дн."
             )
         except Exception as e:
             write_json_log(
