@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "mart dim_items.category_name",
-              "nativeQueryRef": "category_name",
-              "active": true
+              "nativeQueryRef": "Категория / Товар",
+              "active": true,
+              "displayName": "Категория / Товар"
             },
             {
               "field": {
@@ -72,11 +73,11 @@
                       "Entity": "_Меры"
                     }
                   },
-                  "Property": "Отзывы (все)"
+                  "Property": "Отзывы / Заказы Ozon"
                 }
               },
-              "queryRef": "_Меры.Отзывы (все)",
-              "nativeQueryRef": "Отзывы (все)"
+              "queryRef": "_Меры.Отзывы / Заказы Ozon",
+              "nativeQueryRef": "Отзывы / Заказы Ozon"
             },
             {
               "field": {
@@ -86,11 +87,11 @@
                       "Entity": "_Меры"
                     }
                   },
-                  "Property": "Средний рейтинг (все)"
+                  "Property": "Рейтинг ★ / Контент-балл"
                 }
               },
-              "queryRef": "_Меры.Средний рейтинг (все)",
-              "nativeQueryRef": "Средний рейтинг (все)"
+              "queryRef": "_Меры.Рейтинг ★ / Контент-балл",
+              "nativeQueryRef": "Рейтинг ★ / Контент-балл"
             },
             {
               "field": {
@@ -100,11 +101,11 @@
                       "Entity": "_Меры"
                     }
                   },
-                  "Property": "Негативные отзывы (1-3★)"
+                  "Property": "Без ответа / Rich-контент"
                 }
               },
-              "queryRef": "_Меры.Негативные отзывы (1-3★)",
-              "nativeQueryRef": "Негативные отзывы (1-3★)"
+              "queryRef": "_Меры.Без ответа / Rich-контент",
+              "nativeQueryRef": "Без ответа / Rich-контент"
             },
             {
               "field": {
@@ -114,11 +115,11 @@
                       "Entity": "_Меры"
                     }
                   },
-                  "Property": "Неотвеченные отзывы шт"
+                  "Property": "Негатив 1–3★ / Фото шт"
                 }
               },
-              "queryRef": "_Меры.Неотвеченные отзывы шт",
-              "nativeQueryRef": "Неотвеченные отзывы шт"
+              "queryRef": "_Меры.Негатив 1–3★ / Фото шт",
+              "nativeQueryRef": "Негатив 1–3★ / Фото шт"
             },
             {
               "field": {
@@ -128,25 +129,11 @@
                       "Entity": "_Меры"
                     }
                   },
-                  "Property": "Вопросы (все)"
+                  "Property": "Ответы % / Видео Ozon"
                 }
               },
-              "queryRef": "_Меры.Вопросы (все)",
-              "nativeQueryRef": "Вопросы (все)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Меры"
-                    }
-                  },
-                  "Property": "Процент ответов %"
-                }
-              },
-              "queryRef": "_Меры.Процент ответов %",
-              "nativeQueryRef": "Процент ответов %"
+              "queryRef": "_Меры.Ответы % / Видео Ozon",
+              "nativeQueryRef": "Ответы % / Видео Ozon"
             }
           ]
         }
@@ -161,7 +148,7 @@
                     "Entity": "_Меры"
                   }
                 },
-                "Property": "Негативные отзывы (1-3★)"
+                "Property": "Ответы % / Видео Ozon"
               }
             },
             "direction": "Descending"
@@ -248,7 +235,7 @@
               "identityValues": [
                 {
                   "Literal": {
-                    "Value": "'Аксессуары для бижутерии'"
+                    "Value": "'Замки для электрошкафов'"
                   }
                 }
               ],
@@ -276,6 +263,49 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "titleAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Меры.Без ответа / Rich-контент"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Меры.Ответы % / Видео Ozon"
           }
         }
       ]

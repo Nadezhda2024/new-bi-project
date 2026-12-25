@@ -68,6 +68,141 @@ table 'mart dim_items'
 
 		annotation SummarizationSetBy = Automatic
 
+	column content_rating
+		dataType: double
+		lineageTag: 24b54f49-a2d6-496b-a77b-f8b397a71a99
+		summarizeBy: sum
+		sourceColumn: content_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column media_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dd4d1d6-78c8-4ab2-bde0-47ab51b46040
+		summarizeBy: sum
+		sourceColumn: media_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column text_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 543ac0a5-3137-46a3-ac87-6924dd3837e0
+		summarizeBy: sum
+		sourceColumn: text_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column attributes_rating
+		dataType: int64
+		formatString: 0
+		lineageTag: b5ab456e-cc7a-4790-ac5b-61c138e544fe
+		summarizeBy: sum
+		sourceColumn: attributes_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column photos_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f187e30e-d47a-4206-81d1-62b9f90c8620
+		summarizeBy: sum
+		sourceColumn: photos_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_video
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c5187920-698f-44ac-9657-23436c102c75
+		summarizeBy: none
+		sourceColumn: has_video
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_8_plus_images
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 55ee5ce7-1463-4ebf-8a2a-653839d3ad00
+		summarizeBy: none
+		sourceColumn: has_8_plus_images
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_rich_content
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6dc086f5-7940-46b0-969d-2bc6582a3b26
+		summarizeBy: none
+		sourceColumn: has_rich_content
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_70_plus_attributes
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5731a4c1-158a-4cb5-978f-1b4cd192b69b
+		summarizeBy: none
+		sourceColumn: has_70_plus_attributes
+
+		annotation SummarizationSetBy = Automatic
+
+	column filled_attributes_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 15364754-3aa7-4893-a578-c82d885bb90c
+		summarizeBy: sum
+		sourceColumn: filled_attributes_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column default_attributes_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f110269-fe8f-42e0-9d53-765c43120cb6
+		summarizeBy: sum
+		sourceColumn: default_attributes_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column title_length
+		dataType: int64
+		formatString: 0
+		lineageTag: 25acf615-45f2-4ee8-803b-63bee00da7af
+		summarizeBy: sum
+		sourceColumn: title_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column description_length
+		dataType: int64
+		formatString: 0
+		lineageTag: b29c44ba-55a0-4f83-8806-84ecd22ccc90
+		summarizeBy: sum
+		sourceColumn: description_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column improve_tips
+		dataType: string
+		lineageTag: 8fd6d13e-ea99-4e72-bae3-5f9ff961d165
+		summarizeBy: none
+		sourceColumn: improve_tips
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_content_ready
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 70ef84c2-7042-4b19-9fa7-7d86ae2a5a63
+		summarizeBy: none
+		sourceColumn: is_content_ready
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'mart dim_items' = m
 		mode: import
 		source =

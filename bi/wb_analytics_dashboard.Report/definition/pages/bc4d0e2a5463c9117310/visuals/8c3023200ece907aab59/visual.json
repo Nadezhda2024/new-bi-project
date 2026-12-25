@@ -93,7 +93,7 @@
                             },
                             "Right": {
                               "Literal": {
-                                "Value": "datetime'2026-12-07T00:00:00'"
+                                "Value": "datetime'2026-12-21T00:00:00'"
                               }
                             }
                           }
@@ -146,7 +146,7 @@
             "startDate": {
               "expr": {
                 "Literal": {
-                  "Value": "datetime'2026-12-07T00:00:00'"
+                  "Value": "datetime'2026-12-21T00:00:00'"
                 }
               }
             },

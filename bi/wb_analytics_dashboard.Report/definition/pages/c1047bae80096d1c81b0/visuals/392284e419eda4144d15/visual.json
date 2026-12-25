@@ -30,6 +30,9 @@
               "nativeQueryRef": "Таблица юнит-экономики (HTML)"
             }
           ]
+        },
+        "sampling": {
+          "projections": []
         }
       },
       "sortDefinition": {
@@ -103,6 +106,20 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "37bce61483b20b7b6165",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Меры"
+              }
+            },
+            "Property": "Таблица юнит-экономики (HTML)"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

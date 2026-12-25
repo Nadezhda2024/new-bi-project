@@ -1373,81 +1373,89 @@ table _Меры
 			VAR NegPct = [Доля негатива %]
 			VAR AnsPct = [Процент ответов %]
 			VAR UnansCnt = [Неотвеченные отзывы шт]
-			VAR OzonOrders = [Заказано шт]
-			VAR OzonCancelPct = [Процент отмен (заказы)]
+			
+			VAR OzItems = FILTER(ALLSELECTED('mart dim_items'), 'mart dim_items'[marketplace] = "Ozon" && 'mart dim_items'[item_key] <> "0" && NOT ISBLANK('mart dim_items'[content_rating]))
+			VAR OzAvgRating = AVERAGEX(OzItems, 'mart dim_items'[content_rating])
+			VAR OzTot = COUNTROWS(OzItems) + 0
+			VAR OzReady = COUNTROWS(FILTER(OzItems, 'mart dim_items'[is_content_ready] = TRUE())) + 0
+			VAR OzReadyPct = DIVIDE(OzReady, OzTot, 0)
+			VAR OzNoVideo = COUNTROWS(FILTER(OzItems, 'mart dim_items'[has_video] = FALSE())) + 0
 			
 			VAR Risk_Rating = (RatingVal > 0 && RatingVal < 4.5)
 			VAR Risk_Neg = (NegPct > 0.08)
 			VAR Risk_Ans = (AnsPct < 0.80)
-			VAR Risk_OzonCancel = (OzonCancelPct > 0.10)
+			VAR Risk_OzContent = (OzAvgRating > 0 && OzAvgRating < 80)
 			
 			VAR MainTitle =
 			    IF(IsOzonOnly,
-			        "Ozon: Отзывы недоступны без подписки Premium Plus",
+			        IF(Risk_OzContent,
+			            "Ozon: Контент-рейтинг ниже нормы (" & FORMAT(OzAvgRating, "0.0") & " из 100)",
+			            "Ozon: Контент-рейтинг в норме (" & FORMAT(OzAvgRating, "0.0") & " из 100)"
+			        ),
 			        SWITCH(TRUE(),
 			            Risk_Rating, "WB: Риск падения рейтинга (" & FORMAT(RatingVal, "0.00") & " < 4.50)",
-			            Risk_Neg, "WB: Высокая доля негативных отзывов (" & FORMAT(NegPct, "0.00%") & ")",
-			            Risk_Ans, "WB: Низкий процент ответов на отзывы (" & FORMAT(AnsPct, "0.0%") & ")",
-			            "WB: Рейтинг и работа с отзывами в норме"
+			            Risk_Neg, "WB: Высокая доля негатива (" & FORMAT(NegPct, "0.00%") & ")",
+			            Risk_Ans, "WB: Низкий процент ответов (" & FORMAT(AnsPct, "0.0%") & ")",
+			            "WB: Рейтинг и отзывы в норме"
 			        )
 			    )
 			
 			VAR MainDesc =
 			    IF(IsOzonOnly,
-			        "На графике слева показаны заказы и доля отмен Ozon как косвенный сигнал качества товара. При подключении подписки отзывы подтянутся автоматически.",
+			        "Без видео: " & FORMAT(OzNoVideo, "#,0") & " из " & FORMAT(OzTot, "#,0") & " карточек. Видеообложка и 8+ фото поднимают рейтинг выше 80 баллов и снижают ДРР.",
 			        SWITCH(TRUE(),
-			            Risk_Rating, "Средний рейтинг ниже 4.50 — это напрямую режет конверсию в заказ. Разберите причины возвратов и брака по проблемным карточкам.",
-			            Risk_Neg, "Доля оценок 1–3★ превышает 8%. Проверьте карточки с наибольшим числом негатива в таблице слева.",
-			            Risk_Ans, "Процент ответов ниже 80%. Своевременные ответы поднимают доверие покупателей перед покупкой.",
+			            Risk_Rating, "Средний рейтинг ниже 4.50 — это напрямую режет конверсию в заказ. Разберите причины возвратов.",
+			            Risk_Neg, "Доля оценок 1–3★ превышает 8%. Проверьте карточки с наибольшим негативом в таблице слева.",
+			            Risk_Ans, "Процент ответов ниже 80%. Своевременные ответы поднимают доверие покупателей.",
 			            "Рейтинг выше 4.50, доля негатива в норме. Продолжайте регулярно отвечать на новые отзывы."
 			        )
 			    )
 			
-			VAR Card1Label = IF(IsOzonOnly, "Заказано (Ozon)", "Рейтинг / Негатив %")
-			VAR Card1Value = IF(IsOzonOnly, FORMAT(OzonOrders, "#,0") & " шт", FORMAT(RatingVal, "0.00") & " / " & FORMAT(NegPct, "0.00%"))
-			VAR Card1Color = IF(IsOzonOnly, "#2C4D75", IF(Risk_Rating || Risk_Neg, "#D96B52", "#2C4D75"))
+			VAR Card1Label = IF(IsOzonOnly, "Контент-рейтинг Ozon", "Рейтинг / Негатив %")
+			VAR Card1Value = IF(IsOzonOnly, FORMAT(OzAvgRating, "0.0") & " / 100", FORMAT(RatingVal, "0.00") & " / " & FORMAT(NegPct, "0.00%"))
+			VAR Card1Color = IF(IsOzonOnly, IF(Risk_OzContent, "#D96B52", "#2C4D75"), IF(Risk_Rating || Risk_Neg, "#D96B52", "#2C4D75"))
 			
-			VAR Card2Label = IF(IsOzonOnly, "Доля отмен (Ozon)", "Ответы / Неотвечено")
-			VAR Card2Value = IF(IsOzonOnly, FORMAT(OzonCancelPct, "0.00%"), FORMAT(AnsPct, "0.0%") & " / " & FORMAT(UnansCnt, "#,0"))
-			VAR Card2Color = IF(IsOzonOnly, IF(Risk_OzonCancel, "#D96B52", "#2C4D75"), IF(Risk_Ans, "#D96B52", "#2C4D75"))
+			VAR Card2Label = IF(IsOzonOnly, "Готовы к рекламе", "Ответы / Неотвечено")
+			VAR Card2Value = IF(IsOzonOnly, FORMAT(OzReady, "#,0") & " (" & FORMAT(OzReadyPct, "0.0%") & ")", FORMAT(AnsPct, "0.0%") & " / " & FORMAT(UnansCnt, "#,0"))
+			VAR Card2Color = IF(IsOzonOnly, IF(OzReadyPct < 0.5, "#D96B52", "#2C4D75"), IF(Risk_Ans, "#D96B52", "#2C4D75"))
 			
 			VAR Action1 =
 			    IF(IsOzonOnly,
-			        "1. Отслеживайте всплески отмен на графике выше — резкий рост отмен сигнализирует о браке или несоответствии описания.",
+			        "1. Загрузите короткое видео (10–20 сек) в карточки без видео (" & FORMAT(OzNoVideo, "#,0") & " шт) — это сразу добавит до +20 баллов.",
 			        "1. Отработайте в первую очередь " & FORMAT(UnansCnt, "#,0") & " неотвеченных отзывов, начиная с оценок 1–3★."
 			    )
 			
 			VAR Action2 =
 			    IF(IsOzonOnly,
-			        "2. Проверьте в карточках Ozon фото, размеры и комплектацию по товарам с высокой долей отмен на Экране 2.",
-			        "2. Проверьте фото, описание и размерную сетку в личном кабинете WB у топ-3 проблемных товаров"
+			        "2. Доведите количество фото до 8+ шт и проверьте Rich-контент у топовых карточек до запуска рекламы.",
+			        "2. Проверьте фото, описание и размерную сетку в личном кабинете WB у топ-3 проблемных товаров."
 			    )
 			
-			VAR HasRisk = IF(IsOzonOnly, Risk_OzonCancel, (Risk_Rating || Risk_Neg || Risk_Ans))
+			VAR HasRisk = IF(IsOzonOnly, Risk_OzContent, (Risk_Rating || Risk_Neg || Risk_Ans))
 			VAR BannerBg = IF(HasRisk, "#FEF2F2", "#F0F9FF")
 			VAR BannerBorder = IF(HasRisk, "#D96B52", "#4F81BD")
 			VAR TitleColor = IF(HasRisk, "#B91C1C", "#2C4D75")
 			
 			RETURN
-			"<div style='font-family:Segoe UI,sans-serif;padding:4px 6px;display:flex;flex-direction:column;gap:8px;'>" &
-			    "<div style='background:" & BannerBg & ";border-left:5px solid " & BannerBorder & ";border-radius:8px;padding:9px 12px;'>" &
-			        "<div style='font-size:14px;font-weight:700;color:" & TitleColor & ";margin-bottom:4px;line-height:1.25;'>" & MainTitle & "</div>" &
-			        "<div style='font-size:12.5px;color:#1E293B;line-height:1.35;'>" & MainDesc & "</div>" &
+			"<div style='font-family:Segoe UI,sans-serif;padding:6px 8px;display:flex;flex-direction:column;gap:10px;'>" &
+			    "<div style='background:" & BannerBg & ";border-left:6px solid " & BannerBorder & ";border-radius:10px;padding:12px 14px;'>" &
+			        "<div style='font-size:18px;font-weight:700;color:" & TitleColor & ";margin-bottom:6px;line-height:1.25;'>" & MainTitle & "</div>" &
+			        "<div style='font-size:15.5px;color:#1E293B;line-height:1.38;'>" & MainDesc & "</div>" &
 			    "</div>" &
-			    "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>" &
-			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;'>" &
-			            "<div style='font-size:11.5px;font-weight:600;color:#475569;'>" & Card1Label & "</div>" &
-			            "<div style='font-size:16px;font-weight:700;color:" & Card1Color & ";margin-top:3px;'>" & Card1Value & "</div>" &
+			    "<div style='display:grid;grid-template-columns:1fr 1fr;gap:10px;'>" &
+			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;'>" &
+			            "<div style='font-size:14.5px;font-weight:600;color:#475569;'>" & Card1Label & "</div>" &
+			            "<div style='font-size:21px;font-weight:700;color:" & Card1Color & ";margin-top:4px;'>" & Card1Value & "</div>" &
 			        "</div>" &
-			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;'>" &
-			            "<div style='font-size:11.5px;font-weight:600;color:#475569;'>" & Card2Label & "</div>" &
-			            "<div style='font-size:16px;font-weight:700;color:" & Card2Color & ";margin-top:3px;'>" & Card2Value & "</div>" &
+			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:10px 12px;'>" &
+			            "<div style='font-size:14.5px;font-weight:600;color:#475569;'>" & Card2Label & "</div>" &
+			            "<div style='font-size:21px;font-weight:700;color:" & Card2Color & ";margin-top:4px;'>" & Card2Value & "</div>" &
 			        "</div>" &
 			    "</div>" &
-			    "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 11px;display:flex;flex-direction:column;gap:4px;'>" &
-			        "<div style='font-size:12px;font-weight:700;color:#2C4D75;'>Что сделать сейчас:</div>" &
-			        "<div style='font-size:12px;color:#334155;line-height:1.35;'>" & Action1 & "</div>" &
-			        "<div style='font-size:12px;color:#334155;line-height:1.35;'>" & Action2 & "</div>" &
+			    "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;'>" &
+			        "<div style='font-size:15.5px;font-weight:700;color:#2C4D75;'>Что сделать сейчас:</div>" &
+			        "<div style='font-size:15px;color:#334155;line-height:1.38;'>" & Action1 & "</div>" &
+			        "<div style='font-size:15px;color:#334155;line-height:1.38;'>" & Action2 & "</div>" &
 			    "</div>" &
 			"</div>"
 			
@@ -1478,53 +1486,87 @@ table _Меры
 			VAR P2 = FORMAT(DIVIDE(S2, Total, 0), "0.0%")
 			VAR P1 = FORMAT(DIVIDE(S1, Total, 0), "0.0%")
 			
+			VAR OzItems = FILTER(ALLSELECTED('mart dim_items'), 'mart dim_items'[marketplace] = "Ozon" && 'mart dim_items'[item_key] <> "0" && NOT ISBLANK('mart dim_items'[content_rating]))
+			VAR OzTot = COUNTROWS(OzItems)
+			VAR Oz90 = COUNTROWS(FILTER(OzItems, 'mart dim_items'[content_rating] >= 90)) + 0
+			VAR Oz80 = COUNTROWS(FILTER(OzItems, 'mart dim_items'[content_rating] >= 80 && 'mart dim_items'[content_rating] < 90)) + 0
+			VAR Oz60 = COUNTROWS(FILTER(OzItems, 'mart dim_items'[content_rating] >= 60 && 'mart dim_items'[content_rating] < 80)) + 0
+			VAR OzLow = COUNTROWS(FILTER(OzItems, 'mart dim_items'[content_rating] < 60)) + 0
+			VAR OzMax = MAX(MAX(Oz90, Oz80), MAX(Oz60, OzLow))
+			
+			VAR OW5 = IF(OzMax > 0, ROUND(DIVIDE(Oz90, OzMax, 0) * 100, 0), 0)
+			VAR OW4 = IF(OzMax > 0, ROUND(DIVIDE(Oz80, OzMax, 0) * 100, 0), 0)
+			VAR OW3 = IF(OzMax > 0, ROUND(DIVIDE(Oz60, OzMax, 0) * 100, 0), 0)
+			VAR OW2 = IF(OzMax > 0, ROUND(DIVIDE(OzLow, OzMax, 0) * 100, 0), 0)
+			
+			VAR OP5 = FORMAT(DIVIDE(Oz90, OzTot, 0), "0.0%")
+			VAR OP4 = FORMAT(DIVIDE(Oz80, OzTot, 0), "0.0%")
+			VAR OP3 = FORMAT(DIVIDE(Oz60, OzTot, 0), "0.0%")
+			VAR OP2 = FORMAT(DIVIDE(OzLow, OzTot, 0), "0.0%")
+			
 			RETURN
 			IF(
 			    SelectedMp = "Ozon",
-			    "<div style='font-family:Segoe UI,sans-serif;height:340px;box-sizing:border-box;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;color:#475569;font-size:15px;line-height:1.5;'>" &
-			        "<div style='font-weight:700;color:#2C4D75;font-size:18px;margin-bottom:10px;'>Распределение оценок недоступно для Ozon</div>" &
-			        "Ozon закрыл выгрузку отзывов и оценок без подписки Premium Plus. Выберите «Все» или «WB», чтобы посмотреть статистику оценок Wildberries." &
+			    "<div style='font-family:Segoe UI,sans-serif;height:340px;box-sizing:border-box;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			        "<div style='font-size:17px;font-weight:700;color:#1E293B;'>Распределение карточек Ozon по контент-рейтингу</div>" &
+			
+			        "<div style='display:flex;align-items:center;gap:14px;'>" &
+			            "<div style='width:88px;font-size:15px;font-weight:700;color:#2C4D75;text-align:right;'>90–100 б.</div>" &
+			            "<div style='flex:1;height:22px;background:#E2E8F0;border-radius:11px;overflow:hidden;'>" &
+			                "<div style='width:" & OW5 & "%;height:100%;background:#2C4D75;border-radius:11px;'></div>" &
+			            "</div>" &
+			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(Oz90, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & OP5 & ")</span></div>" &
+			        "</div>" &
+			
+			        "<div style='display:flex;align-items:center;gap:14px;'>" &
+			            "<div style='width:88px;font-size:15px;font-weight:700;color:#2C4D75;text-align:right;'>80–89 б.</div>" &
+			            "<div style='flex:1;height:22px;background:#E2E8F0;border-radius:11px;overflow:hidden;'>" &
+			                "<div style='width:" & OW4 & "%;height:100%;background:#4F81BD;border-radius:11px;'></div>" &
+			            "</div>" &
+			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(Oz80, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & OP4 & ")</span></div>" &
+			        "</div>" &
+			
+			        "<div style='display:flex;align-items:center;gap:14px;'>" &
+			            "<div style='width:88px;font-size:15px;font-weight:700;color:#475569;text-align:right;'>60–79 б.</div>" &
+			            "<div style='flex:1;height:22px;background:#E2E8F0;border-radius:11px;overflow:hidden;'>" &
+			                "<div style='width:" & OW3 & "%;height:100%;background:#8EA9DB;border-radius:11px;'></div>" &
+			            "</div>" &
+			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(Oz60, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & OP3 & ")</span></div>" &
+			        "</div>" &
+			
+			        "<div style='display:flex;align-items:center;gap:14px;'>" &
+			            "<div style='width:88px;font-size:15px;font-weight:700;color:#B91C1C;text-align:right;'>&lt; 60 б.</div>" &
+			            "<div style='flex:1;height:22px;background:#E2E8F0;border-radius:11px;overflow:hidden;'>" &
+			                "<div style='width:" & OW2 & "%;height:100%;background:#D96B52;border-radius:11px;'></div>" &
+			            "</div>" &
+			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(OzLow, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & OP2 & ")</span></div>" &
+			        "</div>" &
 			    "</div>",
 			    "<div style='font-family:Segoe UI,sans-serif;height:340px;box-sizing:border-box;padding:12px 18px;display:flex;flex-direction:column;justify-content:space-between;'>" &
 			        "<div style='font-size:17px;font-weight:700;color:#1E293B;'>Распределение оценок по звёздам</div>" &
-			        
 			        "<div style='display:flex;align-items:center;gap:14px;'>" &
 			            "<div style='width:48px;font-size:17px;font-weight:700;color:#2C4D75;text-align:right;'>5 <span style='color:#F59E0B;'>★</span></div>" &
-			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
-			                "<div style='width:" & W5 & "%;height:100%;background:#2C4D75;border-radius:10px;'></div>" &
-			            "</div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'><div style='width:" & W5 & "%;height:100%;background:#2C4D75;border-radius:10px;'></div></div>" &
 			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S5, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P5 & ")</span></div>" &
 			        "</div>" &
-			
 			        "<div style='display:flex;align-items:center;gap:14px;'>" &
 			            "<div style='width:48px;font-size:17px;font-weight:700;color:#2C4D75;text-align:right;'>4 <span style='color:#F59E0B;'>★</span></div>" &
-			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
-			                "<div style='width:" & W4 & "%;height:100%;background:#4F81BD;border-radius:10px;'></div>" &
-			            "</div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'><div style='width:" & W4 & "%;height:100%;background:#4F81BD;border-radius:10px;'></div></div>" &
 			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S4, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P4 & ")</span></div>" &
 			        "</div>" &
-			
 			        "<div style='display:flex;align-items:center;gap:14px;'>" &
 			            "<div style='width:48px;font-size:17px;font-weight:700;color:#475569;text-align:right;'>3 <span style='color:#F59E0B;'>★</span></div>" &
-			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
-			                "<div style='width:" & W3 & "%;height:100%;background:#8EA9DB;border-radius:10px;'></div>" &
-			            "</div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'><div style='width:" & W3 & "%;height:100%;background:#8EA9DB;border-radius:10px;'></div></div>" &
 			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S3, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P3 & ")</span></div>" &
 			        "</div>" &
-			
 			        "<div style='display:flex;align-items:center;gap:14px;'>" &
 			            "<div style='width:48px;font-size:17px;font-weight:700;color:#B91C1C;text-align:right;'>2 <span style='color:#F59E0B;'>★</span></div>" &
-			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
-			                "<div style='width:" & W2 & "%;height:100%;background:#D96B52;border-radius:10px;'></div>" &
-			            "</div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'><div style='width:" & W2 & "%;height:100%;background:#D96B52;border-radius:10px;'></div></div>" &
 			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S2, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P2 & ")</span></div>" &
 			        "</div>" &
-			
 			        "<div style='display:flex;align-items:center;gap:14px;'>" &
 			            "<div style='width:48px;font-size:17px;font-weight:700;color:#B91C1C;text-align:right;'>1 <span style='color:#F59E0B;'>★</span></div>" &
-			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'>" &
-			                "<div style='width:" & W1 & "%;height:100%;background:#D96B52;border-radius:10px;'></div>" &
-			            "</div>" &
+			            "<div style='flex:1;height:20px;background:#E2E8F0;border-radius:10px;overflow:hidden;'><div style='width:" & W1 & "%;height:100%;background:#D96B52;border-radius:10px;'></div></div>" &
 			            "<div style='width:125px;font-size:16px;font-weight:700;color:#1E293B;text-align:right;'>" & FORMAT(S1, "#,0") & " <span style='color:#64748B;font-weight:400;font-size:14px;'>(" & P1 & ")</span></div>" &
 			        "</div>" &
 			    "</div>"
@@ -1696,6 +1738,8 @@ table _Меры
 			VAR TotPrevRev = CALCULATE([Выручка (чистая)], DATEADD('mart dim_date'[date_id], -DaysCount, DAY))
 			VAR TotDeltaPct = IF(TotPrevRev > 0, DIVIDE(TotRev - TotPrevRev, TotPrevRev), BLANK())
 			VAR TotAvgPrice = [Средний чек (выкуп)]
+			VAR TotMedPrice = [Медианная цена (30 дн.)]
+			VAR TotBoostPrice = [Цена для буста (-12% от медианы)]
 			VAR TotCogsUnit = [Себестоимость на 1 шт]
 			VAR TotFeesUnit = [Комиссия и логистика на 1 шт]
 			VAR TotMarginUnit = [Маржа на 1 шт (UE)]
@@ -1715,24 +1759,24 @@ table _Меры
 			VAR Css =
 			"<style>" &
 			    ".ue-wrap{font-family:Segoe UI,sans-serif;width:100%;max-height:900px;overflow-y:auto;background:#FFFFFF;border-radius:16px;border:1px solid #E5E7EB;box-shadow:0 3px 12px rgba(0,0,0,0.05);}" &
-			    ".ue-table{width:100%;border-collapse:collapse;font-size:14.5px;color:#1F2937;}" &
-			    ".ue-table thead th{position:sticky;top:0;z-index:2;background:#F8FAFC;color:#475569;font-weight:700;font-size:16px;text-align:right;padding:13px 14px;border-bottom:1px solid #E2E8F0;white-space:nowrap;}" &
-			    ".ue-table thead th:first-child{text-align:left;padding-left:18px;}" &
+			    ".ue-table{width:100%;border-collapse:collapse;font-size:14px;color:#1F2937;}" &
+			    ".ue-table thead th{position:sticky;top:0;z-index:2;background:#F8FAFC;color:#475569;font-weight:700;font-size:14.5px;text-align:right;padding:12px 10px;border-bottom:1px solid #E2E8F0;white-space:nowrap;}" &
+			    ".ue-table thead th:first-child{text-align:left;padding-left:16px;}" &
 			    ".ue-table th.center,.ue-table td.center{text-align:center;}" &
-			    ".ue-table td{padding:10px 14px;border-bottom:1px solid #F1F5F9;text-align:right;vertical-align:middle;white-space:nowrap;}" &
-			    ".ue-table td:first-child{text-align:left;padding-left:18px;white-space:normal;min-width:340px;max-width:440px;}" &
-			    ".ue-total td{background:#F1F5F9;font-weight:700;font-size:15px;color:#0F172A;border-bottom:2px solid #CBD5E1;padding:12px 14px;}" &
+			    ".ue-table td{padding:10px 10px;border-bottom:1px solid #F1F5F9;text-align:right;vertical-align:middle;white-space:nowrap;}" &
+			    ".ue-table td:first-child{text-align:left;padding-left:16px;white-space:normal;min-width:300px;max-width:400px;}" &
+			    ".ue-total td{background:#F1F5F9;font-weight:700;font-size:14.5px;color:#0F172A;border-bottom:2px solid #CBD5E1;padding:12px 10px;}" &
 			    ".ue-table tbody tr:not(.ue-total):hover{background:#F8FAFC;}" &
-			    ".ue-prod{display:flex;align-items:center;gap:14px;}" &
-			    ".ue-img{width:52px;height:52px;border-radius:10px;object-fit:contain;border:1px solid #E2E8F0;background:#FFF;flex-shrink:0;}" &
-			    ".ue-noimg{width:52px;height:52px;border-radius:10px;background:#F1F5F9;flex-shrink:0;}" &
-			    ".ue-title{font-weight:600;font-size:14px;color:#1E293B;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}" &
-			    ".ue-sku{font-size:12.5px;color:#64748B;margin-top:3px;}" &
-			    ".abc-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:13.5px;}" &
+			    ".ue-prod{display:flex;align-items:center;gap:12px;}" &
+			    ".ue-img{width:48px;height:48px;border-radius:10px;object-fit:contain;border:1px solid #E2E8F0;background:#FFF;flex-shrink:0;}" &
+			    ".ue-noimg{width:48px;height:48px;border-radius:10px;background:#F1F5F9;flex-shrink:0;}" &
+			    ".ue-title{font-weight:600;font-size:13.5px;color:#1E293B;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}" &
+			    ".ue-sku{font-size:12px;color:#64748B;margin-top:2px;}" &
+			    ".abc-badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:13px;}" &
 			    ".abc-A{background:#DCFCE7;color:#166534;border:1px solid #86EFAC;}" &
 			    ".abc-B{background:#DBEAFE;color:#1E40AF;border:1px solid #93C5FD;}" &
 			    ".abc-C{background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;}" &
-			    ".pill{display:inline-block;padding:4px 10px;border-radius:7px;font-weight:700;font-size:13.5px;}" &
+			    ".pill{display:inline-block;padding:4px 9px;border-radius:7px;font-weight:700;font-size:13px;}" &
 			    ".pill-pos{background:#DCFCE7;color:#166534;}" &
 			    ".pill-neg{background:#FEE2E2;color:#991B1B;}" &
 			    ".pill-neu{background:#F1F5F9;color:#475569;}" &
@@ -1746,6 +1790,8 @@ table _Меры
 			    "<td>" & FORMAT(TotRev, "#,0 ₽") & "</td>" &
 			    "<td>" & TotDeltaHtml & "</td>" &
 			    "<td>" & FORMAT(TotAvgPrice, "#,0 ₽") & "</td>" &
+			    "<td>" & FORMAT(TotMedPrice, "#,0 ₽") & "</td>" &
+			    "<td style='color:#2C4D75;'>" & FORMAT(TotBoostPrice, "#,0 ₽") & "</td>" &
 			    "<td>" & FORMAT(TotCogsUnit, "#,0.00 ₽") & "</td>" &
 			    "<td>" & FORMAT(TotFeesUnit, "#,0.00 ₽") & "</td>" &
 			    "<td style='color:#2C4D75;'>" & FORMAT(TotMarginUnit, "#,0.00 ₽") & "</td>" &
@@ -1767,6 +1813,8 @@ table _Меры
 			
 			        VAR Qty = [Продажи (выкупы) шт]
 			        VAR AvgPrice = [Средний чек (выкуп)]
+			        VAR MedPrice = [Медианная цена (30 дн.)]
+			        VAR BoostPrice = [Цена для буста (-12% от медианы)]
 			        VAR CogsUnit = [Себестоимость на 1 шт]
 			        VAR FeesUnit = [Комиссия и логистика на 1 шт]
 			        VAR MarginUnit = [Маржа на 1 шт (UE)]
@@ -1796,6 +1844,8 @@ table _Меры
 			            "<td style='font-weight:600;'>" & FORMAT(CurRev, "#,0 ₽") & "</td>" &
 			            "<td>" & DeltaHtml & "</td>" &
 			            "<td>" & FORMAT(AvgPrice, "#,0 ₽") & "</td>" &
+			            "<td>" & IF(MedPrice > 0, FORMAT(MedPrice, "#,0 ₽"), "—") & "</td>" &
+			            "<td style='font-weight:600;color:#2C4D75;'>" & IF(BoostPrice > 0, FORMAT(BoostPrice, "#,0 ₽"), "—") & "</td>" &
 			            "<td>" & FORMAT(CogsUnit, "#,0.00 ₽") & "</td>" &
 			            "<td>" & FORMAT(FeesUnit, "#,0.00 ₽") & "</td>" &
 			            "<td style='font-weight:600;color:#2C4D75;'>" & FORMAT(MarginUnit, "#,0.00 ₽") & "</td>" &
@@ -1818,6 +1868,8 @@ table _Меры
 			            "<th>Выручка</th>" &
 			            "<th>Δ к пред. пер.</th>" &
 			            "<th>Ср. чек</th>" &
+			            "<th>Медиана 30д</th>" &
+			            "<th>Цена буста -12%</th>" &
 			            "<th>Себест. / шт</th>" &
 			            "<th>Комис.+лог. / шт</th>" &
 			            "<th>Маржа / шт</th>" &
@@ -2119,6 +2171,182 @@ table _Меры
 			
 			```
 		lineageTag: b5978e26-fd4a-43d6-abcf-0dcfc2643e54
+
+	measure 'Карточка отзывов 3: Заголовок' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(SelectedMp = "Ozon", "Контент-рейтинг (Ozon)", "Доля негатива (1–3★)")
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 7f498691-ab38-4743-ab16-de6229f7a131
+
+	measure 'Карточка отзывов 3: Значение' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			VAR OzAvg = CALCULATE(AVERAGE('mart dim_items'[content_rating]), 'mart dim_items'[marketplace] = "Ozon", 'mart dim_items'[item_key] <> "0")
+			RETURN
+			IF(SelectedMp = "Ozon", FORMAT(OzAvg, "0.0") & " / 100", FORMAT([Доля негатива %], "0.00%"))
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 982c16f0-9976-4129-a935-f7d01af3e726
+
+	measure 'Карточка отзывов 4: Заголовок' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(SelectedMp = "Ozon", "Готовы к рекламе %", "Процент ответов")
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: ac3816f2-7cb6-42aa-a108-36ae09b0676a
+
+	measure 'Карточка отзывов 4: Значение' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			VAR OzTot = CALCULATE(COUNTROWS('mart dim_items'), 'mart dim_items'[marketplace] = "Ozon", 'mart dim_items'[item_key] <> "0", NOT ISBLANK('mart dim_items'[content_rating])) + 0
+			VAR OzReady = CALCULATE(COUNTROWS('mart dim_items'), 'mart dim_items'[marketplace] = "Ozon", 'mart dim_items'[item_key] <> "0", 'mart dim_items'[is_content_ready] = TRUE()) + 0
+			RETURN
+			IF(SelectedMp = "Ozon", IF(OzTot > 0, FORMAT(DIVIDE(OzReady, OzTot, 0), "0.0%"), "0,0%"), FORMAT([Процент ответов %], "0.00%"))
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: d8217ba7-17be-44d8-9ff8-6eff2d4ca71c
+
+	measure 'Отзывы / Заказы Ozon' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(
+			    SelectedMp = "Ozon",
+			    [Заказано шт],
+			    [Отзывы (все)]
+			)
+			
+			```
+		formatString: 0
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: c9013de1-ee91-4831-b3f5-e21b609a16db
+
+	measure 'Рейтинг ★ / Контент-балл' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(
+			    SelectedMp = "Ozon",
+			    IF([Заказано шт] > 0, AVERAGE('mart dim_items'[content_rating]), BLANK()),
+			    [Средний рейтинг (все)]
+			)
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: ba579d0b-cdc3-456b-af58-77456c829bf9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Негатив 1–3★ / Фото шт' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			RETURN
+			IF(
+			    SelectedMp = "Ozon",
+			    IF([Заказано шт] > 0, AVERAGE('mart dim_items'[photos_count]), BLANK()),
+			    [Негативные отзывы (1-3★)]
+			)
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 0ac2c786-82a2-45e8-b076-71830e4a08b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ответы % / Видео Ozon' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			VAR ActiveOzonItems = FILTER('mart dim_items', 'mart dim_items'[marketplace] = "Ozon" && [Заказано шт] > 0 && NOT ISBLANK('mart dim_items'[content_rating]))
+			VAR TotalCards = COUNTROWS(ActiveOzonItems) + 0
+			VAR VideoCards = COUNTROWS(FILTER(ActiveOzonItems, 'mart dim_items'[has_video] = TRUE())) + 0
+			RETURN
+			IF(
+			    SelectedMp = "Ozon",
+			    IF(
+			        TotalCards > 0,
+			        IF(
+			            ISINSCOPE('mart dim_items'[product_name]),
+			            IF(VideoCards > 0, "Есть", "Нет"),
+			            FORMAT(VideoCards, "#,0") & " из " & FORMAT(TotalCards, "#,0")
+			        ),
+			        BLANK()
+			    ),
+			    FORMAT([Процент ответов %], "0.0%")
+			)
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: af77a3d2-8bc8-4303-9b9e-a456313eaefd
+
+	measure 'Без ответа / Rich-контент' = ```
+			
+			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
+			VAR ActiveOzonItems = FILTER('mart dim_items', 'mart dim_items'[marketplace] = "Ozon" && [Заказано шт] > 0 && NOT ISBLANK('mart dim_items'[content_rating]))
+			VAR TotalCards = COUNTROWS(ActiveOzonItems) + 0
+			VAR RichCards = COUNTROWS(FILTER(ActiveOzonItems, 'mart dim_items'[has_rich_content] = TRUE())) + 0
+			RETURN
+			IF(
+			    SelectedMp = "Ozon",
+			    IF(
+			        TotalCards > 0,
+			        IF(
+			            ISINSCOPE('mart dim_items'[product_name]),
+			            IF(RichCards > 0, "Есть", "Нет"),
+			            FORMAT(RichCards, "#,0") & " из " & FORMAT(TotalCards, "#,0")
+			        ),
+			        BLANK()
+			    ),
+			    FORMAT([Неотвеченные отзывы шт], "#,0")
+			)
+			
+			```
+		displayFolder: 07. Отзывы и рейтинг
+		lineageTag: 6d2295e7-50cd-4a09-91be-8461a85305e9
+
+	measure 'Медианная цена (30 дн.)' = ```
+			
+			VAR MaxDt = MAX('mart dim_date'[date_id])
+			VAR MinDt = MaxDt - 29
+			RETURN
+			CALCULATE(
+			    MEDIANX(
+			        FILTER(
+			            'mart v_all_orders_daily',
+			            'mart v_all_orders_daily'[ordered_units] > 0
+			        ),
+			        DIVIDE(
+			            'mart v_all_orders_daily'[ordered_sum],
+			            'mart v_all_orders_daily'[ordered_units],
+			            0
+			        )
+			    ),
+			    DATESBETWEEN('mart dim_date'[date_id], MinDt, MaxDt)
+			)
+			
+			```
+		displayFolder: 05. Юнит-экономика
+		lineageTag: 90df510c-c4fe-4384-b163-cb10163e6adf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Цена для буста (-12% от медианы)' = ```
+			
+			[Медианная цена (30 дн.)] * 0.88
+			
+			```
+		displayFolder: 05. Юнит-экономика
+		lineageTag: 6092ee44-be98-480f-a82d-389ea2a4bd02
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'Столбец 1'
 		dataType: string
