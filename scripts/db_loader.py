@@ -1861,7 +1861,7 @@ def load_ozon_to_staging(date_from=None, date_to=None):
                     counts["ozon_advert_stats"],
                 )
         conn.commit()
-        log.info("Ozon staging load завершён: %s", counts)
+        print(f"Ozon staging load завершён: {counts}")
         return counts
     except Exception:
         if conn is not None:

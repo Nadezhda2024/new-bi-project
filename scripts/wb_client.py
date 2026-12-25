@@ -13,7 +13,27 @@ import psycopg2.extras
 from dotenv import load_dotenv
 
 # Настройка логирования в соответствии с промышленным стандартом
-logging.basicConfig(level=logging.INFO, format='%(message)s')
+os.makedirs("logs", exist_ok=True)
+pipeline_logger = logging.getLogger()
+pipeline_logger.setLevel(logging.INFO)
+pipeline_logger.handlers.clear()
+
+file_handler = logging.FileHandler(
+    os.path.join("logs", "pipeline.log"),
+    mode="w",
+    encoding="utf-8",
+)
+file_handler.setLevel(logging.INFO)
+
+console_handler = logging.StreamHandler()
+console_handler.setLevel(logging.WARNING)
+
+formatter = logging.Formatter("%(message)s")
+file_handler.setFormatter(formatter)
+console_handler.setFormatter(formatter)
+pipeline_logger.addHandler(file_handler)
+pipeline_logger.addHandler(console_handler)
+
 log = logging.getLogger(__name__)
 
 # Инициализация путей окружения
@@ -47,7 +67,17 @@ def write_json_log(level: str, client_req_id: str, method: str, url: str, status
     if message: log_payload["message"] = message
     if error: log_payload["error"] = error
     
-    print(json.dumps(log_payload), flush=True)
+    level_map = {
+        "INFO": logging.INFO,
+        "WARNING": logging.WARNING,
+        "ALERT": logging.WARNING,
+        "ERROR": logging.ERROR,
+        "CRITICAL": logging.CRITICAL,
+    }
+    log.log(
+        level_map.get(level.upper(), logging.INFO),
+        json.dumps(log_payload),
+    )
 
 def inspect_wb_token(token: str, token_name: str) -> bool:
     """Pre-flight проверка TTL токена."""

@@ -381,7 +381,7 @@ def run_pipeline_optimized_test():
         update_mart_layer(pipeline_session_id)
 
         duration = time.time() - start_time
-        write_json_log("INFO", pipeline_session_id, "PIPELINE", "SUCCESS", message=f"Оптимизированный пайплайн выполнен за {duration:.2f} сек")
+        print(f"Оптимизированный пайплайн выполнен за {duration:.2f} сек")
         
     except Exception as e:
         write_json_log("CRITICAL", pipeline_session_id, "PIPELINE", "FAILED", error=str(e), message="Пайплайн упал")

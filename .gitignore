@@ -11,3 +11,5 @@ export_fastboard/
 *dump*
 *damp*
 *.backup
+ logs/
+ *.log 
