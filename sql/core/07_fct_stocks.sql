@@ -8,6 +8,7 @@ CREATE TABLE core.fct_stocks (
     tech_size TEXT,
     warehouse_id BIGINT NOT NULL,
     warehouse_name TEXT,
+    region_name TEXT,
     stock_type TEXT,
     quantity INTEGER,
     in_way_to_client INTEGER,
@@ -17,7 +18,7 @@ CREATE TABLE core.fct_stocks (
 
 INSERT INTO core.fct_stocks (
     snapshot_date, nm_id, chrt_id, barcode, tech_size, warehouse_id, warehouse_name,
-    stock_type, quantity, in_way_to_client, in_way_from_client
+    region_name, stock_type, quantity, in_way_to_client, in_way_from_client
 )
 SELECT
     stocks.snapshot_date,
@@ -27,6 +28,7 @@ SELECT
     sku.tech_size,
     stocks.warehouse_id,
     stocks.warehouse_name,
+    stocks.region_name,
     stocks.stock_type,
     stocks.quantity,
     stocks.in_way_to_client,
@@ -44,6 +46,7 @@ ON CONFLICT (chrt_id, warehouse_id, snapshot_date) DO UPDATE SET
     barcode = EXCLUDED.barcode,
     tech_size = EXCLUDED.tech_size,
     warehouse_name = EXCLUDED.warehouse_name,
+    region_name = EXCLUDED.region_name,
     stock_type = EXCLUDED.stock_type,
     quantity = EXCLUDED.quantity,
     in_way_to_client = EXCLUDED.in_way_to_client,

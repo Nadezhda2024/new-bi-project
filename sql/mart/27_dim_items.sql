@@ -62,6 +62,18 @@ WITH all_keys AS (
     SELECT marketplace, item_key
     FROM mart.v_all_funnel_daily
     WHERE item_key IS NOT NULL
+
+    UNION ALL
+
+    SELECT 'Ozon'::TEXT AS marketplace, sku::TEXT AS item_key
+    FROM mart.ozon_dim_cards
+    WHERE sku IS NOT NULL AND sku <> 0 AND COALESCE(is_archived, FALSE) = FALSE
+
+    UNION ALL
+
+    SELECT 'WB'::TEXT AS marketplace, nm_id::TEXT AS item_key
+    FROM mart.dim_cards
+    WHERE nm_id IS NOT NULL AND nm_id <> 0 AND is_active_card = TRUE
 ),
 unique_keys AS (
     SELECT DISTINCT ON (item_key)
@@ -245,6 +257,10 @@ SELECT
             WHEN attributes.product_name ILIKE '%гайка%'
               OR attributes.product_name ILIKE '%болт%'
               OR attributes.product_name ILIKE '%шайба%' THEN 'Крепеж и метизы'
+            WHEN attributes.product_name ILIKE '%держател%' THEN 'Держатели'
+            WHEN attributes.product_name ILIKE '%крючок%'
+              OR attributes.product_name ILIKE '%крючки%' THEN 'Крючки автомобильные'
+            WHEN ozon_cards.is_archived = FALSE OR wb_cards.is_active_card = TRUE THEN 'Прочие активные товары'
             ELSE 'Архивные товары'
         END
     ) AS category_name,
@@ -278,7 +294,8 @@ LEFT JOIN mart.ozon_dim_cards AS ozon_cards
 LEFT JOIN LATERAL (
     SELECT
         cards.photos_count,
-        cards.has_video
+        cards.has_video,
+        cards.is_active_card
     FROM mart.dim_cards AS cards
     LEFT JOIN mart.dim_sku AS sku
         ON sku.nm_id = cards.nm_id
