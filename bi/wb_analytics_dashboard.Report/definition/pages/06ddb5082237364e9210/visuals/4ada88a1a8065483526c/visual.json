@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "4ada88a1a8065483526c",
+  "position": {
+    "x": 9.6502112554384549,
+    "y": 0,
+    "z": 0,
+    "height": 1080.8236606091068,
+    "width": 843.42846372532085,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart dim_marketplace"
+                    }
+                  },
+                  "Property": "marketplace"
+                }
+              },
+              "queryRef": "mart dim_marketplace.marketplace",
+              "nativeQueryRef": "marketplace",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart v_all_geography_daily"
+                    }
+                  },
+                  "Property": "macro_region"
+                }
+              },
+              "queryRef": "mart v_all_geography_daily.macro_region",
+              "nativeQueryRef": "macro_region",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart v_all_geography_daily"
+                    }
+                  },
+                  "Property": "region_name"
+                }
+              },
+              "queryRef": "mart v_all_geography_daily.region_name",
+              "nativeQueryRef": "region_name",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "mart v_all_geography_daily"
+                        }
+                      },
+                      "Property": "ordered_units"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(mart v_all_geography_daily.ordered_units)",
+              "nativeQueryRef": "Сумма ordered_units"
+            }
+          ]
+        }
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "mart dim_marketplace.marketplace"
+            ],
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart dim_marketplace"
+                    }
+                  },
+                  "Property": "marketplace"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "mart v_all_geography_daily.macro_region"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart v_all_geography_daily"
+                    }
+                  },
+                  "Property": "macro_region"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "mart v_all_geography_daily.region_name"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c18d43782646c6b6a152",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mart dim_marketplace"
+              }
+            },
+            "Property": "marketplace"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ea37ed19d2be031294ce",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mart v_all_geography_daily"
+              }
+            },
+            "Property": "macro_region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5f24fa7f602c6a88bdbc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mart v_all_geography_daily"
+              }
+            },
+            "Property": "region_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b229c8851e5630534c3c",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "mart v_all_geography_daily"
+                  }
+                },
+                "Property": "ordered_units"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

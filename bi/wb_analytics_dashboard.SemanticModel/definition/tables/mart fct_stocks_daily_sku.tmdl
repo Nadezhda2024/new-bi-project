@@ -74,6 +74,14 @@ table 'mart fct_stocks_daily_sku'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column region_name
+		dataType: string
+		lineageTag: fb57570c-b1b2-49a0-aaa7-1e9a6d3bd058
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'mart fct_stocks_daily_sku' = m
 		mode: import
 		source =

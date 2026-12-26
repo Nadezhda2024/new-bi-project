@@ -64,6 +64,39 @@ table 'mart v_all_stocks_daily'
 
 		annotation SummarizationSetBy = Automatic
 
+	column warehouse_name
+		dataType: string
+		lineageTag: ad66aca5-3f95-49b8-92d5-a06093322c47
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cluster_name
+		dataType: string
+		lineageTag: 877c8d7f-c227-4044-ab0c-c249ac6f149b
+		summarizeBy: none
+		sourceColumn: cluster_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_type
+		dataType: string
+		lineageTag: d8a2d97d-c4d8-44b9-bacb-e707fd85f125
+		summarizeBy: none
+		sourceColumn: location_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_latest_snapshot
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 218b12b1-2fc6-49bb-b46d-cef890c3eea1
+		summarizeBy: none
+		sourceColumn: is_latest_snapshot
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'mart v_all_stocks_daily' = m
 		mode: import
 		source =

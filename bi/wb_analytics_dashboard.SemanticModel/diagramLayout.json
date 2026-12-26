@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 448.73166547897716,
-        "y": 0
+        "x": 1069.9760718605207,
+        "y": 299.6737374798
       },
       "nodes": [
         {
@@ -306,10 +306,23 @@
             "width": 234
           },
           "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 3689.4445316884076,
+            "y": 460.39095619609657
+          },
+          "nodeIndex": "mart v_all_geography_daily",
+          "nodeLineageTag": "5b17ab14-73cc-419c-8d46-81087897c7dc",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Все таблицы",
-      "zoomValue": 35.477771950484431,
+      "zoomValue": 39.77659101884997,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

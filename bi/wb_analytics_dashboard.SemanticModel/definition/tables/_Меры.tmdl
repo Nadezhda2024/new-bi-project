@@ -2043,7 +2043,7 @@ table _Меры
 			
 			VAR WbPhotosCnt = CALCULATE(AVERAGE('mart dim_items'[photos_count]), 'mart dim_items'[marketplace] = "WB")
 			VAR WbHasVidCnt = CALCULATE(COUNTROWS('mart dim_items'), 'mart dim_items'[marketplace] = "WB", 'mart dim_items'[has_video] = TRUE()) + 0
-			VAR WbRatingVal = CALCULATE([Воронка: Рейтинг карточки], 'mart dim_marketplace'[marketplace] = "WB")
+			VAR WbRatingVal = CALCULATE(AVERAGE('mart v_all_funnel_daily'[product_rating]), 'mart dim_marketplace'[marketplace] = "WB", 'mart v_all_funnel_daily'[product_rating] > 0)
 			VAR WbLocVal = CALCULATE([Воронка: Индекс локализации %], 'mart dim_marketplace'[marketplace] = "WB")
 			
 			VAR MarginUnit = [Маржа на 1 шт (UE)]
@@ -2072,7 +2072,7 @@ table _Меры
 			    IF(
 			        (SelMp = "WB" || SelMp = "Все") && NOT ISBLANK(WbPhotosCnt),
 			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:9px;padding:6px 11px;font-size:12.5px;color:#1E293B;display:flex;justify-content:space-between;gap:6px;'>" &
-			            "<span>WB: <b style='color:#2C4D75;'>" & IF(WbRatingVal > 0, FORMAT(WbRatingVal, "0.00") & "★", "—") & "</b></span>" &
+			            "<span>WB: <b style='color:#2C4D75;'>" & IF(WbRatingVal > 0, FORMAT(WbRatingVal, "0.00") & " / 10","—") & "</b></span>" &
 			            "<span>Локал.: <b style='color:" & IF(WbLocVal > 0 && WbLocVal < 0.70, "#B91C1C", "#2C4D75") & ";'>" & IF(WbLocVal > 0, FORMAT(WbLocVal, "0.0%"), "—") & "</b></span>" &
 			            "<span>Фото: <b>" & FORMAT(WbPhotosCnt, "0") & "</b> · Видео: <b>" & IF(WbHasVidCnt > 0, "Есть", "Нет") & "</b></span>" &
 			        "</div>",
@@ -2084,6 +2084,53 @@ table _Меры
 			        OzRowHtml <> "" || WbRowHtml <> "",
 			        "<div style='display:flex;flex-direction:column;gap:5px;'>" & OzRowHtml & WbRowHtml & "</div>",
 			        ""
+			    )
+			// Добавить в блок VAR перед RETURN:
+			VAR TopOzonWh =
+			    CONCATENATEX(
+			        TOPN(
+			            2,
+			            FILTER(
+			                SUMMARIZE(
+			                    FILTER('mart v_all_stocks_daily', 'mart v_all_stocks_daily'[marketplace] = "Ozon" && 'mart v_all_stocks_daily'[is_latest_snapshot] = TRUE() && 'mart v_all_stocks_daily'[location_type] <> "Возвратный ПВЗ"),
+			                    'mart v_all_stocks_daily'[cluster_name],
+			                    "Qty", SUM('mart v_all_stocks_daily'[available_stock]) + SUM('mart v_all_stocks_daily'[in_way_to_client])
+			                ),
+			                [Qty] > 0
+			            ),
+			            [Qty], DESC
+			        ),
+			        'mart v_all_stocks_daily'[cluster_name] & " (" & FORMAT([Qty], "#,0") & ")",
+			        ", ",
+			        [Qty], DESC
+			    )
+			
+			VAR TopWbReg =
+			    CONCATENATEX(
+			        TOPN(
+			            3,
+			            FILTER(
+			                SUMMARIZE(
+			                    FILTER('mart v_all_geography_daily', 'mart v_all_geography_daily'[marketplace] = "WB" && 'mart v_all_geography_daily'[region_name] <> "Не указан"),
+			                    'mart v_all_geography_daily'[region_name],
+			                    "Ord", SUM('mart v_all_geography_daily'[ordered_units])
+			                ),
+			                [Ord] > 0
+			            ),
+			            [Ord], DESC
+			        ),
+			        'mart v_all_geography_daily'[region_name] & " (" & FORMAT([Ord], "#,0") & ")",
+			        ", ",
+			        [Ord], DESC
+			    )
+			
+			VAR GeoText =
+			    SWITCH(
+			        SelMp,
+			        "Ozon", IF(TopOzonWh <> "", "Склады Ozon: <b>" & TopOzonWh & "</b>", "Склады Ozon: <b>нет активных остатков</b>"),
+			        "WB", IF(TopWbReg <> "", "Топ-спрос WB: <b>" & TopWbReg & "</b>", "Топ-спрос WB: <b>нет заказов за период</b>"),
+			        IF(TopOzonWh <> "", "Ozon: <b>" & TopOzonWh & "</b>", "Ozon: <b>нет остатков</b>") & "<br/>" &
+			        IF(TopWbReg <> "", "WB спрос: <b>" & TopWbReg & "</b>", "WB спрос: <b>нет заказов</b>")
 			    )
 			
 			RETURN
@@ -2128,6 +2175,10 @@ table _Меры
 			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:9px 12px;'>" &
 			            "<div style='font-size:12px;font-weight:600;color:#64748B;'>Категория</div>" &
 			            "<div style='font-size:14px;font-weight:600;color:#1E293B;margin-top:2px;'>" & CatName & "</div>" &
+			        "</div>" &
+			                "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:8px 12px;'>" &
+			            "<div style='font-size:11.5px;font-weight:600;color:#64748B;'>География (склады и спрос)</div>" &
+			            "<div style='font-size:12.5px;color:#1E293B;margin-top:2px;line-height:1.35;'>" & GeoText & "</div>" &
 			        "</div>" &
 			    "</div>"
 			)

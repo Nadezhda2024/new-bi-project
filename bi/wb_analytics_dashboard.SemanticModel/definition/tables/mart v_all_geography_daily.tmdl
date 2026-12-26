@@ -1,0 +1,91 @@
+table 'mart v_all_geography_daily'
+	lineageTag: 5b17ab14-73cc-419c-8d46-81087897c7dc
+
+	column marketplace
+		dataType: string
+		lineageTag: afe368db-530b-4d59-adeb-18e757e693b5
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fe3c7b68-bc94-4c7a-8330-4b345dc5ce9d
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column item_key
+		dataType: string
+		lineageTag: 4bc925ba-bf08-41ca-ae76-c2e4ee0d9232
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column macro_region
+		dataType: string
+		lineageTag: ca56aa86-3e21-461b-b532-7ac37c808376
+		summarizeBy: none
+		sourceColumn: macro_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_name
+		dataType: string
+		lineageTag: aa51aecf-a66f-4870-b3b3-3390f9104652
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_from
+		dataType: string
+		lineageTag: 2ad8a1f2-0595-43f3-bea2-70dd826e2590
+		summarizeBy: none
+		sourceColumn: warehouse_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 57551ea2-535f-43bd-8ae0-befa17230f61
+		summarizeBy: sum
+		sourceColumn: ordered_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled_units
+		dataType: int64
+		formatString: 0
+		lineageTag: b603e109-b5ef-4790-a9ac-588244a52ac2
+		summarizeBy: sum
+		sourceColumn: cancelled_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_sum
+		dataType: double
+		lineageTag: b02e052e-7308-4c5b-9289-bc92019a451b
+		summarizeBy: sum
+		sourceColumn: ordered_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart v_all_geography_daily' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "v_all_geography_daily"]}[Data]
+				in
+				  #"Переходы 1"
+

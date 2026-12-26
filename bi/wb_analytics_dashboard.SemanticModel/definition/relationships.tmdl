@@ -214,3 +214,15 @@ relationship f1b254f0-b196-2fab-9aba-6d4d6c376928
 	fromColumn: 'mart v_all_feedbacks_daily'.marketplace
 	toColumn: 'mart dim_marketplace'.marketplace
 
+relationship 8adf455c-25c4-a457-23e4-10661d77f0d0
+	fromColumn: 'mart v_all_geography_daily'.order_date
+	toColumn: 'mart dim_date'.date_id
+
+relationship 509a21be-5a47-1229-5954-bb0d5c8da28b
+	fromColumn: 'mart v_all_geography_daily'.item_key
+	toColumn: 'mart dim_items'.item_key
+
+relationship ff4d23da-2265-d737-14bc-90e8def27653
+	fromColumn: 'mart v_all_geography_daily'.marketplace
+	toColumn: 'mart dim_marketplace'.marketplace
+
