@@ -73,7 +73,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Держатель для шуруповерта и дрели подвес на стену 1 шт'"
+                                "Value": "'Держатель подвес настенный для шуруповерта и дрели черный 1 шт'"
                               }
                             }
                           ]
@@ -117,7 +117,7 @@
                         },
                         "Right": {
                           "Literal": {
-                            "Value": "'держатель'"
+                            "Value": "'держа'"
                           }
                         }
                       }
@@ -373,20 +373,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "cd867c0c7cb76c34291d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_items"
-              }
-            },
-            "Property": "product_name"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

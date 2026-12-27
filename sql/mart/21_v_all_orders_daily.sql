@@ -3,14 +3,15 @@ SELECT
     'WB'::TEXT AS marketplace,
     order_date,
     model AS delivery_schema,
-    barcode AS item_key,
+    COALESCE(sku.nm_id::TEXT, orders.barcode) AS item_key,
     orders_qty AS ordered_units,
     orders_sum AS ordered_sum,
     0::BIGINT AS delivered_units,
     0::NUMERIC(16, 2) AS delivered_sum,
     cancels_qty AS cancelled_units,
     0::NUMERIC(16, 2) AS cancelled_sum
-FROM mart.fct_orders_daily_sku
+FROM mart.fct_orders_daily_sku AS orders
+LEFT JOIN mart.dim_sku AS sku ON sku.barcode = orders.barcode
 
 UNION ALL
 

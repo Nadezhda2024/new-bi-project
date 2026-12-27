@@ -84,23 +84,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "53a7f6a37e3da71e5958",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Плитки товаров (HTML)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

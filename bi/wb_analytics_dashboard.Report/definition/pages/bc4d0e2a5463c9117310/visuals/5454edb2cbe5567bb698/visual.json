@@ -446,51 +446,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2fc4336549ec9dd23b4d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_times"
-              }
-            },
-            "Property": "Час"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c0ab29fc044941083d64",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_date"
-              }
-            },
-            "Property": "day_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "36f9dd7026e38579309a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Заказано (по часам)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

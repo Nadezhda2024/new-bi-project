@@ -44,7 +44,7 @@
               },
               "queryRef": "mart dim_items.product_name",
               "nativeQueryRef": "product_name",
-              "active": true
+              "active": false
             },
             {
               "field": {
@@ -208,102 +208,7 @@
             "isPinned": true
           }
         ],
-        "root": {
-          "children": [
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Биты для шуруповерта'"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'Насадка держатель для бит ph2 на дрель шуруповерт'"
-                      }
-                    }
-                  ],
-                  "isToggled": true
-                }
-              ]
-            },
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Держатели в авто'"
-                  }
-                }
-              ],
-              "isToggled": true
-            },
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Кронштейны настенные'"
-                  }
-                }
-              ],
-              "isToggled": true
-            },
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Насадки для пылесосов'"
-                  }
-                }
-              ],
-              "children": [
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'Держатель крепление для насадок на корпус пылесоса Karcher WD2 WD3 WD4 Керхер ВД 40 мм'"
-                      }
-                    }
-                  ],
-                  "isToggled": true
-                },
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'Держатель для насадок пылесоса Karcher WD2 WD3 WD4 на корпус'"
-                      }
-                    }
-                  ],
-                  "isToggled": true
-                },
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'Держатель провода и кабеля на корпус пылесоса Karcher WD1 WD2 WD3 2 шт'"
-                      }
-                    }
-                  ],
-                  "isToggled": true
-                },
-                {
-                  "identityValues": [
-                    {
-                      "Literal": {
-                        "Value": "'Держатель провода кабеля для пылесоса Karcher WD2 WD3'"
-                      }
-                    }
-                  ],
-                  "isToggled": true
-                }
-              ]
-            }
-          ]
-        }
+        "root": {}
       }
     ],
     "objects": {
@@ -334,6 +239,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Left'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }
@@ -369,124 +281,62 @@
             "metadata": "_Меры.Ответы % / Видео Ozon"
           }
         }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cf7c4a5a55cedc3b6821",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_items"
-              }
-            },
-            "Property": "category_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "409119bfb373d7e84333",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_items"
-              }
-            },
-            "Property": "product_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "df7f78c83c206ca1d8ee",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_items"
-              }
-            },
-            "Property": "item_key"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ef3b02ea40a148a94608",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Отзывы / Заказы Ozon"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "55fd00794c2090bdc482",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Рейтинг ★ / Контент-балл"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ab87cb29b98509859c88",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Без ответа / Rich-контент"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "4ce54318d9d02ec8e077",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Негатив 1–3★ / Фото шт"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "7527e1b65b055bc66016",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Ответы % / Видео Ozon"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

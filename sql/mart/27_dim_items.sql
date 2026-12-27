@@ -6,7 +6,8 @@ CREATE TABLE IF NOT EXISTS mart.dim_items (
     product_name TEXT,
     category_name TEXT,
     photo_url TEXT,
-    current_cost_price NUMERIC
+    current_cost_price NUMERIC,
+    is_active BOOLEAN
 );
 
 ALTER TABLE mart.dim_items
@@ -31,6 +32,9 @@ ALTER TABLE mart.dim_items
     ADD COLUMN IF NOT EXISTS description_length INTEGER,
     ADD COLUMN IF NOT EXISTS improve_tips TEXT,
     ADD COLUMN IF NOT EXISTS is_content_ready BOOLEAN;
+
+ALTER TABLE mart.dim_items
+    ADD COLUMN IF NOT EXISTS is_active BOOLEAN;
 
 TRUNCATE TABLE mart.dim_items;
 
@@ -260,7 +264,8 @@ INSERT INTO mart.dim_items (
     title_length,
     description_length,
     improve_tips,
-    is_content_ready
+    is_content_ready,
+    is_active
 )
 SELECT
     attributes.item_key,
@@ -309,7 +314,13 @@ SELECT
     ozon_cards.title_length,
     ozon_cards.description_length,
     ozon_cards.improve_tips,
-    ozon_cards.is_content_ready
+    ozon_cards.is_content_ready,
+    CASE
+        WHEN attributes.item_key IN ('0', 'UNKNOWN') THEN FALSE
+        WHEN attributes.marketplace = 'Ozon' THEN COALESCE(NOT COALESCE(ozon_cards.is_archived, FALSE), FALSE)
+        WHEN attributes.marketplace = 'WB' THEN COALESCE(wb_cards.is_active_card, FALSE)
+        ELSE FALSE
+    END AS is_active
 FROM resolved_attributes AS attributes
 LEFT JOIN LATERAL (
     SELECT cards.name AS product_name

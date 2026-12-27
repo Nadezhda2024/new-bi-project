@@ -3,7 +3,7 @@ WITH wb AS (
     SELECT
         'WB'::TEXT AS marketplace,
         pnl.sale_date,
-        pnl.barcode AS item_key,
+        COALESCE(sku.nm_id::TEXT, pnl.barcode) AS item_key,
         pnl.barcode,
         COALESCE(sku.nm_id::TEXT, cards.vendor_code) AS offer_id,
         cards.title AS product_name,
