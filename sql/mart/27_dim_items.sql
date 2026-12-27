@@ -274,11 +274,14 @@ SELECT
     attributes.barcode,
     COALESCE(ozon_name.product_name, attributes.product_name) AS product_name,
     COALESCE(
+        CASE
+            WHEN attributes.item_key = '0' AND attributes.marketplace = 'Ozon'
+                THEN 'Реклама Ozon (до подключения API)'
+        END,
         attributes.category_name,
         sheet_cat.subject_name,
         wb_match.subject_name,
         CASE
-            WHEN attributes.item_key = '0' AND attributes.marketplace = 'Ozon' THEN 'Реклама и продвижение Ozon'
             WHEN attributes.item_key = 'UNKNOWN' THEN 'Архивные операции WB'
             WHEN attributes.product_name ILIKE '%уменьшитель%кольц%' THEN 'Аксессуары для бижутерии'
             WHEN attributes.product_name ILIKE '%точилк%' THEN 'Точилки для ножей'

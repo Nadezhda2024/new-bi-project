@@ -343,6 +343,118 @@
             }
           ]
         }
+      },
+      {
+        "name": "1f343b7a5de593294570",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mart dim_items"
+              }
+            },
+            "Property": "category_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fd05ae3702009d00c598",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mart dim_items"
+              }
+            },
+            "Property": "product_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "bc31f69074d7d3834ed8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mart dim_items"
+              }
+            },
+            "Property": "item_key"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "771a872c092c4927e98e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Меры"
+              }
+            },
+            "Property": "Клики (все)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9a71c28038089b9c821d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Меры"
+              }
+            },
+            "Property": "Рекламные заказы шт"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "794e64ffe0839204967b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Меры"
+              }
+            },
+            "Property": "CPO (цена заказа)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "90803d81c73b04a18ea0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Меры"
+              }
+            },
+            "Property": "Предельный CPO (Max CPO)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "64dba78da06101c00a45",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Меры"
+              }
+            },
+            "Property": "ДРР общий (TACoS) %"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

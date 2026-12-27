@@ -203,6 +203,15 @@ table 'mart dim_items'
 
 		annotation SummarizationSetBy = Automatic
 
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 77146c28-8c92-424d-94b5-b62ce6ee09fe
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'mart dim_items' = m
 		mode: import
 		source =

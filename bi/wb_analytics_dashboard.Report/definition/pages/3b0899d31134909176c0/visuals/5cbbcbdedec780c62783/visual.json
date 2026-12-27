@@ -73,7 +73,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Держатель подвес настенный для шуруповерта и дрели черный 1 шт'"
+                                "Value": "'Набор болтов нержавеющих 5х25 полная резьба 10 шт в упаковке А2 DIN 933'"
                               }
                             }
                           ]
@@ -318,7 +318,45 @@
             "Property": "item_key"
           }
         },
-        "type": "Categorical",
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "mart dim_items",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "m"
+                            }
+                          },
+                          "Property": "item_key"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "'0'"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
         "howCreated": "User",
         "objects": {
           "general": [

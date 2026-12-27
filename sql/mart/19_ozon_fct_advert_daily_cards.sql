@@ -42,6 +42,7 @@ accruals AS (
         0 AS ad_orders_sum
     FROM core.ozon_fct_financial_reports
     WHERE type_id = 41
+      AND accrual_date NOT IN (SELECT DISTINCT stat_date FROM stats)
     GROUP BY accrual_date
 ),
 sources AS (
