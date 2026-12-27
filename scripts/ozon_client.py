@@ -43,7 +43,14 @@ def _parse_date(value):
         return value.date()
     if isinstance(value, date):
         return value
-    return datetime.fromisoformat(str(value).replace("Z", "+00:00")).date()
+    text = str(value)
+    if (
+        len(text) >= 10
+        and text[2] == "."
+        and text[5] == "."
+    ):
+        return datetime.strptime(text[:10], "%d.%m.%Y").date()
+    return datetime.fromisoformat(text.replace("Z", "+00:00")).date()
 
 
 def _iso_datetime(day, end=False):
@@ -525,6 +532,7 @@ class OzonClient:
                 if state not in {
                     "CAMPAIGN_STATE_RUNNING",
                     "CAMPAIGN_STATE_PAUSED",
+                    "CAMPAIGN_STATE_INACTIVE",
                 }:
                     continue
                 try:
@@ -649,11 +657,36 @@ class OzonClient:
                 if isinstance(report, list):
                     rows.extend(report)
                 elif isinstance(report, dict):
-                    for key in ("rows", "data", "result", "report"):
-                        value = report.get(key)
-                        if isinstance(value, list):
-                            rows.extend(value)
-                            break
+                    top_level_keys = ("rows", "data", "result", "report")
+                    if not any(key in report for key in top_level_keys):
+                        for campaign_key, campaign_value in report.items():
+                            campaign_rows = None
+                            if isinstance(campaign_value, dict):
+                                nested_report = campaign_value.get("report")
+                                if isinstance(nested_report, dict):
+                                    campaign_rows = nested_report.get("rows")
+                                if campaign_rows is None:
+                                    campaign_rows = campaign_value.get("rows")
+                            elif isinstance(campaign_value, list):
+                                campaign_rows = campaign_value
+                            if isinstance(campaign_rows, list):
+                                for row in campaign_rows:
+                                    if isinstance(row, dict):
+                                        row["campaignId"] = (
+                                            row.get("campaignId") or campaign_key
+                                        )
+                                    rows.append(row)
+                    else:
+                        for key in top_level_keys:
+                            value = report.get(key)
+                            if isinstance(value, list):
+                                rows.extend(value)
+                                break
+                        nested_report = report.get("report")
+                        if isinstance(nested_report, dict):
+                            nested_rows = nested_report.get("rows")
+                            if isinstance(nested_rows, list):
+                                rows.extend(nested_rows)
                 if offset + 10 < len(selected):
                     time.sleep(5)
         return rows

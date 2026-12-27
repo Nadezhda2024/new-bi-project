@@ -278,6 +278,7 @@ SELECT
         sheet_cat.subject_name,
         wb_match.subject_name,
         CASE
+            WHEN attributes.item_key = '0' AND attributes.marketplace = 'Ozon' THEN 'Реклама и продвижение Ozon'
             WHEN attributes.item_key = 'UNKNOWN' THEN 'Архивные операции WB'
             WHEN attributes.product_name ILIKE '%уменьшитель%кольц%' THEN 'Аксессуары для бижутерии'
             WHEN attributes.product_name ILIKE '%точилк%' THEN 'Точилки для ножей'
@@ -317,7 +318,7 @@ SELECT
     ozon_cards.is_content_ready,
     CASE
         WHEN attributes.item_key IN ('0', 'UNKNOWN') THEN FALSE
-        WHEN attributes.marketplace = 'Ozon' THEN COALESCE(NOT COALESCE(ozon_cards.is_archived, FALSE), FALSE)
+        WHEN attributes.marketplace = 'Ozon' THEN COALESCE(NOT COALESCE(ozon_cards.is_archived, FALSE), FALSE) AND (costs.cost_price IS NOT NULL OR EXISTS (SELECT 1 FROM mart.v_all_stocks_daily s WHERE s.item_key = attributes.item_key AND s.is_latest_snapshot = TRUE AND (s.available_stock + s.in_way_to_client) > 0) OR EXISTS (SELECT 1 FROM mart.v_all_orders_daily o WHERE o.item_key = attributes.item_key AND o.order_date >= CURRENT_DATE - INTERVAL '90 days' AND o.ordered_units > 0))
         WHEN attributes.marketplace = 'WB' THEN COALESCE(wb_cards.is_active_card, FALSE)
         ELSE FALSE
     END AS is_active

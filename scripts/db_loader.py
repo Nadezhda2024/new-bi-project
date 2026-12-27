@@ -1171,19 +1171,39 @@ def _ozon_decimal(value):
         return None
     if isinstance(value, dict):
         value = value.get("amount")
-    return Decimal(str(value))
+    return Decimal(str(value).strip().replace(" ", "").replace(",", "."))
 
 
 def _ozon_date(value):
     if value is None or value == "":
         return None
-    return datetime.fromisoformat(str(value).replace("Z", "+00:00")).date()
+    text = str(value)
+    if (
+        len(text) == 10
+        and text[2] == "."
+        and text[5] == "."
+    ):
+        return datetime.strptime(text, "%d.%m.%Y").date()
+    return datetime.fromisoformat(text.replace("Z", "+00:00")).date()
 
 
 def _ozon_datetime(value):
     if value is None or value == "":
         return None
-    return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    text = str(value)
+    if (
+        len(text) == 10
+        and text[2] == "."
+        and text[5] == "."
+    ):
+        return datetime.strptime(text, "%d.%m.%Y")
+    if (
+        len(text) >= 19
+        and text[2] == "."
+        and text[5] == "."
+    ):
+        return datetime.strptime(text[:19], "%d.%m.%Y %H:%M:%S")
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
 def _ozon_amount(value):
@@ -1819,11 +1839,20 @@ def load_ozon_to_staging(date_from=None, date_to=None):
             advert_rows = []
             for item in data["advert_stats"]:
                 raw_payload = item
+                stat_date = _ozon_date(
+                    item.get("date") or item.get("stat_date")
+                )
+                campaign_id = _ozon_int(
+                    item.get("campaignId") or item.get("campaign_id")
+                )
+                sku = _ozon_int(item.get("sku") or item.get("id"))
+                if stat_date is None or campaign_id is None or sku is None:
+                    continue
                 advert_rows.append(
                     (
-                        _ozon_date(item.get("date")),
-                        _ozon_int(item.get("campaignId")),
-                        _ozon_int(item.get("sku")),
+                        stat_date,
+                        campaign_id,
+                        sku,
                         _ozon_int(item.get("views")),
                         _ozon_int(item.get("clicks")),
                         _ozon_decimal(item.get("ctr")),
