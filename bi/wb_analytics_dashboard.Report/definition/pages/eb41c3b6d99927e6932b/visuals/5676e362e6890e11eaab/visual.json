@@ -73,7 +73,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Кольцемер, пальцемер, прибор для измерения размера кольца'"
+                                "Value": "'Держатель для шуруповерта и дрели подвес на стену 1 шт'"
                               }
                             }
                           ]
@@ -89,6 +89,44 @@
                 "Literal": {
                   "Value": "true"
                 }
+              }
+            },
+            "selfFilter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "m",
+                    "Entity": "mart dim_items",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Contains": {
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "m"
+                              }
+                            },
+                            "Property": "product_name"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'держатель'"
+                          }
+                        }
+                      }
+                    },
+                    "Annotations": {
+                      "PowerBI.MParameterBehavior": 1
+                    }
+                  }
+                ]
               }
             }
           }

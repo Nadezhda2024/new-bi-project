@@ -245,11 +245,62 @@
               "identityValues": [
                 {
                   "Literal": {
-                    "Value": "'Держатели кухонные'"
+                    "Value": "'Кронштейны настенные'"
                   }
                 }
               ],
               "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Насадки для пылесосов'"
+                  }
+                }
+              ],
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Держатель крепление для насадок на корпус пылесоса Karcher WD2 WD3 WD4 Керхер ВД 40 мм'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                },
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Держатель для насадок пылесоса Karcher WD2 WD3 WD4 на корпус'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                },
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Держатель провода и кабеля на корпус пылесоса Karcher WD1 WD2 WD3 2 шт'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                },
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Держатель провода кабеля для пылесоса Karcher WD2 WD3'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
             }
           ]
         }

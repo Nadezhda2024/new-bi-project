@@ -80,6 +80,18 @@ unique_keys AS (
         item_key,
         marketplace
     FROM all_keys
+    WHERE NOT (
+        marketplace = 'WB'
+        AND item_key ~ '^[0-9]{13}$'
+        AND EXISTS (
+            SELECT 1
+            FROM mart.dim_sku AS s
+            JOIN mart.dim_cards AS c
+                ON c.nm_id = s.nm_id
+            WHERE s.barcode = all_keys.item_key
+              AND c.nm_id IS NOT NULL
+        )
+    )
     ORDER BY
         item_key,
         CASE marketplace WHEN 'WB' THEN 1 ELSE 2 END
@@ -160,7 +172,7 @@ fallback_attributes AS (
     UNION ALL
     SELECT * FROM ozon_attributes
 ),
-resolved_attributes AS (
+resolved_attribute_values AS (
     SELECT
         keys.item_key,
         keys.marketplace,
@@ -213,6 +225,17 @@ resolved_attributes AS (
           AND NULLIF(BTRIM(h.subject_name), '') IS NOT NULL
         LIMIT 1
     ) AS wb_hist ON TRUE
+),
+resolved_attributes AS (
+    SELECT
+        item_key,
+        marketplace,
+        offer_id,
+        barcode,
+        product_name,
+        category_name,
+        photo_url
+    FROM resolved_attribute_values AS values
 )
 INSERT INTO mart.dim_items (
     item_key,
@@ -244,7 +267,7 @@ SELECT
     attributes.marketplace,
     attributes.offer_id,
     attributes.barcode,
-    attributes.product_name,
+    COALESCE(ozon_name.product_name, attributes.product_name) AS product_name,
     COALESCE(
         attributes.category_name,
         sheet_cat.subject_name,
@@ -288,6 +311,31 @@ SELECT
     ozon_cards.improve_tips,
     ozon_cards.is_content_ready
 FROM resolved_attributes AS attributes
+LEFT JOIN LATERAL (
+    SELECT cards.name AS product_name
+    FROM mart.ozon_dim_cards AS cards
+    WHERE COALESCE(cards.is_archived, FALSE) = FALSE
+      AND NULLIF(BTRIM(cards.name), '') IS NOT NULL
+      AND (
+          (
+              attributes.offer_id IS NOT NULL
+              AND LOWER(BTRIM(cards.offer_id)) = LOWER(BTRIM(attributes.offer_id))
+          )
+          OR (
+              attributes.barcode IS NOT NULL
+              AND BTRIM(cards.barcode) = BTRIM(attributes.barcode)
+          )
+      )
+    ORDER BY
+        CASE
+            WHEN attributes.offer_id IS NOT NULL
+             AND LOWER(BTRIM(cards.offer_id)) = LOWER(BTRIM(attributes.offer_id))
+                THEN 0
+            ELSE 1
+        END,
+        cards.sku
+    LIMIT 1
+) AS ozon_name ON TRUE
 LEFT JOIN mart.ozon_dim_cards AS ozon_cards
     ON attributes.marketplace = 'Ozon'
    AND ozon_cards.sku::TEXT = attributes.item_key

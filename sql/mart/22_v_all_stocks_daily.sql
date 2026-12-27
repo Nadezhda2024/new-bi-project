@@ -4,7 +4,7 @@ SELECT
     'WB'::TEXT AS marketplace,
     stocks.snapshot_date,
     stocks.warehouse_id,
-    stocks.barcode AS item_key,
+    COALESCE(sku.nm_id::TEXT, stocks.barcode) AS item_key,
     stocks.quantity AS available_stock,
     stocks.in_way_to_client,
     stocks.in_way_from_client,
@@ -22,6 +22,8 @@ SELECT
 FROM mart.fct_stocks_daily_sku AS stocks
 LEFT JOIN mart.dim_warehouses AS warehouses
     ON warehouses.warehouse_id = stocks.warehouse_id
+LEFT JOIN mart.dim_sku AS sku
+    ON sku.barcode = stocks.barcode
 
 UNION ALL
 
