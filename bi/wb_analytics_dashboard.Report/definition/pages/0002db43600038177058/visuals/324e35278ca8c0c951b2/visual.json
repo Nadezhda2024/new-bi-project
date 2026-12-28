@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "mart v_all_advert_daily.promo_type",
-              "nativeQueryRef": "promo_type",
-              "active": true
+              "nativeQueryRef": "Рекламные кампании",
+              "active": true,
+              "displayName": "Рекламные кампании"
             },
             {
               "field": {
@@ -38,12 +39,12 @@
                       "Entity": "mart dim_items"
                     }
                   },
-                  "Property": "item_key"
+                  "Property": "barcode"
                 }
               },
-              "queryRef": "mart dim_items.item_key",
-              "nativeQueryRef": "item_key",
-              "active": true
+              "queryRef": "mart dim_items.barcode",
+              "nativeQueryRef": "barcode",
+              "active": false
             }
           ]
         },
@@ -61,8 +62,8 @@
                 }
               },
               "queryRef": "_Меры.Расход на рекламу (все)",
-              "nativeQueryRef": "Расход на рекламу ",
-              "displayName": "Расход на рекламу "
+              "nativeQueryRef": "Расход",
+              "displayName": "Расход"
             },
             {
               "field": {
@@ -91,7 +92,8 @@
                 }
               },
               "queryRef": "_Меры.Рекламные заказы шт",
-              "nativeQueryRef": "Рекламные заказы шт"
+              "nativeQueryRef": "Заказы, шт",
+              "displayName": "Заказы, шт"
             },
             {
               "field": {
@@ -105,7 +107,8 @@
                 }
               },
               "queryRef": "_Меры.CPO (цена заказа)",
-              "nativeQueryRef": "CPO (цена заказа)"
+              "nativeQueryRef": " CPO факт",
+              "displayName": " CPO факт"
             },
             {
               "field": {
@@ -119,7 +122,8 @@
                 }
               },
               "queryRef": "_Меры.Предельный CPO (Max CPO)",
-              "nativeQueryRef": "Предельный CPO (Max CPO)"
+              "nativeQueryRef": "CPO макс",
+              "displayName": "CPO макс"
             },
             {
               "field": {
@@ -133,10 +137,28 @@
                 }
               },
               "queryRef": "_Меры.ДРР общий (TACoS) %",
-              "nativeQueryRef": "ДРР общий (TACoS) %"
+              "nativeQueryRef": " ДРР, %",
+              "displayName": " ДРР, %"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Меры"
+                  }
+                },
+                "Property": "CPO (цена заказа)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "expansionStates": [
@@ -166,36 +188,13 @@
           },
           {
             "queryRefs": [
-              "mart dim_items.item_key"
+              "mart dim_items.barcode"
             ],
             "isCollapsed": true,
             "isPinned": true
           }
         ],
-        "root": {
-          "children": [
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Ozon: Звёздные товары (бустинг)'"
-                  }
-                }
-              ],
-              "isToggled": true
-            },
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Ozon: Оплата за клик (Трафареты / Поиск)'"
-                  }
-                }
-              ],
-              "isToggled": true
-            }
-          ]
-        }
+        "root": {}
       }
     ],
     "objects": {
@@ -247,7 +246,30 @@
                   "Value": "12D"
                 }
               }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "296.3333338506597D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "mart v_all_advert_daily.promo_type"
           }
         }
       ]

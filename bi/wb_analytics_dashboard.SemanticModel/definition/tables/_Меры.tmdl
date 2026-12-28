@@ -1235,54 +1235,55 @@ table _Меры
 			VAR DrrTotal = [ДРР общий (TACoS) %]
 			VAR MarginPct = [Маржинальность %]
 			
-			VAR Risk_Cpo = (AdOrders > 0 && MaxCpo > 0 && CpoFact > MaxCpo)
+			VAR HasMarginData = (NOT ISBLANK(MarginPct) && MarginPct > 0) || (NOT ISBLANK(MaxCpo) && MaxCpo > 0)
+			VAR IsNewTest = (Spend > 0 && NOT HasMarginData)
+			
+			VAR Risk_Cpo = (HasMarginData && AdOrders > 0 && MaxCpo > 0 && CpoFact > MaxCpo)
 			VAR Risk_Ctr = (Views >= 1000 && CtrVal < 0.01)
-			VAR Risk_Drr = (DrrTotal > MarginPct && MarginPct > 0)
+			VAR Risk_Drr = (HasMarginData && DrrTotal > MarginPct && MarginPct > 0)
 			
 			VAR MainTitle =
-			    IF(IsOzonOnly,
-			        "Ozon: Продвижение по модели «Оплата за заказ»",
-			        SWITCH(TRUE(),
-			            Risk_Cpo, "WB: Фактический CPO (" & FORMAT(CpoFact, "#,0 ₽") & ") выше предельного (" & FORMAT(MaxCpo, "#,0 ₽") & ")",
-			            Risk_Ctr, "WB: Низкий CTR авторекламы (" & FORMAT(CtrVal, "0.00%") & " < 1.0%)",
-			            Risk_Drr, "Реклама съедает маржу: общий ДРР " & FORMAT(DrrTotal, "0.0%") & " > маржинальности " & FORMAT(MarginPct, "0.0%"),
-			            "Реклама работает в пределах юнит-экономики"
-			        )
+			    SWITCH(TRUE(),
+			        IsNewTest, "Тестирование новинки (ожидаются первые выкупы)",
+			        IsOzonOnly && Views = 0, "Ozon: Продвижение по модели «Оплата за заказ»",
+			        Risk_Cpo, "Фактический CPO (" & FORMAT(CpoFact, "#,0 ₽") & ") выше предельного (" & FORMAT(MaxCpo, "#,0 ₽") & ")",
+			        Risk_Ctr, "Низкий CTR рекламы (" & FORMAT(CtrVal, "0.00%") & " < 1.0%)",
+			        Risk_Drr, "Реклама съедает маржу: общий ДРР " & FORMAT(DrrTotal, "0.0%") & " > маржинальности " & FORMAT(MarginPct, "0.0%"),
+			        "Реклама работает в пределах юнит-экономики"
 			    )
 			
 			VAR MainDesc =
-			    IF(IsOzonOnly,
-			        "На Ozon расход учтён из начислений («Оплата за заказ»). Показы и клики не передаются без кликовых кампаний — контролируйте общий ДРР (" & FORMAT(DrrTotal, "0.0%") & ") относительно маржи (" & FORMAT(MarginPct, "0.0%") & ").",
-			        SWITCH(TRUE(),
-			            Risk_Cpo, "Привлечение заказа обходится дороже чистой маржи с единицы товара. Снизьте ставку CPM в авторекламе или исключите нецелевые кластеры.",
-			            Risk_Ctr, "Карточка получает показы, но плохо цепляет в выдаче. Замените главное фото, проверьте цену с СПП и инфографику.",
-			            Risk_Drr, "Доля рекламных расходов превышает операционную маржу. Переведите бюджет только на карточки с положительной прибылью после рекламы.",
-			            "Цена заказа укладывается в запас маржи, а кликабельность соответствует норме. Можно удерживать ставки или аккуратно масштабировать бюджет."
-			        )
+			    SWITCH(TRUE(),
+			        IsNewTest, "По товару ещё нет подтверждённых выкупов (заказы в пути или идёт старт кампании), поэтому расчёт предельного CPO и маржи временно недоступен. Контролируйте CTR (" & FORMAT(CtrVal, "0.00%") & ") и конверсию в корзину.",
+			        IsOzonOnly && Views = 0, "На Ozon расход учтён из начислений («Оплата за заказ»). Показы и клики не передаются без кликовых кампаний — контролируйте общий ДРР (" & FORMAT(DrrTotal, "0.0%") & ") относительно маржи (" & FORMAT(MarginPct, "0.0%") & ").",
+			        Risk_Cpo, "Привлечение заказа обходится дороже чистой маржи с единицы товара. Снизьте ставку или исключите нецелевые поисковые запросы.",
+			        Risk_Ctr, "Карточка получает показы, но плохо цепляет в выдаче. Замените главное фото, проверьте цену с СПП и инфографику.",
+			        Risk_Drr, "Доля рекламных расходов превышает операционную маржу. Переведите бюджет только на карточки с положительной прибылью после рекламы.",
+			        "Цена заказа укладывается в запас маржи, а кликабельность соответствует норме. Можно удерживать ставки или аккуратно масштабировать бюджет."
 			    )
 			
-			VAR HasRisk = IF(IsOzonOnly, Risk_Drr, (Risk_Cpo || Risk_Ctr || Risk_Drr))
-			VAR BannerBg = IF(HasRisk, "#FEF2F2", "#F0F9FF")
-			VAR BannerBorder = IF(HasRisk, "#D96B52", "#4F81BD")
-			VAR TitleColor = IF(HasRisk, "#B91C1C", "#2C4D75")
+			VAR HasRisk = (Risk_Cpo || Risk_Ctr || Risk_Drr)
+			VAR BannerBg = IF(HasRisk, "#FEF2F2", IF(IsNewTest, "#F8FAFC", "#F0F9FF"))
+			VAR BannerBorder = IF(HasRisk, "#D96B52", IF(IsNewTest, "#64748B", "#4F81BD"))
+			VAR TitleColor = IF(HasRisk, "#B91C1C", IF(IsNewTest, "#334155", "#2C4D75"))
 			
 			RETURN
 			"<div style='font-family:Segoe UI,sans-serif;height:100%;box-sizing:border-box;overflow-y:auto;padding:4px 6px;display:flex;flex-direction:column;gap:8px;'>" &
 			    "<div style='background:" & BannerBg & ";border-left:5px solid " & BannerBorder & ";border-radius:8px;padding:8px 10px;'>" &
-			        "<div style='font-size:20px;font-weight:700;color:" & TitleColor & ";margin-bottom:4px;line-height:1.25;'>" & MainTitle & "</div>" &
-			        "<div style='font-size:18px;color:#1E293B;line-height:1.35;'>" & MainDesc & "</div>" &
+			        "<div style='font-size:18px;font-weight:700;color:" & TitleColor & ";margin-bottom:4px;line-height:1.25;'>" & MainTitle & "</div>" &
+			        "<div style='font-size:15px;color:#1E293B;line-height:1.35;'>" & MainDesc & "</div>" &
 			    "</div>" &
 			    "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;'>" &
 			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;'>" &
-			            "<div style='font-size:15px;font-weight:600;color:#475569;'>CPO факт / Max CPO</div>" &
-			            "<div style='font-size:22px;font-weight:700;color:" & IF(Risk_Cpo, "#D96B52", "#2C4D75") & ";margin-top:2px;'>" &
-			                IF(AdOrders > 0, FORMAT(CpoFact, "#,0 ₽") & " / " & FORMAT(MaxCpo, "#,0 ₽"), "— / " & FORMAT(MaxCpo, "#,0 ₽")) &
+			            "<div style='font-size:14px;font-weight:600;color:#475569;'>CPO факт / Max CPO</div>" &
+			            "<div style='font-size:20px;font-weight:700;color:" & IF(Risk_Cpo, "#D96B52", "#2C4D75") & ";margin-top:2px;'>" &
+			                IF(AdOrders > 0, FORMAT(CpoFact, "#,0 ₽"), "—") & " / " & IF(MaxCpo > 0, FORMAT(MaxCpo, "#,0 ₽"), "—") &
 			            "</div>" &
 			        "</div>" &
 			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;'>" &
-			            "<div style='font-size:15px;font-weight:600;color:#475569;'>Общий ДРР / Маржа %</div>" &
-			            "<div style='font-size:22px;font-weight:700;color:" & IF(Risk_Drr, "#D96B52", "#2C4D75") & ";margin-top:2px;'>" &
-			                FORMAT(DrrTotal, "0.0%") & " / " & FORMAT(MarginPct, "0.0%") &
+			            "<div style='font-size:14px;font-weight:600;color:#475569;'>Общий ДРР / Маржа %</div>" &
+			            "<div style='font-size:20px;font-weight:700;color:" & IF(Risk_Drr, "#D96B52", "#2C4D75") & ";margin-top:2px;'>" &
+			                FORMAT(DrrTotal, "0.0%") & " / " & IF(MarginPct > 0, FORMAT(MarginPct, "0.0%"), "—") &
 			            "</div>" &
 			        "</div>" &
 			    "</div>" &
@@ -2063,14 +2064,14 @@ table _Меры
 			VAR ImgHtml =
 			    IF(
 			        NOT ISBLANK(PhotoUrl) && LEN(PhotoUrl) > 5,
-			        "<img src='" & PhotoUrl & "' style='width:130px;height:130px;object-fit:contain;border-radius:14px;border:1px solid #E2E8F0;background:#FFF;display:block;margin:0 auto 6px auto;box-shadow:0 2px 6px rgba(0,0,0,0.04);'/>",
-			        "<div style='width:130px;height:130px;border-radius:14px;background:#F1F5F9;margin:0 auto 6px auto;'></div>"
+			        "<img src='" & PhotoUrl & "' style='width:120px;height:120px;object-fit:contain;border-radius:14px;border:1px solid #E2E8F0;background:#FFF;display:block;margin:0 auto 4px auto;box-shadow:0 2px 6px rgba(0,0,0,0.04);'/>",
+			        "<div style='width:120px;height:120px;border-radius:14px;background:#F1F5F9;margin:0 auto 4px auto;'></div>"
 			    )
 			
 			VAR OzRowHtml =
 			    IF(
 			        (SelMp = "Ozon" || SelMp = "Все") && NOT ISBLANK(OzRating),
-			        "<div style='background:#F0F9FF;border:1px solid #BAE6FD;border-radius:9px;padding:6px 11px;font-size:14px;color:#1E293B;display:flex;justify-content:space-between;'>" &
+			        "<div style='background:#F0F9FF;border:1px solid #BAE6FD;border-radius:9px;padding:5px 10px;font-size:13.5px;color:#1E293B;display:flex;justify-content:space-between;'>" &
 			            "<span>Контент Ozon: <b style='color:#2C4D75;'>" & FORMAT(OzRating, "0.0") & " / 100</b></span>" &
 			            "<span>Фото: <b>" & FORMAT(PhotosCnt, "0") & "</b> · Видео: <b>" & IF(HasVidCnt > 0, "Есть", "Нет") & "</b></span>" &
 			        "</div>",
@@ -2080,7 +2081,7 @@ table _Меры
 			VAR WbRowHtml =
 			    IF(
 			        (SelMp = "WB" || SelMp = "Все") && NOT ISBLANK(WbPhotosCnt),
-			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:9px;padding:6px 11px;font-size:14px;color:#1E293B;display:flex;justify-content:space-between;gap:6px;'>" &
+			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:9px;padding:5px 10px;font-size:13.5px;color:#1E293B;display:flex;justify-content:space-between;gap:6px;'>" &
 			            "<span>WB: <b style='color:#2C4D75;'>" & IF(WbRatingVal > 0, FORMAT(WbRatingVal, "0.00") & " / 10","—") & "</b></span>" &
 			            "<span>Локал.: <b style='color:" & IF(WbLocVal > 0 && WbLocVal < 0.70, "#B91C1C", "#2C4D75") & ";'>" & IF(WbLocVal > 0, FORMAT(WbLocVal, "0.0%"), "—") & "</b></span>" &
 			            "<span>Фото: <b>" & FORMAT(WbPhotosCnt, "0") & "</b> · Видео: <b>" & IF(WbHasVidCnt > 0, "Есть", "Нет") & "</b></span>" &
@@ -2091,10 +2092,10 @@ table _Меры
 			VAR ContentBadge =
 			    IF(
 			        OzRowHtml <> "" || WbRowHtml <> "",
-			        "<div style='display:flex;flex-direction:column;gap:5px;'>" & OzRowHtml & WbRowHtml & "</div>",
+			        "<div style='display:flex;flex-direction:column;gap:4px;'>" & OzRowHtml & WbRowHtml & "</div>",
 			        ""
 			    )
-			// Добавить в блок VAR перед RETURN:
+			
 			VAR TopOzonWh =
 			    CONCATENATEX(
 			        TOPN(
@@ -2102,6 +2103,25 @@ table _Меры
 			            FILTER(
 			                SUMMARIZE(
 			                    FILTER('mart v_all_stocks_daily', 'mart v_all_stocks_daily'[marketplace] = "Ozon" && 'mart v_all_stocks_daily'[is_latest_snapshot] = TRUE() && 'mart v_all_stocks_daily'[location_type] <> "Возвратный ПВЗ"),
+			                    'mart v_all_stocks_daily'[warehouse_name],
+			                    "Qty", SUM('mart v_all_stocks_daily'[available_stock]) + SUM('mart v_all_stocks_daily'[in_way_to_client])
+			                ),
+			                [Qty] > 0
+			            ),
+			            [Qty], DESC
+			        ),
+			        'mart v_all_stocks_daily'[warehouse_name] & " (" & FORMAT([Qty], "#,0") & ")",
+			        ", ",
+			        [Qty], DESC
+			    )
+			
+			VAR TopWbWh =
+			    CONCATENATEX(
+			        TOPN(
+			            2,
+			            FILTER(
+			                SUMMARIZE(
+			                    FILTER('mart v_all_stocks_daily', 'mart v_all_stocks_daily'[marketplace] = "WB" && 'mart v_all_stocks_daily'[is_latest_snapshot] = TRUE()),
 			                    'mart v_all_stocks_daily'[cluster_name],
 			                    "Qty", SUM('mart v_all_stocks_daily'[available_stock]) + SUM('mart v_all_stocks_daily'[in_way_to_client])
 			                ),
@@ -2114,10 +2134,29 @@ table _Меры
 			        [Qty], DESC
 			    )
 			
+			VAR TopOzonReg =
+			    CONCATENATEX(
+			        TOPN(
+			            2,
+			            FILTER(
+			                SUMMARIZE(
+			                    FILTER('mart v_all_geography_daily', 'mart v_all_geography_daily'[marketplace] = "Ozon" && 'mart v_all_geography_daily'[region_name] <> "Не указан"),
+			                    'mart v_all_geography_daily'[region_name],
+			                    "Ord", SUM('mart v_all_geography_daily'[ordered_units])
+			                ),
+			                [Ord] > 0
+			            ),
+			            [Ord], DESC
+			        ),
+			        'mart v_all_geography_daily'[region_name] & " (" & FORMAT([Ord], "#,0") & ")",
+			        ", ",
+			        [Ord], DESC
+			    )
+			
 			VAR TopWbReg =
 			    CONCATENATEX(
 			        TOPN(
-			            3,
+			            2,
 			            FILTER(
 			                SUMMARIZE(
 			                    FILTER('mart v_all_geography_daily', 'mart v_all_geography_daily'[marketplace] = "WB" && 'mart v_all_geography_daily'[region_name] <> "Не указан"),
@@ -2133,13 +2172,18 @@ table _Меры
 			        [Ord], DESC
 			    )
 			
+			VAR OzGeoLine =
+			    "Ozon склады: <b>" & IF(TopOzonWh <> "", TopOzonWh, "нет") & "</b> · Спрос: <b>" & IF(TopOzonReg <> "", TopOzonReg, "нет") & "</b>"
+			
+			VAR WbGeoLine =
+			    "WB склады: <b>" & IF(TopWbWh <> "", TopWbWh, "нет") & "</b> · Спрос: <b>" & IF(TopWbReg <> "", TopWbReg, "нет") & "</b>"
+			
 			VAR GeoText =
 			    SWITCH(
 			        SelMp,
-			        "Ozon", IF(TopOzonWh <> "", "Склады Ozon: <b>" & TopOzonWh & "</b>", "Склады Ozon: <b>нет активных остатков</b>"),
-			        "WB", IF(TopWbReg <> "", "Топ-спрос WB: <b>" & TopWbReg & "</b>", "Топ-спрос WB: <b>нет заказов за период</b>"),
-			        IF(TopOzonWh <> "", "Ozon: <b>" & TopOzonWh & "</b>", "Ozon: <b>нет остатков</b>") & "<br/>" &
-			        IF(TopWbReg <> "", "WB спрос: <b>" & TopWbReg & "</b>", "WB спрос: <b>нет заказов</b>")
+			        "Ozon", OzGeoLine,
+			        "WB", WbGeoLine,
+			        OzGeoLine & "<br/>" & WbGeoLine
 			    )
 			
 			RETURN
@@ -2150,44 +2194,44 @@ table _Меры
 			        "<div>" &
 			            ImgHtml &
 			            "<div style='text-align:center;'>" &
-			                "<div style='font-size:18px;font-weight:700;color:#1E293B;line-height:1.25;margin-bottom:3px;'>" & ProdName & "</div>" &
-			                "<div style='font-size:18px;color:#475569;'>Площадка: <b style='color:#2C4D75;'>" & MpName & "</b> · Артикул: <b>" & OfferId & "</b></div>" &
+			                "<div style='font-size:17px;font-weight:700;color:#1E293B;line-height:1.2;margin-bottom:2px;'>" & ProdName & "</div>" &
+			                "<div style='font-size:16px;color:#475569;'>Площадка: <b style='color:#2C4D75;'>" & MpName & "</b> · Артикул: <b>" & OfferId & "</b></div>" &
 			            "</div>" &
 			        "</div>" &
 			        ContentBadge &
-			        "<div style='display:grid;grid-template-columns:1fr 1fr;gap:6px;'>" &
-			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:6px 9px;'>" &
-			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Себестоимость</div>" &
-			                "<div style='font-size:17px;font-weight:700;color:#2C4D75;margin-top:1px;'>" & FORMAT(CostPrice, "#,0.00 ₽") & "</div>" &
+			        "<div style='display:grid;grid-template-columns:1fr 1fr;gap:5px;'>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:5px 8px;'>" &
+			                "<div style='font-size:12.5px;font-weight:600;color:#64748B;'>Себестоимость</div>" &
+			                "<div style='font-size:16px;font-weight:700;color:#2C4D75;margin-top:1px;'>" & FORMAT(CostPrice, "#,0.00 ₽") & "</div>" &
 			            "</div>" &
-			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:6px 9px;'>" &
-			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Чист. прибыль / шт</div>" &
-			                "<div style='font-size:17px;font-weight:700;color:" & IF(NetUnit > 0, "#166534", IF(NetUnit < 0, "#B91C1C", "#64748B")) & ";margin-top:1px;'>" & IF(NetUnit = 0, "—", FORMAT(NetUnit, "#,0.00 ₽")) & "</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:5px 8px;'>" &
+			                "<div style='font-size:12.5px;font-weight:600;color:#64748B;'>Чист. прибыль / шт</div>" &
+			                "<div style='font-size:16px;font-weight:700;color:" & IF(NetUnit > 0, "#166534", IF(NetUnit < 0, "#B91C1C", "#64748B")) & ";margin-top:1px;'>" & IF(NetUnit = 0, "—", FORMAT(NetUnit, "#,0.00 ₽")) & "</div>" &
 			            "</div>" &
-			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:6px 9px;'>" &
-			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Маржа на 1 шт (UE)</div>" &
-			                "<div style='font-size:17px;font-weight:700;color:#1E293B;margin-top:1px;'>" & IF(MarginUnit = 0, "—", FORMAT(MarginUnit, "#,0.00 ₽")) & "</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:5px 8px;'>" &
+			                "<div style='font-size:12.5px;font-weight:600;color:#64748B;'>Маржа на 1 шт (UE)</div>" &
+			                "<div style='font-size:16px;font-weight:700;color:#1E293B;margin-top:1px;'>" & IF(MarginUnit = 0, "—", FORMAT(MarginUnit, "#,0.00 ₽")) & "</div>" &
 			            "</div>" &
-			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:6px 9px;'>" &
-			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Остаток / В пути</div>" &
-			                "<div style='font-size:17px;font-weight:700;color:#1E293B;margin-top:1px;'>" & FORMAT(StockVal, "#,0") & " шт / " & FORMAT(InWayVal, "#,0") & " шт</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:5px 8px;'>" &
+			                "<div style='font-size:12.5px;font-weight:600;color:#64748B;'>Остаток / В пути</div>" &
+			                "<div style='font-size:16px;font-weight:700;color:#1E293B;margin-top:1px;'>" & FORMAT(StockVal, "#,0") & " шт / " & FORMAT(InWayVal, "#,0") & " шт</div>" &
 			            "</div>" &
-			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:6px 9px;'>" &
-			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Баркод (ШК)</div>" &
-			                "<div style='font-size:17px;font-weight:600;color:#334155;margin-top:1px;'>" & BarcodeVal & "</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:5px 8px;'>" &
+			                "<div style='font-size:12.5px;font-weight:600;color:#64748B;'>Баркод (ШК)</div>" &
+			                "<div style='font-size:16px;font-weight:600;color:#334155;margin-top:1px;'>" & BarcodeVal & "</div>" &
 			            "</div>" &
-			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:6px 9px;'>" &
-			                "<div style='font-size:13px;font-weight:600;color:#64748B;'>Артикул WB / SKU</div>" &
-			                "<div style='font-size:17px;font-weight:600;color:#334155;margin-top:1px;'>" & SelItem & "</div>" &
+			            "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:5px 8px;'>" &
+			                "<div style='font-size:12.5px;font-weight:600;color:#64748B;'>Артикул WB / SKU</div>" &
+			                "<div style='font-size:16px;font-weight:600;color:#334155;margin-top:1px;'>" & SelItem & "</div>" &
 			            "</div>" &
 			        "</div>" &
-			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:6px 9px;'>" &
-			            "<div style='font-size:13px;font-weight:600;color:#64748B;'>Категория</div>" &
-			            "<div style='font-size:17px;font-weight:600;color:#1E293B;margin-top:1px;'>" & CatName & "</div>" &
+			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:6px 10px;'>" &
+			            "<div style='font-size:15px;font-weight:600;color:#64748B;'>Категория</div>" &
+			            "<div style='font-size:18px;font-weight:600;color:#1E293B;margin-top:2px;'>" & CatName & "</div>" &
 			        "</div>" &
-			                "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:12px;padding:6px 9px;'>" &
-			            "<div style='font-size:14px;font-weight:600;color:#64748B;'>География (склады и спрос)</div>" &
-			            "<div style='font-size:14px;color:#1E293B;margin-top:1px;line-height:1.35;'>" & GeoText & "</div>" &
+			        "<div style='background:#F8FAFC;border:1px solid #CBD5E1;border-radius:11px;padding:6px 10px;'>" &
+			            "<div style='font-size:15px;font-weight:600;color:#64748B;'>География (склады и спрос)</div>" &
+			            "<div style='font-size:15.5px;color:#1E293B;margin-top:2px;line-height:1.35;'>" & GeoText & "</div>" &
 			        "</div>" &
 			    "</div>"
 			)
@@ -2295,15 +2339,15 @@ table _Меры
 			VAR Css =
 			"<style>" &
 			    "html,body{margin:0;padding:0;overflow:hidden;font-family:'Segoe UI',sans-serif;}" &
-			    ".sku-box{width:100%;height:172px;overflow-y:auto;overflow-x:hidden;background:#FFFFFF;border-radius:12px;border:1px solid #E2E8F0;box-sizing:border-box;padding:10px 14px;}" &
-			    ".sku-hdr{font-size:20px;font-weight:700;color:#1E293B;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}" &
-			    ".sku-tbl{width:100%;border-collapse:collapse;font-size:18px;color:#1E293B;}" &
-			    ".sku-tbl th{background:#F8FAFC;color:#64748B;font-weight:600;font-size:17px;padding:7px 10px;border-bottom:1px solid #E2E8F0;text-align:right;white-space:nowrap;}" &
+			    ".sku-box{width:100%;height:174px;overflow-y:auto;overflow-x:hidden;background:#FFFFFF;border-radius:12px;border:1px solid #E2E8F0;box-sizing:border-box;padding:8px 10px;}" &
+			    ".sku-hdr{font-size:17px;font-weight:700;color:#1E293B;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;}" &
+			    ".sku-tbl{width:100%;border-collapse:collapse;font-size:15px;color:#1E293B;}" &
+			    ".sku-tbl th{background:#F8FAFC;color:#64748B;font-weight:600;font-size:14px;padding:5px 6px;border-bottom:1px solid #E2E8F0;text-align:right;white-space:nowrap;}" &
 			    ".sku-tbl th:first-child,.sku-tbl td:first-child{text-align:left;}" &
 			    ".sku-tbl th:nth-child(2),.sku-tbl td:nth-child(2){text-align:left;}" &
-			    ".sku-tbl td{padding:8px 10px;border-bottom:1px solid #F1F5F9;text-align:right;white-space:nowrap;}" &
+			    ".sku-tbl td{padding:6px 6px;border-bottom:1px solid #F1F5F9;text-align:right;white-space:nowrap;}" &
 			    ".sku-tbl tr:last-child td{border-bottom:none;}" &
-			    ".st-pill{display:inline-block;padding:3px 9px;border-radius:6px;font-weight:700;font-size:18px;}" &
+			    ".st-pill{display:inline-block;padding:2px 7px;border-radius:6px;font-weight:700;font-size:14px;white-space:nowrap;}" &
 			"</style>"
 			
 			VAR RowsHtml =
@@ -2348,14 +2392,14 @@ table _Меры
 			    Css & "<div class='sku-box' style='display:flex;align-items:center;justify-content:center;color:#64748B;font-size:14px;'>Провалитесь в карточку товара с любого экрана (правый клик → Детализация), чтобы увидеть остатки по SKU.</div>",
 			    Css &
 			    "<div class='sku-box'>" &
-			        "<div class='sku-hdr'><span>Размеры, штрихкоды (SKU) и площадки</span><span style='font-size:11.5px;font-weight:400;color:#64748B;'>Статус запаса FBO</span></div>" &
+			        "<div class='sku-hdr'><span>Размеры, штрихкоды (SKU) и площадки</span><span style='font-size:12px;font-weight:400;color:#64748B;'>Статус запаса FBO</span></div>" &
 			        "<table class='sku-tbl'>" &
 			            "<thead><tr>" &
 			                "<th>Площадка / SKU</th>" &
-			                "<th>Штрихкод (ШК)</th>" &
+			                "<th>Штрихкод</th>" &
 			                "<th>Остаток FBO</th>" &
 			                "<th>В пути</th>" &
-			                "<th>Заказано</th>" &
+			                "<th>Заказы</th>" &
 			                "<th>Выкупы</th>" &
 			                "<th>Выручка</th>" &
 			            "</tr></thead>" &

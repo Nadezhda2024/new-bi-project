@@ -281,6 +281,22 @@
             }
           }
         }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "401.66666666666663D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "mart v_all_other_fees_daily.fee_category"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
