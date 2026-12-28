@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "4ada88a1a8065483526c",
   "position": {
-    "x": 9.6502112554384549,
-    "y": 0,
+    "x": 100,
+    "y": 272,
     "z": 0,
-    "height": 1080.8236606091068,
-    "width": 843.42846372532085,
+    "height": 716,
+    "width": 1170,
     "tabOrder": 0
   },
   "visual": {
@@ -20,44 +20,30 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "mart dim_marketplace"
+                      "Entity": "mart v_all_other_fees_daily"
                     }
                   },
-                  "Property": "marketplace"
+                  "Property": "fee_category"
                 }
               },
-              "queryRef": "mart dim_marketplace.marketplace",
-              "nativeQueryRef": "marketplace",
-              "active": true
+              "queryRef": "mart v_all_other_fees_daily.fee_category",
+              "nativeQueryRef": "Статья удержаний",
+              "active": true,
+              "displayName": "Статья удержаний"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "mart v_all_geography_daily"
+                      "Entity": "mart dim_items"
                     }
                   },
-                  "Property": "macro_region"
+                  "Property": "product_name"
                 }
               },
-              "queryRef": "mart v_all_geography_daily.macro_region",
-              "nativeQueryRef": "macro_region",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "mart v_all_geography_daily"
-                    }
-                  },
-                  "Property": "region_name"
-                }
-              },
-              "queryRef": "mart v_all_geography_daily.region_name",
-              "nativeQueryRef": "region_name",
+              "queryRef": "mart dim_items.product_name",
+              "nativeQueryRef": "product_name",
               "active": false
             }
           ]
@@ -66,22 +52,45 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "mart v_all_geography_daily"
-                        }
-                      },
-                      "Property": "ordered_units"
+                    "SourceRef": {
+                      "Entity": "_Меры"
                     }
                   },
-                  "Function": 0
+                  "Property": "Удержания (детализация) ₽"
                 }
               },
-              "queryRef": "Sum(mart v_all_geography_daily.ordered_units)",
-              "nativeQueryRef": "Сумма ordered_units"
+              "queryRef": "_Меры.Удержания (детализация) ₽",
+              "nativeQueryRef": "Удержания (детализация) ₽"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Доля удержания от выручки %"
+                }
+              },
+              "queryRef": "_Меры.Доля удержания от выручки %",
+              "nativeQueryRef": "Доля удержания от выручки %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Меры"
+                    }
+                  },
+                  "Property": "Удержания к пред. периоду %"
+                }
+              },
+              "queryRef": "_Меры.Удержания к пред. периоду %",
+              "nativeQueryRef": "Удержания к пред. периоду %"
             }
           ]
         }
@@ -95,25 +104,7 @@
         "levels": [
           {
             "queryRefs": [
-              "mart dim_marketplace.marketplace"
-            ],
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "mart dim_marketplace"
-                    }
-                  },
-                  "Property": "marketplace"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "mart v_all_geography_daily.macro_region"
+              "mart v_all_other_fees_daily.fee_category"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -121,10 +112,10 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "mart v_all_geography_daily"
+                      "Entity": "mart v_all_other_fees_daily"
                     }
                   },
-                  "Property": "macro_region"
+                  "Property": "fee_category"
                 }
               }
             ],
@@ -132,7 +123,7 @@
           },
           {
             "queryRefs": [
-              "mart v_all_geography_daily.region_name"
+              "mart dim_items.product_name"
             ],
             "isCollapsed": true,
             "isPinned": true
@@ -146,6 +137,170 @@
         {
           "properties": {
             "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Меры.Удержания (детализация) ₽"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Measure": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "_Меры"
+                                        }
+                                      },
+                                      "Property": "Доля удержания от выручки %"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "0.01D"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 4,
+                                  "Left": {
+                                    "Measure": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "_Меры"
+                                        }
+                                      },
+                                      "Property": "Доля удержания от выручки %"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "1D"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#D96B52'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Меры.Доля удержания от выручки %"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"

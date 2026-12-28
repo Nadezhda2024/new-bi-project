@@ -39,3 +39,8 @@ ON CONFLICT (advert_id) DO UPDATE SET
     status = EXCLUDED.status,
     payment_type = EXCLUDED.payment_type,
     bid_type = EXCLUDED.bid_type;
+
+INSERT INTO mart.dim_adverts (advert_id, advert_name, advert_type, status, payment_type, bid_type)
+VALUES (-1, 'WB: ВБ.Продвижение (финотчёт)', -1, 0, 'DEDUCTION', NULL)
+ON CONFLICT (advert_id) DO UPDATE SET
+    advert_name = EXCLUDED.advert_name;

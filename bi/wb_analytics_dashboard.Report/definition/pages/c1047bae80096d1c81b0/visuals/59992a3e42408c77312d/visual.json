@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "59992a3e42408c77312d",
   "position": {
-    "x": 846.66666666666674,
-    "y": 24.462601626902057,
+    "x": 830.672647013885,
+    "y": 96.602146460421963,
     "z": 1000,
     "height": 90,
     "width": 228.57142857142858,
@@ -13,6 +13,9 @@
     "visualType": "advancedSlicerVisual",
     "query": {
       "queryState": {
+        "Label": {
+          "projections": []
+        },
         "Values": {
           "projections": [
             {
@@ -32,6 +35,9 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
       }
     },
     "objects": {

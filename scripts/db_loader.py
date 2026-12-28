@@ -1396,6 +1396,22 @@ def _ozon_accrual_by_day_rows(accruals):
     return rows
 
 
+def get_ozon_token_ttl_days():
+    expires_at = os.getenv("OZON_API_KEY_EXPIRES_AT")
+    if not expires_at:
+        return "N/A"
+
+    try:
+        expires_date = datetime.strptime(expires_at, "%Y-%m-%d").date()
+    except ValueError:
+        return "N/A"
+
+    if expires_date.strftime("%Y-%m-%d") != expires_at:
+        return "N/A"
+
+    return (expires_date - datetime.now().date()).days
+
+
 def load_ozon_to_staging(date_from=None, date_to=None):
     """Загружает данные Ozon в staging с пакетным идемпотентным upsert."""
     import os
@@ -1890,7 +1906,10 @@ def load_ozon_to_staging(date_from=None, date_to=None):
                     counts["ozon_advert_stats"],
                 )
         conn.commit()
-        print(f"Ozon staging load завершён: {counts}")
+        print(
+            f"Ozon staging load завершён: {counts} "
+            f"| TTL токена Ozon: {get_ozon_token_ttl_days()} дн."
+        )
         return counts
     except Exception:
         if conn is not None:

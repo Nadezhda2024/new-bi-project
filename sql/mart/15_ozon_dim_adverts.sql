@@ -45,3 +45,16 @@ VALUES (
 )
 ON CONFLICT (campaign_id) DO UPDATE
 SET title = EXCLUDED.title;
+
+INSERT INTO mart.ozon_dim_adverts (
+    campaign_id, title, state, adv_object_type, payment_type,
+    from_date, to_date, daily_budget, budget
+)
+VALUES
+    (-74, 'Ozon: Звёздные товары (бустинг)', 'ACTIVE', 'STARS', 'OTHER', NULL, NULL, 0, 0),
+    (-54, 'Ozon: Продвижение товара (начисления)', 'ACTIVE', 'PROMOTION', 'OTHER', NULL, NULL, 0, 0),
+    (-3, 'Ozon: Продвижение бренда (начисления)', 'ACTIVE', 'BRAND', 'OTHER', NULL, NULL, 0, 0),
+    (-130, 'Ozon: Медийная реклама (начисления)', 'ACTIVE', 'DISPLAY', 'OTHER', NULL, NULL, 0, 0),
+    (-19, 'Ozon: Внешняя реклама и соцсети (начисления)', 'ACTIVE', 'EXTERNAL', 'OTHER', NULL, NULL, 0, 0)
+ON CONFLICT (campaign_id) DO UPDATE
+SET title = EXCLUDED.title;

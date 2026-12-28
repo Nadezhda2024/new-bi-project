@@ -14,7 +14,7 @@
               "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'фон.png'"
+                    "Value": "'юнит-экономика.png'"
                   }
                 }
               },
@@ -23,7 +23,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "___5800590786907461.png"
+                    "ItemName": "____-_________4335329685365772.png"
                   }
                 }
               },

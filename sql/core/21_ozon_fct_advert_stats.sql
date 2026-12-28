@@ -22,19 +22,14 @@ SELECT
     stat_date,
     campaign_id,
     sku,
-    views,
-    clicks,
+    COALESCE(views, 0) AS views,
+    COALESCE(clicks, 0) AS clicks,
     ctr,
     avg_bid,
-    money_spent,
-    orders,
-    orders_money
+    COALESCE(money_spent, 0) AS money_spent,
+    COALESCE(orders, 0) AS orders,
+    COALESCE(orders_money, 0) AS orders_money
 FROM staging.ozon_advert_stats
 WHERE stat_date IS NOT NULL
   AND campaign_id IS NOT NULL
-  AND sku IS NOT NULL
-  AND views IS NOT NULL
-  AND clicks IS NOT NULL
-  AND money_spent IS NOT NULL
-  AND orders IS NOT NULL
-  AND orders_money IS NOT NULL;
+  AND sku IS NOT NULL;

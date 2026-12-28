@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "10e144e2c9069132804b",
   "position": {
-    "x": 1579.3264872138234,
-    "y": 24.462601626902057,
+    "x": 1563.3324675610413,
+    "y": 96.602146460421963,
     "z": 0,
     "height": 90,
     "width": 290,
@@ -93,7 +93,7 @@
                             },
                             "Right": {
                               "Literal": {
-                                "Value": "datetime'2026-12-14T00:00:00'"
+                                "Value": "datetime'2026-12-20T00:00:00'"
                               }
                             }
                           }
@@ -113,7 +113,7 @@
                             },
                             "Right": {
                               "Literal": {
-                                "Value": "datetime'2026-12-28T00:00:00'"
+                                "Value": "datetime'2026-12-29T00:00:00'"
                               }
                             }
                           }
@@ -146,14 +146,14 @@
             "startDate": {
               "expr": {
                 "Literal": {
-                  "Value": "datetime'2026-12-14T00:00:00'"
+                  "Value": "datetime'2026-12-20T00:00:00'"
                 }
               }
             },
             "endDate": {
               "expr": {
                 "Literal": {
-                  "Value": "datetime'2026-12-27T00:00:00'"
+                  "Value": "datetime'2026-12-28T00:00:00'"
                 }
               }
             },

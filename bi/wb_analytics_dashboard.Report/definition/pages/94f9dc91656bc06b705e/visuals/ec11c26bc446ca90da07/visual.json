@@ -13,6 +13,9 @@
     "visualType": "advancedSlicerVisual",
     "query": {
       "queryState": {
+        "Label": {
+          "projections": []
+        },
         "Values": {
           "projections": [
             {
@@ -32,6 +35,9 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "isDefaultSort": true
       }
     },
     "objects": {

@@ -73,7 +73,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Набор болтов нержавеющих 5х25 полная резьба 10 шт в упаковке А2 DIN 933'"
+                                "Value": "'Крючок в багажник автомобиля, держатель 2 шт'"
                               }
                             }
                           ]
@@ -89,6 +89,44 @@
                 "Literal": {
                   "Value": "true"
                 }
+              }
+            },
+            "selfFilter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "m",
+                    "Entity": "mart dim_items",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Contains": {
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "m"
+                              }
+                            },
+                            "Property": "product_name"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'крючок'"
+                          }
+                        }
+                      }
+                    },
+                    "Annotations": {
+                      "PowerBI.MParameterBehavior": 1
+                    }
+                  }
+                ]
               }
             }
           }
@@ -373,20 +411,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "bc8172d4db4e9a238869",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_items"
-              }
-            },
-            "Property": "product_name"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

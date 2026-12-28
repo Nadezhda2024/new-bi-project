@@ -1,0 +1,57 @@
+table 'mart v_all_other_fees_daily'
+	lineageTag: 6dd5df97-ea4a-41d8-9ef4-93bc07dd5284
+
+	column marketplace
+		dataType: string
+		lineageTag: 685e7ade-b105-4982-b9fd-6fbaab40b907
+		summarizeBy: none
+		sourceColumn: marketplace
+
+		annotation SummarizationSetBy = Automatic
+
+	column fee_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 859c8427-55f5-4ef5-b016-a4baee3f3444
+		summarizeBy: none
+		sourceColumn: fee_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column item_key
+		dataType: string
+		lineageTag: 896a4671-bce9-475c-a460-09b4f8bbba21
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column fee_category
+		dataType: string
+		lineageTag: 2d4d147d-aade-418e-9de1-63241e73022b
+		summarizeBy: none
+		sourceColumn: fee_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column fee_amount_rub
+		dataType: double
+		lineageTag: f9f74f46-d35a-4c3c-b0f6-f0717b767291
+		summarizeBy: sum
+		sourceColumn: fee_amount_rub
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'mart v_all_other_fees_daily' = m
+		mode: import
+		source =
+				let
+				  Источник = PostgreSQL.Database("localhost:5432", "wb_analytics"),
+				  #"Переходы 1" = Источник{[Schema = "mart", Item = "v_all_other_fees_daily"]}[Data]
+				in
+				  #"Переходы 1"
+

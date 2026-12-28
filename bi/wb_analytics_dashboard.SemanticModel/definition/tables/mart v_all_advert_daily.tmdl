@@ -84,6 +84,22 @@ table 'mart v_all_advert_daily'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column campaign_name
+		dataType: string
+		lineageTag: 6cd7b67a-fb47-413f-9c8c-ed39d71175b5
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column promo_type
+		dataType: string
+		lineageTag: 72f934c0-defc-4b18-8066-a062aa9e65d9
+		summarizeBy: none
+		sourceColumn: promo_type
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'mart v_all_advert_daily' = m
 		mode: import
 		source =

@@ -31,7 +31,7 @@
           "expanded": {
             "expr": {
               "Literal": {
-                "Value": "true"
+                "Value": "false"
               }
             }
           }
@@ -89,8 +89,13 @@
           "type": "Image"
         },
         {
-          "name": "___5800590786907461.png",
-          "path": "___5800590786907461.png",
+          "name": "____-_________4335329685365772.png",
+          "path": "____-_________4335329685365772.png",
+          "type": "Image"
+        },
+        {
+          "name": "____-_________7841470698640857.png",
+          "path": "____-_________7841470698640857.png",
           "type": "Image"
         },
         {
@@ -107,6 +112,7 @@
     "defaultDrillFilterOtherVisuals": true,
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
     "useDefaultAggregateDisplayName": true
   },
   "linguisticSchemaSyncVersion": 2

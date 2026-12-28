@@ -132,3 +132,49 @@ FROM stats
 LEFT JOIN positions USING (date, advert_id, nm_id)
 LEFT JOIN buyout_rate USING (nm_id)
 LEFT JOIN card_profit USING (nm_id);
+
+INSERT INTO mart.fct_advert_daily_cards (
+    date, advert_id, nm_id, item_key, views, clicks, ctr, cpc, ad_spend, direct_atbs,
+    multicard_atbs, associated_atbs, direct_orders, multicard_orders, associated_orders,
+    total_attributed_orders, ad_orders_sum, direct_sum_price, multicard_sum_price,
+    associated_sum_price, pos_median, pos_noboost_median, pos_lift, drr_orders_percent,
+    drr_buyout_percent, attributed_roas, breakeven_roas, max_cpo_rub
+)
+SELECT
+    COALESCE(sale_date, order_date)::DATE AS date,
+    -1 AS advert_id,
+    0 AS nm_id,
+    'UNKNOWN' AS item_key,
+    0 AS views,
+    0 AS clicks,
+    NULL AS ctr,
+    NULL AS cpc,
+    SUM(deduction) AS ad_spend,
+    0 AS direct_atbs,
+    0 AS multicard_atbs,
+    0 AS associated_atbs,
+    0 AS direct_orders,
+    0 AS multicard_orders,
+    0 AS associated_orders,
+    0 AS total_attributed_orders,
+    0 AS ad_orders_sum,
+    0 AS direct_sum_price,
+    0 AS multicard_sum_price,
+    0 AS associated_sum_price,
+    NULL AS pos_median,
+    NULL AS pos_noboost_median,
+    NULL AS pos_lift,
+    NULL AS drr_orders_percent,
+    NULL AS drr_buyout_percent,
+    NULL AS attributed_roas,
+    NULL AS breakeven_roas,
+    NULL AS max_cpo_rub
+FROM core.fct_financial_reports
+WHERE bonus_type_name ILIKE '%WB Продвижение%'
+  AND COALESCE(sale_date, order_date)::DATE IS NOT NULL
+  AND NOT EXISTS (
+      SELECT 1
+      FROM mart.fct_advert_daily_cards AS existing
+      WHERE existing.date = COALESCE(sale_date, order_date)::DATE
+  )
+GROUP BY COALESCE(sale_date, order_date)::DATE;

@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 1071.9872743604776,
-        "y": 112.62905666257322
+        "x": 0,
+        "y": 0
       },
       "nodes": [
         {
@@ -270,8 +270,8 @@
         },
         {
           "location": {
-            "x": 2227.9609270867436,
-            "y": 1218.4796781012958
+            "x": 4630.1976430867353,
+            "y": 442.53596010129831
           },
           "nodeIndex": "mart v_all_orders_hourly",
           "nodeLineageTag": "80047249-6521-4d84-aa05-a41faf93aab1",
@@ -283,8 +283,8 @@
         },
         {
           "location": {
-            "x": 2587.82483306007,
-            "y": 1373.6518498472706
+            "x": 4306.2390030600636,
+            "y": 498.50071584727357
           },
           "nodeIndex": "mart v_all_funnel_daily",
           "nodeLineageTag": "225eb1f3-5079-4fa7-b698-6896b20cab26",
@@ -319,10 +319,23 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4013.288121086845,
+            "y": 463.41567117932595
+          },
+          "nodeIndex": "mart v_all_other_fees_daily",
+          "nodeLineageTag": "6dd5df97-ea4a-41d8-9ef4-93bc07dd5284",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Все таблицы",
-      "zoomValue": 39.77659101884997,
+      "zoomValue": 28.223696502688966,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

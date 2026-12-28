@@ -25433,9 +25433,829 @@ cultureInfo ru-RU
 			          }
 			        }
 			      ]
+			    },
+			    "entity__меры.удержания_детализация_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Удержания (детализация) ₽"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "удержания (детализация) ₽": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.доля_удержания_от_выручки_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Доля удержания от выручки %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "доля удержания от выручки %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "доля удержания от выручки percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "доля удержания от выручки pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.757
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.удержания_к_пред__периоду_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Удержания к пред. периоду %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "удержания к пред. периоду %": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__меры.записка_по_удержаниям_HTML": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Меры",
+			          "ConceptualProperty": "Записка по удержаниям (HTML)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "записка по удержаниям (HTML)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "записка по удержаниям": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "mart_dim_item.is_active": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart dim_items",
+			          "ConceptualProperty": "is_active"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "is active": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "is_active": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "active": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "dynamic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "functioning": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "effective": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "operating": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "working": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_other_fees_daily"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mart v_all_other_fees_daily": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily.marketplace": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_other_fees_daily",
+			          "ConceptualProperty": "marketplace"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "marketplace": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "bazaar": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "souk": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "market": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "square": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "fair": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "arena": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "sphere": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily.fee_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_other_fees_daily",
+			          "ConceptualProperty": "fee_date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fee date": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fee_date": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "fee moment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "fee period": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "mart_v_all_other_fees_daily.item_key": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_other_fees_daily",
+			          "ConceptualProperty": "item_key"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "item key": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "item_key": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "key": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "product key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "element key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "entry key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "article key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "object key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "piece key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "token key": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "main": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "basic": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "fundamental": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily.fee_category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_other_fees_daily",
+			          "ConceptualProperty": "fee_category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fee category": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fee_category": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "category": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "fee classification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "classification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "fee class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "fee group": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "fee type": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "fee grouping": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "fee kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "grouping": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "kind": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "Статья удержаний": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily.fee_amount_rub": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "mart v_all_other_fees_daily",
+			          "ConceptualProperty": "fee_amount_rub"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fee amount rub": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fee_amount_rub": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "rub": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "amount rub": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "mart_v_all_advert_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_advert_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_advert_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_advert_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_advert_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_advert_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_advert_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_advert_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_advert_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_advert_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_advert_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_advert_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_advert_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_advert_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_advert_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_advert_dailies"
+			        }
+			      ]
+			    },
+			    "mart_fct_stocks_daily_sku_has_mart_dim_warehouse": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_stocks_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_stocks_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_stocks_daily_sku"
+			          }
+			        },
+			        "mart_dim_warehouse": {
+			          "Target": {
+			            "Entity": "mart_dim_warehouse"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_warehouse"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_warehouses"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_warehouse"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_warehouses_have_mart_fct_stocks_daily_skus"
+			        }
+			      ]
+			    },
+			    "mart_fct_stocks_daily_sku_has_mart_dim_sku": {
+			      "Binding": {
+			        "ConceptualEntity": "mart fct_stocks_daily_sku"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_fct_stocks_daily_sku": {
+			          "Target": {
+			            "Entity": "mart_fct_stocks_daily_sku"
+			          }
+			        },
+			        "mart_dim_sku": {
+			          "Target": {
+			            "Entity": "mart_dim_sku"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_skus"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_sku"
+			            },
+			            "Object": {
+			              "Role": "mart_fct_stocks_daily_sku"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_skus_have_mart_fct_stocks_daily_skus"
+			        }
+			      ]
+			    },
 			    "mart_fct_stocks_daily_sku_has_mart_dim_date": {
 			      "Binding": {
 			        "ConceptualEntity": "mart fct_stocks_daily_sku"
@@ -26197,6 +27017,501 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_dim_cards_have_mart_dim_skus"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_fee_amount_rub": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "mart_v_all_other_fees_daily.fee_amount_rub": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily.fee_amount_rub"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_other_fees_daily.fee_amount_rub"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_fee_amount_rubs"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_fee_category": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "mart_v_all_other_fees_daily.fee_category": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily.fee_category"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_other_fees_daily.fee_category"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_fee_categories"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_fee_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "mart_v_all_other_fees_daily.fee_date": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily.fee_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_other_fees_daily.fee_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_fee_dates"
+			        }
+			      ]
+			    },
+			    "mart_dim_item_has_is_active": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_items"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        },
+			        "mart_dim_item.is_active": {
+			          "Target": {
+			            "Entity": "mart_dim_item.is_active"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item.is_active"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_is_actives"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_entity__меры_записка_по_удержаниям_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "entity__меры.записка_по_удержаниям_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.записка_по_удержаниям_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.записка_по_удержаниям_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_записка_по_удержаниям_HTML"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_entity__меры_записка_по_удержаниям_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "entity__меры.записка_по_удержаниям_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.записка_по_удержаниям_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.записка_по_удержаниям_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_записка_по_удержаниям_HTML"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_записка_по_удержаниям_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.записка_по_удержаниям_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.записка_по_удержаниям_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.записка_по_удержаниям_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_записка_по_удержаниям_HTML"
+			        }
+			      ]
+			    },
+			    "mart_dim_item_has_entity__меры_записка_по_удержаниям_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_items"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        },
+			        "entity__меры.записка_по_удержаниям_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.записка_по_удержаниям_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.записка_по_удержаниям_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_записка_по_удержаниям_HTML"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_entity__меры_удержания_к_пред__периоду_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "entity__меры.удержания_к_пред__периоду_": {
+			          "Target": {
+			            "Entity": "entity__меры.удержания_к_пред__периоду_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.удержания_к_пред__периоду_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_удержания_к_пред__периоду_"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_удержания_к_пред__периоду_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.удержания_к_пред__периоду_": {
+			          "Target": {
+			            "Entity": "entity__меры.удержания_к_пред__периоду_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.удержания_к_пред__периоду_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_удержания_к_пред__периоду_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_entity__меры_доля_удержания_от_выручки_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "entity__меры.доля_удержания_от_выручки_": {
+			          "Target": {
+			            "Entity": "entity__меры.доля_удержания_от_выручки_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.доля_удержания_от_выручки_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_доля_удержания_от_выручки_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_entity__меры_доля_удержания_от_выручки_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "entity__меры.доля_удержания_от_выручки_": {
+			          "Target": {
+			            "Entity": "entity__меры.доля_удержания_от_выручки_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.доля_удержания_от_выручки_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_доля_удержания_от_выручки_"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_доля_удержания_от_выручки_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.доля_удержания_от_выручки_": {
+			          "Target": {
+			            "Entity": "entity__меры.доля_удержания_от_выручки_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.доля_удержания_от_выручки_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_доля_удержания_от_выручки_"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_entity__меры_удержания_детализация_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "entity__меры.удержания_детализация_": {
+			          "Target": {
+			            "Entity": "entity__меры.удержания_детализация_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.удержания_детализация_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_удержания_детализация_"
+			        }
+			      ]
+			    },
+			    "mart_dim_marketplace_has_entity__меры_удержания_детализация_": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_marketplace"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          }
+			        },
+			        "entity__меры.удержания_детализация_": {
+			          "Target": {
+			            "Entity": "entity__меры.удержания_детализация_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.удержания_детализация_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_удержания_детализация_"
 			        }
 			      ]
 			    },
@@ -32750,6 +34065,39 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_v_all_stocks_dailies_have_плитки_товаров_HTML"
+			        }
+			      ]
+			    },
+			    "mart_v_all_sales_pnl_daily_has_entity__меры_плитки_товаров_HTML": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_sales_pnl_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_sales_pnl_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_sales_pnl_daily"
+			          }
+			        },
+			        "entity__меры.плитки_товаров_HTML": {
+			          "Target": {
+			            "Entity": "entity__меры.плитки_товаров_HTML"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_sales_pnl_daily"
+			            },
+			            "Object": {
+			              "Role": "entity__меры.плитки_товаров_HTML"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_sales_pnl_dailies_have_плитки_товаров_HTML"
 			        }
 			      ]
 			    },
@@ -42371,6 +43719,48 @@ cultureInfo ru-RU
 			        }
 			      ]
 			    },
+			    "mart_v_all_other_fees_daily_is_feed_on_fee_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "mart_v_all_other_fees_daily.fee_date": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily.fee_date"
+			          }
+			        }
+			      },
+			      "SemanticSlots": {
+			        "When": {
+			          "Role": "mart_v_all_other_fees_daily.fee_date"
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Verb": {
+			            "Verbs": [
+			              {
+			                "fee": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Object": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.9,
+			          "ID": "mart_v_all_other_fees_dailies_are_feed_on_fee_dates"
+			        }
+			      ]
+			    },
 			    "mart_v_all_geography_daily_is_ordered_on_order_date": {
 			      "Binding": {
 			        "ConceptualEntity": "mart v_all_geography_daily"
@@ -42707,6 +44097,56 @@ cultureInfo ru-RU
 			        }
 			      ]
 			    },
+			    "mart_dim_item_is_active": {
+			      "Binding": {
+			        "ConceptualEntity": "mart dim_items"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        },
+			        "mart_dim_item.is_active": {
+			          "Target": {
+			            "Entity": "mart_dim_item.is_active"
+			          }
+			        }
+			      },
+			      "Conditions": [
+			        {
+			          "Target": {
+			            "Role": "mart_dim_item.is_active"
+			          },
+			          "Operator": "Equals",
+			          "Value": {
+			            "Boolean": [
+			              true
+			            ]
+			          }
+			        }
+			      ],
+			      "Phrasings": [
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Adjectives": [
+			              {
+			                "active": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ]
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "some_mart_dim_items_are_active_mart_dim_items"
+			        }
+			      ]
+			    },
 			    "mart_dim_date_is_weekend": {
 			      "Binding": {
 			        "ConceptualEntity": "mart dim_date"
@@ -42754,197 +44194,6 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "some_mart_dim_dates_are_weekend_mart_dim_dates"
-			        }
-			      ]
-			    },
-			    "mart_fct_stocks_daily_sku_has_mart_dim_sku": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_stocks_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_stocks_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_stocks_daily_sku"
-			          }
-			        },
-			        "mart_dim_sku": {
-			          "Target": {
-			            "Entity": "mart_dim_sku"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_skus"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_skus_have_mart_fct_stocks_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_fct_stocks_daily_sku_has_mart_dim_warehouse": {
-			      "Binding": {
-			        "ConceptualEntity": "mart fct_stocks_daily_sku"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_fct_stocks_daily_sku": {
-			          "Target": {
-			            "Entity": "mart_fct_stocks_daily_sku"
-			          }
-			        },
-			        "mart_dim_warehouse": {
-			          "Target": {
-			            "Entity": "mart_dim_warehouse"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_warehouse"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_fct_stocks_daily_skus_have_mart_dim_warehouses"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_warehouse"
-			            },
-			            "Object": {
-			              "Role": "mart_fct_stocks_daily_sku"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_warehouses_have_mart_fct_stocks_daily_skus"
-			        }
-			      ]
-			    },
-			    "mart_v_all_advert_daily_has_mart_dim_date": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_advert_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_advert_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_advert_daily"
-			          }
-			        },
-			        "mart_dim_date": {
-			          "Target": {
-			            "Entity": "mart_dim_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_advert_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_advert_dailies_have_mart_dim_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_date"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_advert_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_dates_have_mart_v_all_advert_dailies"
-			        }
-			      ]
-			    },
-			    "mart_v_all_advert_daily_has_mart_dim_marketplace": {
-			      "Binding": {
-			        "ConceptualEntity": "mart v_all_advert_daily"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "mart_v_all_advert_daily": {
-			          "Target": {
-			            "Entity": "mart_v_all_advert_daily"
-			          }
-			        },
-			        "mart_dim_marketplace": {
-			          "Target": {
-			            "Entity": "mart_dim_marketplace"
-			          },
-			          "Nouns": [
-			            {
-			              "marketplace": {
-			                "State": "Generated"
-			              }
-			            }
-			          ]
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_v_all_advert_daily"
-			            },
-			            "Object": {
-			              "Role": "mart_dim_marketplace"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_v_all_advert_dailies_have_mart_dim_marketplaces"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "mart_dim_marketplace"
-			            },
-			            "Object": {
-			              "Role": "mart_v_all_advert_daily"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "mart_dim_marketplaces_have_mart_v_all_advert_dailies"
 			        }
 			      ]
 			    },
@@ -44168,6 +45417,151 @@ cultureInfo ru-RU
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "mart_dim_marketplaces_have_mart_v_all_geography_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_mart_dim_date": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "mart_dim_date": {
+			          "Target": {
+			            "Entity": "mart_dim_date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_mart_dim_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_date"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_dates_have_mart_v_all_other_fees_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_mart_dim_marketplace": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "mart_dim_marketplace": {
+			          "Target": {
+			            "Entity": "mart_dim_marketplace"
+			          },
+			          "Nouns": [
+			            {
+			              "marketplace": {
+			                "State": "Generated"
+			              }
+			            }
+			          ]
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_marketplace"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_mart_dim_marketplaces"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_marketplace"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_marketplaces_have_mart_v_all_other_fees_dailies"
+			        }
+			      ]
+			    },
+			    "mart_v_all_other_fees_daily_has_mart_dim_item": {
+			      "Binding": {
+			        "ConceptualEntity": "mart v_all_other_fees_daily"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "mart_v_all_other_fees_daily": {
+			          "Target": {
+			            "Entity": "mart_v_all_other_fees_daily"
+			          }
+			        },
+			        "mart_dim_item": {
+			          "Target": {
+			            "Entity": "mart_dim_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            },
+			            "Object": {
+			              "Role": "mart_dim_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_v_all_other_fees_dailies_have_mart_dim_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "mart_dim_item"
+			            },
+			            "Object": {
+			              "Role": "mart_v_all_other_fees_daily"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "mart_dim_items_have_mart_v_all_other_fees_dailies"
 			        }
 			      ]
 			    }

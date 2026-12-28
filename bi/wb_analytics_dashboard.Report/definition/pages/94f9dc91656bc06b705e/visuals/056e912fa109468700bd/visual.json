@@ -44,7 +44,7 @@
               },
               "queryRef": "mart dim_items.product_name",
               "nativeQueryRef": "product_name",
-              "active": false
+              "active": true
             },
             {
               "field": {
@@ -59,7 +59,7 @@
               },
               "queryRef": "mart dim_items.item_key",
               "nativeQueryRef": "item_key",
-              "active": false
+              "active": true
             }
           ]
         },
@@ -208,7 +208,42 @@
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Кронштейны настенные'"
+                  }
+                }
+              ],
+              "isToggled": true,
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Держатель подвес настенный для шуруповерта и дрели черный 1 шт'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Держатели в авто'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
       }
     ],
     "objects": {

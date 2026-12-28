@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "324e35278ca8c0c951b2",
   "position": {
-    "x": 73.333333333333329,
-    "y": 756.66666666666663,
+    "x": 73.333333333333343,
+    "y": 756.66666666666674,
     "z": 19000,
     "height": 266.66666666666669,
-    "width": 862.22222222222217,
+    "width": 863.33333333333337,
     "tabOrder": 19000
   },
   "visual": {
@@ -20,31 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "mart dim_items"
+                      "Entity": "mart v_all_advert_daily"
                     }
                   },
-                  "Property": "category_name"
+                  "Property": "promo_type"
                 }
               },
-              "queryRef": "mart dim_items.category_name",
-              "nativeQueryRef": "Категория / Товар",
-              "active": true,
-              "displayName": "Категория / Товар"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "mart dim_items"
-                    }
-                  },
-                  "Property": "product_name"
-                }
-              },
-              "queryRef": "mart dim_items.product_name",
-              "nativeQueryRef": "product_name",
-              "active": false
+              "queryRef": "mart v_all_advert_daily.promo_type",
+              "nativeQueryRef": "promo_type",
+              "active": true
             },
             {
               "field": {
@@ -59,7 +43,7 @@
               },
               "queryRef": "mart dim_items.item_key",
               "nativeQueryRef": "item_key",
-              "active": false
+              "active": true
             }
           ]
         },
@@ -163,7 +147,7 @@
         "levels": [
           {
             "queryRefs": [
-              "mart dim_items.category_name"
+              "mart v_all_advert_daily.promo_type"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -171,29 +155,10 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "mart dim_items"
+                      "Entity": "mart v_all_advert_daily"
                     }
                   },
-                  "Property": "category_name"
-                }
-              }
-            ],
-            "isPinned": true
-          },
-          {
-            "queryRefs": [
-              "mart dim_items.product_name"
-            ],
-            "isCollapsed": true,
-            "identityKeys": [
-              {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "mart dim_items"
-                    }
-                  },
-                  "Property": "product_name"
+                  "Property": "promo_type"
                 }
               }
             ],
@@ -207,7 +172,30 @@
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Ozon: Звёздные товары (бустинг)'"
+                  }
+                }
+              ],
+              "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Ozon: Оплата за клик (Трафареты / Поиск)'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
       }
     ],
     "objects": {
@@ -343,118 +331,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "1f343b7a5de593294570",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_items"
-              }
-            },
-            "Property": "category_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "fd05ae3702009d00c598",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_items"
-              }
-            },
-            "Property": "product_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "bc31f69074d7d3834ed8",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "mart dim_items"
-              }
-            },
-            "Property": "item_key"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "771a872c092c4927e98e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Клики (все)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9a71c28038089b9c821d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Рекламные заказы шт"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "794e64ffe0839204967b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "CPO (цена заказа)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "90803d81c73b04a18ea0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "Предельный CPO (Max CPO)"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "64dba78da06101c00a45",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Меры"
-              }
-            },
-            "Property": "ДРР общий (TACoS) %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

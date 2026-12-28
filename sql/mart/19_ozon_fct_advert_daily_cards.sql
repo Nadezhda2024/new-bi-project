@@ -44,6 +44,81 @@ accruals AS (
     WHERE type_id = 41
       AND accrual_date NOT IN (SELECT DISTINCT stat_date FROM stats)
     GROUP BY accrual_date
+
+    UNION ALL
+
+    SELECT
+        accrual_date AS stat_date,
+        -74 AS campaign_id,
+        0 AS sku,
+        0 AS views,
+        0 AS clicks,
+        ABS(SUM(total_amount)) AS ad_spend,
+        0 AS orders,
+        0 AS ad_orders_sum
+    FROM core.ozon_fct_financial_reports
+    WHERE type_id = 74
+    GROUP BY accrual_date
+
+    UNION ALL
+
+    SELECT
+        accrual_date AS stat_date,
+        -54 AS campaign_id,
+        0 AS sku,
+        0 AS views,
+        0 AS clicks,
+        ABS(SUM(total_amount)) AS ad_spend,
+        0 AS orders,
+        0 AS ad_orders_sum
+    FROM core.ozon_fct_financial_reports
+    WHERE type_id IN (54, 33)
+    GROUP BY accrual_date
+
+    UNION ALL
+
+    SELECT
+        accrual_date AS stat_date,
+        -3 AS campaign_id,
+        0 AS sku,
+        0 AS views,
+        0 AS clicks,
+        ABS(SUM(total_amount)) AS ad_spend,
+        0 AS orders,
+        0 AS ad_orders_sum
+    FROM core.ozon_fct_financial_reports
+    WHERE type_id IN (3, 4)
+    GROUP BY accrual_date
+
+    UNION ALL
+
+    SELECT
+        accrual_date AS stat_date,
+        -130 AS campaign_id,
+        0 AS sku,
+        0 AS views,
+        0 AS clicks,
+        ABS(SUM(total_amount)) AS ad_spend,
+        0 AS orders,
+        0 AS ad_orders_sum
+    FROM core.ozon_fct_financial_reports
+    WHERE type_id = 130
+    GROUP BY accrual_date
+
+    UNION ALL
+
+    SELECT
+        accrual_date AS stat_date,
+        -19 AS campaign_id,
+        0 AS sku,
+        0 AS views,
+        0 AS clicks,
+        ABS(SUM(total_amount)) AS ad_spend,
+        0 AS orders,
+        0 AS ad_orders_sum
+    FROM core.ozon_fct_financial_reports
+    WHERE type_id IN (19, 23, 87)
+    GROUP BY accrual_date
 ),
 sources AS (
     SELECT * FROM stats

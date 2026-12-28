@@ -226,3 +226,15 @@ relationship ff4d23da-2265-d737-14bc-90e8def27653
 	fromColumn: 'mart v_all_geography_daily'.marketplace
 	toColumn: 'mart dim_marketplace'.marketplace
 
+relationship 0f008140-7d42-944b-1e6e-8a43bae12e78
+	fromColumn: 'mart v_all_other_fees_daily'.fee_date
+	toColumn: 'mart dim_date'.date_id
+
+relationship edc83e63-0328-f85b-6846-4d0619f85c29
+	fromColumn: 'mart v_all_other_fees_daily'.marketplace
+	toColumn: 'mart dim_marketplace'.marketplace
+
+relationship 555c7f01-727d-5b20-d889-1472c9e95141
+	fromColumn: 'mart v_all_other_fees_daily'.item_key
+	toColumn: 'mart dim_items'.item_key
+
