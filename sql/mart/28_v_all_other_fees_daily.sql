@@ -51,7 +51,7 @@ ozon_fees AS (
     FROM staging.ozon_accrual_by_day AS a
     LEFT JOIN staging.ozon_accrual_types AS t
         ON t.type_id = a.type_id
-    WHERE a.type_id <> 41
+    WHERE a.type_id NOT IN (41, 74, 54, 33, 3, 4, 130, 19, 23, 87)
       AND NOT (
           COALESCE(t.description, '') ILIKE '%Комиссия за продажу%'
           OR COALESCE(t.name, '') ILIKE '%Комиссия за продажу%'

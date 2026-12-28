@@ -172,6 +172,19 @@
             "metadata": "_Меры.График отзывов: Столбцы"
           }
         }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {

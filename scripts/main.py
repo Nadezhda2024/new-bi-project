@@ -10,11 +10,15 @@ sys.path.insert(0, ROOT_DIR)
 
 from main import run_pipeline_optimized_test
 from scripts.db_init import init_db
-from scripts.db_loader import load_ozon_to_staging
+from scripts.db_loader import (
+    load_ozon_to_staging,
+    load_wb_actions_and_incomes_to_staging,
+)
 
 
 def run_wb_pipeline():
     run_pipeline_optimized_test()
+    load_wb_actions_and_incomes_to_staging()
     init_db(wb_only=True)
 
 

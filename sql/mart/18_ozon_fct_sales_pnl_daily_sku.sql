@@ -75,7 +75,7 @@ components AS (
         ) AS logistics_rub,
         -COALESCE(SUM(accrued_amount) FILTER (
             WHERE accrued_category IN ('ITEM', 'NON_ITEM', 'CONTAINER')
-              AND type_id IS DISTINCT FROM 41
+              AND type_id NOT IN (41, 74, 54, 33, 3, 4, 130, 19, 23, 87)
         ), 0) AS other_fees_rub,
         COALESCE(SUM(
             COALESCE(accrued_amount, total_amount, 0)

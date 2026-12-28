@@ -845,6 +845,9 @@ table _Меры
 			VAR CR_Buyout = [Воронка: Процент выкупа %]
 			VAR Loc_Pct = [Воронка: Индекс локализации %]
 			VAR Rating_Val = [Воронка: Рейтинг карточки]
+			VAR V_Buyout = [Воронка: Выкупы шт]
+			VAR Wb_InWay = IF(SelectedMp <> "Ozon", CALCULATE([В пути к клиенту (на дату)], 'mart dim_marketplace'[marketplace] = "WB"), 0)
+			VAR Wb_IsWaitingInTransit = (V_Buyout = 0 && Wb_InWay > 0)
 			
 			// Метрики Ozon
 			VAR Oz_Orders = IF(SelectedMp <> "WB", CALCULATE([Заказано шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
@@ -864,7 +867,7 @@ table _Меры
 			// Флаги рисков WB
 			VAR Risk_Cart = (CR_Cart < 0.08)
 			VAR Risk_Order = (CR_Order < 0.25)
-			VAR Risk_Buyout = (CR_Buyout < 0.70)
+			VAR Risk_Buyout = (CR_Buyout < 0.70 && NOT Wb_IsWaitingInTransit)
 			VAR Risk_Loc = (Loc_Pct > 0 && Loc_Pct < 0.70)
 			
 			VAR MainTitle =
@@ -900,9 +903,9 @@ table _Меры
 			VAR Bg_Order = IF(Risk_Order, "#FEF2F2", "#F8FAFC")
 			VAR St_Order = IF(Risk_Order, "Ниже нормы (< 25%)", "Норма (≥ 25%)")
 			
-			VAR C_Buy = IF(Risk_Buyout, "#D96B52", "#2C4D75")
-			VAR Bg_Buy = IF(Risk_Buyout, "#FEF2F2", "#F8FAFC")
-			VAR St_Buy = IF(Risk_Buyout, "Ниже нормы (< 70%)", "Норма (≥ 70%)")
+			VAR C_Buy = IF(Wb_IsWaitingInTransit, "#4F81BD", IF(Risk_Buyout, "#D96B52", "#2C4D75"))
+			VAR Bg_Buy = IF(Wb_IsWaitingInTransit, "#F0F9FF", IF(Risk_Buyout, "#FEF2F2", "#F8FAFC"))
+			VAR St_Buy = IF(Wb_IsWaitingInTransit, "Заказы в доставке", IF(Risk_Buyout, "Ниже нормы (< 70%)", "Норма (≥ 70%)"))
 			
 			VAR C_Loc = IF(Risk_Loc, "#D96B52", "#2C4D75")
 			VAR Bg_Loc = IF(Risk_Loc, "#FEF2F2", "#F8FAFC")
@@ -911,9 +914,9 @@ table _Меры
 			VAR OzonControlBar =
 			    IF(
 			        IsAll && Oz_Orders > 0,
-			        "<div style='margin-top:2px;padding:7px 12px;border-radius:8px;background:" & IF(Oz_Risk_Buyout, "#FEF2F2", "#F8FAFC") & ";border:1px solid " & IF(Oz_Risk_Buyout, "#FECACA", "#E2E8F0") & ";display:flex;justify-content:space-between;align-items:center;font-size:21px;'>" &
-			            "<span style='font-weight:700;color:" & IF(Oz_Risk_Buyout, "#B91C1C", "#2C4D75") & ";'>Контроль Ozon:</span>" &
-			            "<span style='color:#334155;'>Выкуп <b>" & FORMAT(Oz_BuyoutPct, "0.0%") & "</b> (" & IF(Oz_Risk_Buyout, "<span style='color:#D96B52;font-weight:700;'>Ниже нормы 70%</span>", "Норма ≥ 70%") & ")</span>" &
+			        "<div style='margin-top:2px;padding:7px 12px;border-radius:8px;background:" & IF(Oz_IsWaitingInTransit, "#F0F9FF", IF(Oz_Risk_Buyout, "#FEF2F2", "#F8FAFC")) & ";border:1px solid " & IF(Oz_IsWaitingInTransit, "#BFDBFE", IF(Oz_Risk_Buyout, "#FECACA", "#E2E8F0")) & ";display:flex;justify-content:space-between;align-items:center;font-size:21px;'>" &
+			            "<span style='font-weight:700;color:" & IF(Oz_IsWaitingInTransit, "#2C4D75", IF(Oz_Risk_Buyout, "#B91C1C", "#2C4D75")) & ";'>Контроль Ozon:</span>" &
+			            "<span style='color:#334155;'>Выкуп <b>" & FORMAT(Oz_BuyoutPct, "0.0%") & "</b> (" & IF(Oz_IsWaitingInTransit, "<span style='color:#4F81BD;font-weight:700;'>Заказы в доставке</span>", IF(Oz_Risk_Buyout, "<span style='color:#D96B52;font-weight:700;'>Ниже нормы 70%</span>", "Норма ≥ 70%")) & ")</span>" &
 			        "</div>",
 			        ""
 			    )
@@ -1044,14 +1047,14 @@ table _Меры
 			VAR Step1_Title =
 			    SWITCH(
 			        TRUE(),
-			        Loc_Pct > 0 && Loc_Pct < 0.70, "WB: Подсортировать региональные склады (локализация " & FORMAT(Loc_Pct, "0.0%") & ")",
+			        Loc_Pct > 0 && Loc_Pct < 0.70, "WB: Запланировать подсортировку под спрос ЦФО",
 			        CR_Buyout < 0.70, "WB: Снизить возвраты и поднять выкуп (" & FORMAT(CR_Buyout, "0.0%") & ")",
 			        "WB: Поддерживать индекс локализации (" & FORMAT(Loc_Pct, "0.0%") & ") и выкуп (" & FORMAT(CR_Buyout, "0.0%") & ")"
 			    )
 			VAR Step1_Desc =
 			    SWITCH(
 			        TRUE(),
-			        Loc_Pct > 0 && Loc_Pct < 0.70, "Отгрузить топ-артикулы на ключевые региональные склады (Казань, Краснодар, Екатеринбург), чтобы поднять локализацию выше 70%.",
+			        Loc_Pct > 0 && Loc_Pct < 0.70, "Запланировать подсортировку через СЦ Московского региона для пополнения остатков в ЦФО.",
 			        CR_Buyout < 0.70, "Проверить последние негативные отзывы, усилить защитную упаковку и уточнить габариты/совместимость в описании.",
 			        "Контролировать остатки на региональных складах, чтобы не допустить падения локализации ниже 70%."
 			    )
@@ -1736,7 +1739,7 @@ table _Меры
 			
 			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
 			RETURN
-			IF(SelectedMp = "Ozon", "Заказано (Ozon)", "Всего отзывов")
+			IF(SelectedMp = "Ozon", "Заказано (Ozon)", IF(SelectedMp = "Все", "Всего отзывов (WB)", "Всего отзывов"))
 			
 			```
 		displayFolder: 07. Отзывы и рейтинг
@@ -1758,7 +1761,7 @@ table _Меры
 			
 			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
 			RETURN
-			IF(SelectedMp = "Ozon", "Доля отмен % (Ozon)", "Средний рейтинг")
+			IF(SelectedMp = "Ozon", "Доля отмен % (Ozon)", IF(SelectedMp = "Все", "Средний рейтинг (WB)", "Средний рейтинг"))
 			
 			```
 		displayFolder: 07. Отзывы и рейтинг
@@ -2489,7 +2492,7 @@ table _Меры
 			
 			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
 			RETURN
-			IF(SelectedMp = "Ozon", "Контент-рейтинг (Ozon)", "Доля негатива (1–3★)")
+			IF(SelectedMp = "Ozon", "Контент-рейтинг (Ozon)", IF(SelectedMp = "Все", "Доля негатива 1–3★ (WB)", "Доля негатива (1–3★)"))
 			
 			```
 		displayFolder: 07. Отзывы и рейтинг
@@ -2510,7 +2513,7 @@ table _Меры
 			
 			VAR SelectedMp = SELECTEDVALUE('mart dim_marketplace'[marketplace], "Все")
 			RETURN
-			IF(SelectedMp = "Ozon", "Готовы к рекламе %", "Процент ответов")
+			IF(SelectedMp = "Ozon", "Готовы к рекламе %", IF(SelectedMp = "Все", "Процент ответов (WB)", "Процент ответов"))
 			
 			```
 		displayFolder: 07. Отзывы и рейтинг
@@ -2741,7 +2744,9 @@ table _Меры
 			    SWITCH(
 			        TRUE(),
 			        CONTAINSSTRING(LOWER(SelCat), "балл") || CONTAINSSTRING(LOWER(SelCat), "отзыв"),
-			            "Проверьте лимит начислений в кабинете «Баллы за отзывы»: оставляйте инструмент только на новинках до набора первых 10–15 отзывов, затем отключайте, чтобы не тратить маржу.",
+			            "Контролируйте лимит в кабинете «Отзывы за баллы» (ставка 250 б.): отключайте товар после первых 3–5 заказов/отзывов, чтобы не тратить маржу.",
+			        CONTAINSSTRING(LOWER(SelCat), "бонус"),
+			            "Бонусы продавца («Морковки»): проверьте в юнит-экономике, окупается ли дополнительный выкуп начисленными бонусами.",
 			        CONTAINSSTRING(LOWER(SelCat), "звёздн") || CONTAINSSTRING(LOWER(SelCat), "звездн"),
 			            "Расход на «Звёздные товары» привязан к выкупам. Проверьте в юнит-экономике, перекрывает ли дополнительный трафик этот процент удержания по каждому SKU.",
 			        CONTAINSSTRING(LOWER(SelCat), "штраф"),

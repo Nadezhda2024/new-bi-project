@@ -691,6 +691,44 @@ class OzonClient:
                     time.sleep(5)
         return rows
 
+    def fetch_actions(self):
+        response = self.safe_request(
+            "GET",
+            f"{SELLER_BASE_URL}/v1/actions",
+            headers={
+                "Client-Id": self.client_id,
+                "Api-Key": self.api_key,
+                "Content-Type": "application/json",
+            },
+        )
+        payload = response.json()
+        result = payload.get("result", payload)
+        if isinstance(result, dict):
+            result = result.get("actions", result.get("items", []))
+        return result if isinstance(result, list) else []
+
+    def fetch_action_products(self, action_id):
+        response = self.safe_request(
+            "POST",
+            f"{SELLER_BASE_URL}/v1/actions/products",
+            headers={
+                "Client-Id": self.client_id,
+                "Api-Key": self.api_key,
+                "Content-Type": "application/json",
+            },
+            json_data={"action_id": action_id},
+        )
+        payload = response.json()
+        result = payload.get("result", payload)
+        if isinstance(result, dict):
+            result = result.get("products", result.get("items", []))
+        products = result if isinstance(result, list) else []
+        return [
+            {**item, "action_id": action_id}
+            for item in products
+            if isinstance(item, dict)
+        ]
+
     def fetch_all(self, date_from=None, date_to=None):
         from_day, to_day = self.resolve_period(date_from, date_to)
         log.info("Выгрузка Ozon 1/12: products")
@@ -744,6 +782,14 @@ class OzonClient:
         else:
             advert_stats = []
 
+        log.info("Выгрузка Ozon 13/13: actions")
+        actions = self.fetch_actions()
+        action_products = []
+        for action in actions:
+            action_id = action.get("id") or action.get("action_id")
+            if action_id:
+                action_products.extend(self.fetch_action_products(action_id))
+
         return {
             "period": {
                 "date_from": from_day.isoformat(),
@@ -761,4 +807,6 @@ class OzonClient:
             "funnel": funnel,
             "campaigns": campaigns,
             "advert_stats": advert_stats,
+            "actions": actions,
+            "action_products": action_products,
         }

@@ -1,0 +1,9 @@
+Ozon:
+GET /v1/actions
+POST /v1/actions/products
+
+Wildberries:
+GET /api/v1/calendar/promotions?allPromo=false
+GET /api/v1/calendar/promotions/details?inAction=true
+GET /api/v1/calendar/promotions/nomenclatures
+GET /api/v1/supplier/incomes?dateFrom=<date>

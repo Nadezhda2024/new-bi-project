@@ -316,12 +316,121 @@ def fetch_analytics_seller_stocks_raw(all_nm_ids: list, all_chrt_ids: list) -> l
     if resp.status_code == 204 or not resp.text.strip():
         write_json_log("WARNING", "pipeline_stocks", "POST", url, status_code=resp.status_code, message="На складах продавца FBS нет доступных остатков. Возвращаем пустой список.")
         return []
-        
+
+
     try:
         return resp.json().get("data", {}).get("items", [])
     except Exception as e:
         write_json_log("ERROR", "pipeline_stocks", "POST", url, error=str(e), message="Ошибка декодирования JSON FBS-остатков")
         return []
+
+
+def fetch_wb_promotions() -> list:
+    if not inspect_wb_token(WB_TOKEN_CONTENT, "WB_TOKEN_CONTENT"):
+        raise RuntimeError("WB_TOKEN_CONTENT не найден или некорректен")
+    url = "https://dp-calendar-api.wildberries.ru/api/v1/calendar/promotions"
+    response = safe_request(
+        "GET",
+        url,
+        headers={"Authorization": WB_TOKEN_CONTENT},
+        params={"allPromo": "false"},
+        timeout=60,
+    )
+    if response.status_code != 200:
+        raise RuntimeError(
+            f"Ошибка загрузки WB promotions: HTTP {response.status_code}: "
+            f"{response.text}"
+        )
+    payload = response.json()
+    data = payload.get("data", payload)
+    if isinstance(data, dict):
+        data = data.get("promotions", data.get("items", []))
+    return data if isinstance(data, list) else []
+
+
+def fetch_wb_promotion_details() -> list:
+    if not inspect_wb_token(WB_TOKEN_CONTENT, "WB_TOKEN_CONTENT"):
+        raise RuntimeError("WB_TOKEN_CONTENT не найден или некорректен")
+    url = "https://dp-calendar-api.wildberries.ru/api/v1/calendar/promotions/details"
+    response = safe_request(
+        "GET",
+        url,
+        headers={"Authorization": WB_TOKEN_CONTENT},
+        params={"inAction": "true"},
+        timeout=60,
+    )
+    if response.status_code != 200:
+        raise RuntimeError(
+            f"Ошибка загрузки WB promotion details: HTTP "
+            f"{response.status_code}: {response.text}"
+        )
+    payload = response.json()
+    data = payload.get("data", payload)
+    if isinstance(data, dict):
+        data = data.get("promotions", data.get("items", []))
+    return data if isinstance(data, list) else []
+
+
+def fetch_wb_promotion_nomenclatures() -> list:
+    if not inspect_wb_token(WB_TOKEN_CONTENT, "WB_TOKEN_CONTENT"):
+        raise RuntimeError("WB_TOKEN_CONTENT не найден или некорректен")
+    url = (
+        "https://dp-calendar-api.wildberries.ru/api/v1/calendar/"
+        "promotions/nomenclatures"
+    )
+    response = safe_request(
+        "GET",
+        url,
+        headers={"Authorization": WB_TOKEN_CONTENT},
+        timeout=60,
+    )
+    if response.status_code != 200:
+        raise RuntimeError(
+            f"Ошибка загрузки WB promotion nomenclatures: HTTP "
+            f"{response.status_code}: {response.text}"
+        )
+    payload = response.json()
+    data = payload.get("data", payload)
+    if isinstance(data, dict):
+        data = data.get("nomenclatures", data.get("items", []))
+    return data if isinstance(data, list) else []
+
+
+def fetch_wb_actions() -> tuple[list, list, list]:
+    """Загружает акционные эндпоинты независимо друг от друга."""
+    fetchers = (
+        ("promotions", fetch_wb_promotions),
+        ("promotion details", fetch_wb_promotion_details),
+        ("promotion nomenclatures", fetch_wb_promotion_nomenclatures),
+    )
+    results = []
+    for endpoint_name, fetcher in fetchers:
+        try:
+            results.append(fetcher())
+        except Exception as exc:
+            log.exception("Ошибка загрузки WB %s: %s", endpoint_name, exc)
+            results.append([])
+    return tuple(results)
+
+
+def fetch_wb_incomes(date_from: str) -> list:
+    if not inspect_wb_token(WB_TOKEN_STAT, "WB_TOKEN_STATISTICS"):
+        raise RuntimeError("WB_TOKEN_STATISTICS не найден или некорректен")
+    url = "https://statistics-api.wildberries.ru/api/v1/supplier/incomes"
+    response = safe_request(
+        "GET",
+        url,
+        headers={"Authorization": WB_TOKEN_STAT},
+        params={"dateFrom": date_from},
+        timeout=120,
+    )
+    if response.status_code != 200:
+        raise RuntimeError(
+            f"Ошибка загрузки WB incomes: HTTP {response.status_code}: "
+            f"{response.text}"
+        )
+    payload = response.json()
+    return payload if isinstance(payload, list) else payload.get("data", [])
 
 
 def get_db_connection():

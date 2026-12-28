@@ -1899,6 +1899,59 @@ def load_ozon_to_staging(date_from=None, date_to=None):
                 ["stat_date", "campaign_id", "sku"],
                 advert_rows,
             )
+            action_rows = []
+            for item in data.get("actions", []):
+                action_id = item.get("id") or item.get("action_id")
+                if action_id is None:
+                    continue
+                action_rows.append(
+                    (
+                        str(action_id),
+                        item.get("title") or item.get("name"),
+                        *_ozon_row(item),
+                    )
+                )
+            counts["ozon_actions"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_actions",
+                ["action_id", "action_title", "raw_payload", "_row_hash"],
+                ["action_id"],
+                action_rows,
+            )
+
+            action_product_rows = []
+            for item in data.get("action_products", []):
+                action_id = item.get("action_id")
+                sku = _ozon_int(item.get("id") or item.get("sku"))
+                if action_id is None or sku is None:
+                    continue
+                action_product_rows.append(
+                    (
+                        str(action_id),
+                        sku,
+                        _ozon_decimal(item.get("price")),
+                        _ozon_decimal(item.get("action_price")),
+                        _ozon_decimal(item.get("max_action_price")),
+                        _ozon_int(item.get("stock")),
+                        *_ozon_row(item),
+                    )
+                )
+            counts["ozon_action_products"] = _upsert_ozon_rows(
+                cursor,
+                "ozon_action_products",
+                [
+                    "action_id",
+                    "sku",
+                    "price",
+                    "action_price",
+                    "max_action_price",
+                    "stock",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["action_id", "sku"],
+                action_product_rows,
+            )
             if advert_stats_succeeded:
                 log.info(
                     "Выгрузка Ozon 10/10: advert_stats — успешно "
@@ -1919,3 +1972,266 @@ def load_ozon_to_staging(date_from=None, date_to=None):
         client.close()
         if conn is not None:
             conn.close()
+
+
+def load_ozon_actions_to_staging():
+    from scripts.ozon_client import OzonClient
+
+    client = OzonClient()
+    conn = None
+    try:
+        actions = client.fetch_actions()
+        action_products = []
+        for action in actions:
+            action_id = action.get("id") or action.get("action_id")
+            if action_id:
+                action_products.extend(client.fetch_action_products(action_id))
+
+        conn = get_db_connection()
+        with conn.cursor() as cursor:
+            action_rows = [
+                (
+                    str(item.get("id") or item.get("action_id")),
+                    item.get("title") or item.get("name"),
+                    *_ozon_row(item),
+                )
+                for item in actions
+                if item.get("id") or item.get("action_id")
+            ]
+            action_counts = _upsert_ozon_rows(
+                cursor,
+                "ozon_actions",
+                ["action_id", "action_title", "raw_payload", "_row_hash"],
+                ["action_id"],
+                action_rows,
+            )
+            product_rows = [
+                (
+                    str(item["action_id"]),
+                    _ozon_int(item.get("id") or item.get("sku")),
+                    _ozon_decimal(item.get("price")),
+                    _ozon_decimal(item.get("action_price")),
+                    _ozon_decimal(item.get("max_action_price")),
+                    _ozon_int(item.get("stock")),
+                    *_ozon_row(item),
+                )
+                for item in action_products
+                if item.get("action_id")
+                and (_ozon_int(item.get("id") or item.get("sku")) is not None)
+            ]
+            product_counts = _upsert_ozon_rows(
+                cursor,
+                "ozon_action_products",
+                [
+                    "action_id",
+                    "sku",
+                    "price",
+                    "action_price",
+                    "max_action_price",
+                    "stock",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["action_id", "sku"],
+                product_rows,
+            )
+        conn.commit()
+        return {
+            "ozon_actions": action_counts,
+            "ozon_action_products": product_counts,
+        }
+    except Exception:
+        if conn is not None:
+            conn.rollback()
+        raise
+    finally:
+        client.close()
+        if conn is not None:
+            conn.close()
+
+
+def _upsert_wb_rows(cursor, table_name, columns, conflict_columns, rows):
+    if not rows:
+        return 0
+    update_columns = [
+        column
+        for column in columns
+        if column not in conflict_columns
+        and column not in {"raw_payload", "_row_hash"}
+    ]
+    update_sql = ", ".join(
+        f"{column} = EXCLUDED.{column}" for column in update_columns
+    )
+    update_sql += ", _loaded_at = CURRENT_TIMESTAMP"
+    psycopg2.extras.execute_values(
+        cursor,
+        f"""
+        INSERT INTO staging.{table_name} ({", ".join(columns)})
+        VALUES %s
+        ON CONFLICT ({", ".join(conflict_columns)}) DO UPDATE SET
+            {update_sql}
+        WHERE EXCLUDED._row_hash IS DISTINCT FROM
+            staging.{table_name}._row_hash
+        """,
+        rows,
+        page_size=500,
+    )
+    return len(rows)
+
+
+def load_wb_actions_and_incomes_to_staging(date_from=None):
+    from scripts.wb_client import (
+        fetch_wb_actions,
+        fetch_wb_incomes,
+    )
+
+    if date_from is None:
+        date_from = os.getenv("WB_INCOMES_DATE_FROM")
+    if not date_from:
+        date_from = (datetime.now().date() - pd.Timedelta(days=30)).isoformat()
+
+    promotions, details, nomenclatures = fetch_wb_actions()
+    incomes = fetch_wb_incomes(date_from)
+
+    promotion_rows = []
+    for item in promotions:
+        promo_id = item.get("id") or item.get("promoId") or item.get("promo_id")
+        if promo_id is None:
+            continue
+        promotion_rows.append(
+            (
+                int(promo_id),
+                item.get("name") or item.get("promoName") or item.get("title"),
+                item.get("startDate") or item.get("start_date"),
+                item.get("endDate") or item.get("end_date"),
+                psycopg2.extras.Json(item),
+                generate_row_hash(item),
+            )
+        )
+
+    item_rows = []
+    for detail in details:
+        promo_id = (
+            detail.get("promoId")
+            or detail.get("promo_id")
+            or detail.get("id")
+        )
+        promo_name = detail.get("promoName") or detail.get("name")
+        nested = (
+            detail.get("nomenclatures")
+            or detail.get("items")
+            or detail.get("products")
+            or []
+        )
+        for nested_item in nested:
+            nm_id = nested_item.get("nmID") or nested_item.get("nm_id")
+            if promo_id is None or nm_id is None:
+                continue
+            item_rows.append(
+                (
+                    int(promo_id),
+                    int(nm_id),
+                    promo_name,
+                    bool(nested_item.get("inAction", True)),
+                    psycopg2.extras.Json(nested_item),
+                    generate_row_hash(nested_item),
+                )
+            )
+    for item in nomenclatures:
+        promo_id = item.get("promoId") or item.get("promo_id")
+        nm_id = item.get("nmID") or item.get("nm_id")
+        if promo_id is None or nm_id is None:
+            continue
+        item_rows.append(
+            (
+                int(promo_id),
+                int(nm_id),
+                item.get("promoName") or item.get("promo_name"),
+                bool(item.get("inAction", True)),
+                psycopg2.extras.Json(item),
+                generate_row_hash(item),
+            )
+        )
+
+    income_rows = []
+    for item in incomes:
+        income_id = item.get("incomeId") or item.get("income_id")
+        barcode = item.get("barcode")
+        nm_id = item.get("nmId") or item.get("nm_id")
+        if income_id is None or barcode is None or nm_id is None:
+            continue
+        income_rows.append(
+            (
+                int(income_id),
+                item.get("date") or item.get("income_date"),
+                item.get("lastChangeDate") or item.get("last_change_date"),
+                str(barcode),
+                int(nm_id),
+                item.get("quantity"),
+                item.get("warehouseName") or item.get("warehouse_name"),
+                item.get("status"),
+                psycopg2.extras.Json(item),
+                generate_row_hash(item),
+            )
+        )
+
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cursor:
+            promotion_count = _upsert_wb_rows(
+                cursor,
+                "wb_promotions",
+                [
+                    "promo_id",
+                    "promo_name",
+                    "start_date",
+                    "end_date",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["promo_id"],
+                promotion_rows,
+            )
+            item_count = _upsert_wb_rows(
+                cursor,
+                "wb_promotion_items",
+                [
+                    "promo_id",
+                    "nm_id",
+                    "promo_name",
+                    "in_action",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["promo_id", "nm_id"],
+                item_rows,
+            )
+            income_count = _upsert_wb_rows(
+                cursor,
+                "wb_incomes",
+                [
+                    "income_id",
+                    "income_date",
+                    "last_change_date",
+                    "barcode",
+                    "nm_id",
+                    "quantity",
+                    "warehouse_name",
+                    "status",
+                    "raw_payload",
+                    "_row_hash",
+                ],
+                ["income_id", "barcode", "nm_id"],
+                income_rows,
+            )
+        conn.commit()
+        return {
+            "wb_promotions": promotion_count,
+            "wb_promotion_items": item_count,
+            "wb_incomes": income_count,
+        }
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
