@@ -44,7 +44,7 @@
               },
               "queryRef": "mart dim_items.barcode",
               "nativeQueryRef": "barcode",
-              "active": false
+              "active": true
             }
           ]
         },
@@ -194,7 +194,20 @@
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Ozon: Оплата за клик (Трафареты / Поиск)'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
       }
     ],
     "objects": {

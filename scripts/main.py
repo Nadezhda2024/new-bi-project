@@ -1,4 +1,5 @@
 import argparse
+import logging
 import os
 import sys
 
@@ -17,8 +18,20 @@ from scripts.db_loader import (
 
 
 def run_wb_pipeline():
-    run_pipeline_optimized_test()
-    load_wb_actions_and_incomes_to_staging()
+    try:
+        run_pipeline_optimized_test()
+    except Exception as exc:
+        logging.warning("Ошибка загрузки основного пайплайна WB: %s", exc)
+
+    if os.getenv("WB_LOAD_ACTIONS_AND_INCOMES", "false").lower() == "true":
+        try:
+            load_wb_actions_and_incomes_to_staging()
+        except Exception as exc:
+            logging.warning(
+                "Пропущена загрузка WB actions/incomes из-за ошибки доступа: %s",
+                exc,
+            )
+
     init_db(wb_only=True)
 
 

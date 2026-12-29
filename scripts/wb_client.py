@@ -326,13 +326,13 @@ def fetch_analytics_seller_stocks_raw(all_nm_ids: list, all_chrt_ids: list) -> l
 
 
 def fetch_wb_promotions() -> list:
-    if not inspect_wb_token(WB_TOKEN_CONTENT, "WB_TOKEN_CONTENT"):
-        raise RuntimeError("WB_TOKEN_CONTENT не найден или некорректен")
+    if not inspect_wb_token(WB_TOKEN_STAT, "WB_TOKEN_STAT"):
+        raise RuntimeError("WB_TOKEN_STAT не найден или некорректен")
     url = "https://dp-calendar-api.wildberries.ru/api/v1/calendar/promotions"
     response = safe_request(
         "GET",
         url,
-        headers={"Authorization": WB_TOKEN_CONTENT},
+        headers={"Authorization": WB_TOKEN_STAT},
         params={"allPromo": "false"},
         timeout=60,
     )
@@ -349,13 +349,13 @@ def fetch_wb_promotions() -> list:
 
 
 def fetch_wb_promotion_details() -> list:
-    if not inspect_wb_token(WB_TOKEN_CONTENT, "WB_TOKEN_CONTENT"):
-        raise RuntimeError("WB_TOKEN_CONTENT не найден или некорректен")
+    if not inspect_wb_token(WB_TOKEN_STAT, "WB_TOKEN_STATISTICS"):
+        raise RuntimeError("WB_TOKEN_STATISTICS не найден или некорректен")
     url = "https://dp-calendar-api.wildberries.ru/api/v1/calendar/promotions/details"
     response = safe_request(
         "GET",
         url,
-        headers={"Authorization": WB_TOKEN_CONTENT},
+        headers={"Authorization": WB_TOKEN_STAT},
         params={"inAction": "true"},
         timeout=60,
     )
@@ -372,8 +372,8 @@ def fetch_wb_promotion_details() -> list:
 
 
 def fetch_wb_promotion_nomenclatures() -> list:
-    if not inspect_wb_token(WB_TOKEN_CONTENT, "WB_TOKEN_CONTENT"):
-        raise RuntimeError("WB_TOKEN_CONTENT не найден или некорректен")
+    if not inspect_wb_token(WB_TOKEN_STAT, "WB_TOKEN_STATISTICS"):
+        raise RuntimeError("WB_TOKEN_STATISTICS не найден или некорректен")
     url = (
         "https://dp-calendar-api.wildberries.ru/api/v1/calendar/"
         "promotions/nomenclatures"
@@ -381,7 +381,7 @@ def fetch_wb_promotion_nomenclatures() -> list:
     response = safe_request(
         "GET",
         url,
-        headers={"Authorization": WB_TOKEN_CONTENT},
+        headers={"Authorization": WB_TOKEN_STAT},
         timeout=60,
     )
     if response.status_code != 200:

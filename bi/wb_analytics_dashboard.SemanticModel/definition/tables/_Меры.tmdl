@@ -579,8 +579,9 @@ table _Меры
 			        VAR OrdersQty = [Заказано шт]
 			        VAR StockQty = [Остаток доступный (на дату)]
 			        VAR DaysLeft = [Оборачиваемость (запас в днях)]
-			        VAR AllTimeBuyouts = CALCULATE([Продажи (выкупы) шт], ALL('mart dim_date')) + 0
 			        VAR AllTimeOrders = CALCULATE([Заказано шт], ALL('mart dim_date')) + 0
+			        VAR FirstOrderDate = CALCULATE(MIN('mart v_all_orders_daily'[order_date]), 'mart v_all_orders_daily'[ordered_units] > 0, ALL('mart dim_date'))
+			        VAR DaysSinceFirstOrder = IF(ISBLANK(FirstOrderDate), 0, DATEDIFF(FirstOrderDate, TODAY(), DAY))
 			        VAR OfferId = 'mart dim_items'[offer_id]
 			        VAR ProdName = 'mart dim_items'[product_name]
 			        VAR PhotoUrl = 'mart dim_items'[photo_url]
@@ -590,7 +591,7 @@ table _Меры
 			        VAR ImgPx = IF(Ratio >= 0.72, "86px", IF(Ratio >= 0.34, "52px", "36px"))
 			        VAR NumPx = IF(Ratio >= 0.72, "22px", IF(Ratio >= 0.34, "16px", "13.5px"))
 			
-			        VAR IsNewItem = (StockQty > 0 && AllTimeBuyouts = 0 && AllTimeOrders < 10)
+			        VAR IsNewItem = (StockQty > 0 && AllTimeOrders < 15 && DaysSinceFirstOrder <= 21)
 			        VAR IsDeficit = NOT IsNewItem && ((StockQty < 15) || (NOT ISBLANK(DaysLeft) && DaysLeft > 0 && DaysLeft < 7))
 			        VAR IsOverstock = NOT IsNewItem && NOT IsDeficit && StockQty >= 15 && (ISBLANK(DaysLeft) || DaysLeft > 30 || OrdersQty < 10)
 			
@@ -728,6 +729,9 @@ table _Меры
 			VAR Oz_NotCancelledPct = DIVIDE(Oz_Active, Oz_Orders, 0)
 			VAR Oz_BuyoutFromActivePct = DIVIDE(Oz_Buyouts, Oz_Active, 0)
 			VAR Oz_BuyoutPct = DIVIDE(Oz_Buyouts, Oz_Orders, 0)
+			VAR Oz_InTransit = MAX(0, Oz_Active - Oz_Buyouts)
+			VAR Oz_IsNewInTransit = (Oz_Orders > 0 && Oz_Orders < 15 && Oz_InTransit > 0 && Oz_BuyoutPct >= 0.50)
+			VAR Oz_IsWaitingAll = (Oz_Buyouts = 0 && Oz_InTransit > 0)
 			
 			VAR C1 = "#2C4D75"
 			VAR C2 = IF(CR_Cart < 0.08, "#D96B52", "#4F81BD")
@@ -743,9 +747,9 @@ table _Меры
 			VAR Oz_C2 = IF(Oz_NotCancelledPct < 0.90, "#D96B52", "#4F81BD")
 			VAR Oz_B2_Bg = IF(Oz_NotCancelledPct < 0.90, "#FEF2F2", "#EFF6FF")
 			VAR Oz_B2_Color = IF(Oz_NotCancelledPct < 0.90, "#B91C1C", "#2C4D75")
-			VAR Oz_C3 = IF(Oz_BuyoutPct < 0.70, "#D96B52", "#6D96C9")
-			VAR Oz_B3_Bg = IF(Oz_BuyoutPct < 0.70, "#FEF2F2", "#EFF6FF")
-			VAR Oz_B3_Color = IF(Oz_BuyoutPct < 0.70, "#B91C1C", "#2C4D75")
+			VAR Oz_C3 = IF(Oz_IsWaitingAll || Oz_IsNewInTransit, "#6D96C9", IF(Oz_BuyoutPct < 0.70, "#D96B52", "#6D96C9"))
+			VAR Oz_B3_Bg = IF(Oz_IsWaitingAll || Oz_IsNewInTransit, "#EFF6FF", IF(Oz_BuyoutPct < 0.70, "#FEF2F2", "#EFF6FF"))
+			VAR Oz_B3_Color = IF(Oz_IsWaitingAll || Oz_IsNewInTransit, "#2C4D75", IF(Oz_BuyoutPct < 0.70, "#B91C1C", "#2C4D75"))
 			
 			VAR OzonHtml =
 			    "<div style='font-family:Segoe UI,sans-serif;padding:8px 8px;display:flex;flex-direction:column;gap:7px;'>" &
@@ -853,13 +857,14 @@ table _Меры
 			VAR Oz_Orders = IF(SelectedMp <> "WB", CALCULATE([Заказано шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
 			VAR Oz_Cancels = IF(SelectedMp <> "WB", CALCULATE([Отменено шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
 			VAR Oz_Buyouts = IF(SelectedMp <> "WB", CALCULATE([Продажи (выкупы) шт], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
-			VAR Oz_InWay = IF(SelectedMp <> "WB", CALCULATE([В пути к клиенту (на дату)], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
+			VAR Oz_InWay = MAX(0, Oz_Orders - Oz_Cancels - Oz_Buyouts)
 			VAR Oz_BuyoutPct = DIVIDE(Oz_Buyouts, Oz_Orders, 0)
 			VAR Oz_CancelPct = DIVIDE(Oz_Cancels, Oz_Orders, 0)
 			VAR Oz_StockDays = IF(SelectedMp <> "WB", CALCULATE([Оборачиваемость (запас в днях)], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
 			
 			VAR Oz_IsWaitingInTransit = (Oz_Buyouts = 0 && Oz_InWay > 0)
-			VAR Oz_Risk_Buyout = (Oz_Orders > 0 && Oz_BuyoutPct < 0.70 && NOT Oz_IsWaitingInTransit)
+			VAR Oz_IsNewPartialBuyout = (Oz_Orders > 0 && Oz_Orders < 15 && Oz_InWay > 0 && Oz_BuyoutPct >= 0.50)
+			VAR Oz_Risk_Buyout = (Oz_Orders > 0 && Oz_BuyoutPct < 0.70 && NOT Oz_IsWaitingInTransit && NOT Oz_IsNewPartialBuyout)
 			VAR Oz_Risk_Cancel = (Oz_Orders > 0 && Oz_CancelPct > 0.10)
 			VAR Oz_Risk_Stock = (Oz_Orders > 0 && Oz_StockDays < 14)
 			VAR Oz_HasAnyRisk = (Oz_Risk_Buyout || Oz_Risk_Cancel || Oz_Risk_Stock)
@@ -914,9 +919,9 @@ table _Меры
 			VAR OzonControlBar =
 			    IF(
 			        IsAll && Oz_Orders > 0,
-			        "<div style='margin-top:2px;padding:7px 12px;border-radius:8px;background:" & IF(Oz_IsWaitingInTransit, "#F0F9FF", IF(Oz_Risk_Buyout, "#FEF2F2", "#F8FAFC")) & ";border:1px solid " & IF(Oz_IsWaitingInTransit, "#BFDBFE", IF(Oz_Risk_Buyout, "#FECACA", "#E2E8F0")) & ";display:flex;justify-content:space-between;align-items:center;font-size:21px;'>" &
-			            "<span style='font-weight:700;color:" & IF(Oz_IsWaitingInTransit, "#2C4D75", IF(Oz_Risk_Buyout, "#B91C1C", "#2C4D75")) & ";'>Контроль Ozon:</span>" &
-			            "<span style='color:#334155;'>Выкуп <b>" & FORMAT(Oz_BuyoutPct, "0.0%") & "</b> (" & IF(Oz_IsWaitingInTransit, "<span style='color:#4F81BD;font-weight:700;'>Заказы в доставке</span>", IF(Oz_Risk_Buyout, "<span style='color:#D96B52;font-weight:700;'>Ниже нормы 70%</span>", "Норма ≥ 70%")) & ")</span>" &
+			        "<div style='margin-top:2px;padding:7px 12px;border-radius:8px;background:" & IF(Oz_IsWaitingInTransit || Oz_IsNewPartialBuyout, "#F0F9FF", IF(Oz_Risk_Buyout, "#FEF2F2", "#F8FAFC")) & ";border:1px solid " & IF(Oz_IsWaitingInTransit || Oz_IsNewPartialBuyout, "#BFDBFE", IF(Oz_Risk_Buyout, "#FECACA", "#E2E8F0")) & ";display:flex;justify-content:space-between;align-items:center;font-size:21px;'>" &
+			            "<span style='font-weight:700;color:" & IF(Oz_IsWaitingInTransit || Oz_IsNewPartialBuyout, "#2C4D75", IF(Oz_Risk_Buyout, "#B91C1C", "#2C4D75")) & ";'>Контроль Ozon:</span>" &
+			            "<span style='color:#334155;'>Выкуп <b>" & FORMAT(Oz_BuyoutPct, "0.0%") & "</b> (" & IF(Oz_IsNewPartialBuyout, "<span style='color:#2C4D75;font-weight:700;'>часть в пути</span>", IF(Oz_IsWaitingInTransit, "<span style='color:#4F81BD;font-weight:700;'>Заказы в доставке</span>", IF(Oz_Risk_Buyout, "<span style='color:#D96B52;font-weight:700;'>Ниже нормы 70%</span>", "Норма ≥ 70%"))) & ")</span>" &
 			        "</div>",
 			        ""
 			    )
@@ -964,6 +969,7 @@ table _Меры
 			VAR Oz_MainTitle =
 			    SWITCH(
 			        TRUE(),
+			        Oz_IsNewPartialBuyout, "Ozon: Первые выкупы пошли (" & FORMAT(Oz_BuyoutPct, "0.0%") & ", часть заказов ещё в пути)",
 			        Oz_IsWaitingInTransit, "Ozon: Заказы в доставке (ожидается выкуп)",
 			        Oz_Risk_Buyout, "Ozon: Просадка процента выкупа (" & FORMAT(Oz_BuyoutPct, "0.0%") & " < 70%)",
 			        Oz_Risk_Cancel, "Ozon: Повышенная доля отмен (" & FORMAT(Oz_CancelPct, "0.0%") & " > 10%)",
@@ -974,6 +980,7 @@ table _Меры
 			VAR Oz_MainDesc =
 			    SWITCH(
 			        TRUE(),
+			        Oz_IsNewPartialBuyout, "Первые выкупы уже пошли. Часть заказов ещё в доставке, поэтому процент выкупа пока промежуточный.",
 			        Oz_IsWaitingInTransit, "Заказы ещё в пути к клиентам. Выкуп пока не зафиксирован, поэтому ждать завершения доставки и обновления статусов.",
 			        Oz_Risk_Buyout, "Доля выкупленных заказов ниже целевого порога 70%. Проверьте причины невыкупа и соответствие карточки реальному товару.",
 			        Oz_Risk_Cancel, "Более 10% заказов отменяются до вручения. Проверьте сроки доставки, наличие размеров/чертежей в фото и корректность остатков.",
@@ -1038,8 +1045,10 @@ table _Меры
 			VAR Oz_CancelPct = DIVIDE(Oz_Cancels, Oz_Orders, 0)
 			VAR Oz_StockDays = IF(SelectedMp <> "WB", CALCULATE([Оборачиваемость (запас в днях)], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
 			VAR Oz_DrrTotal = IF(SelectedMp <> "WB", CALCULATE([ДРР общий (TACoS) %], 'mart dim_marketplace'[marketplace] = "Ozon"), 0)
+			VAR Oz_InWay = MAX(0, Oz_Orders - Oz_Cancels - Oz_Buyouts)
+			VAR Oz_BuyoutRiskFlag = (Oz_Orders >= 15 || Oz_InWay = 0) && (Oz_BuyoutPct < 0.70)
 			
-			VAR Oz_Risk1 = (Oz_Orders > 0 && (Oz_BuyoutPct < 0.70 || Oz_CancelPct > 0.10))
+			VAR Oz_Risk1 = (Oz_Orders > 0 && (Oz_BuyoutRiskFlag || Oz_CancelPct > 0.10))
 			VAR Oz_Risk2 = (Oz_Orders > 0 && Oz_StockDays < 14)
 			VAR Oz_Risk3 = (Oz_DrrTotal > 0.15)
 			
@@ -1560,6 +1569,7 @@ table _Меры
 			        "<div style='font-size:17px;color:#334155;line-height:1.35;'>" & Action1 & "</div>" &
 			        "<div style='font-size:17px;color:#334155;line-height:1.35;'>" & Action2 & "</div>" &
 			    "</div>" &
+			    IF(SelectedMp = "Все" && OzTot > 0, "<div style='margin-top:2px;padding:6px 10px;border-radius:8px;background:#F0F9FF;border:1px solid #BAE6FD;display:flex;justify-content:space-between;font-size:15px;'><span><b>Контроль Ozon:</b> контент-рейтинг <b>" & FORMAT(OzAvgRating, "0.0") & "/100</b></span><span>Готовы к рекламе: <b>" & FORMAT(OzReady, "#,0") & " из " & FORMAT(OzTot, "#,0") & "</b></span></div>", "") &
 			"</div>"
 			
 			```
@@ -2366,9 +2376,10 @@ table _Меры
 			        VAR RevVal = [Выручка (чистая)] + 0
 			        VAR DaysLeft = [Оборачиваемость (запас в днях)]
 			
-			        VAR AllTimeBuyouts = CALCULATE([Продажи (выкупы) шт], ALL('mart dim_date')) + 0
 			        VAR AllTimeOrders = CALCULATE([Заказано шт], ALL('mart dim_date')) + 0
-			        VAR IsNewItem = (StockFbo > 0 && AllTimeBuyouts = 0 && AllTimeOrders < 10)
+			        VAR FirstOrderDate = CALCULATE(MIN('mart v_all_orders_daily'[order_date]), 'mart v_all_orders_daily'[ordered_units] > 0, ALL('mart dim_date'))
+			        VAR DaysSinceFirstOrder = IF(ISBLANK(FirstOrderDate), 0, DATEDIFF(FirstOrderDate, TODAY(), DAY))
+			        VAR IsNewItem = (StockFbo > 0 && AllTimeOrders < 15 && DaysSinceFirstOrder <= 21)
 			        VAR IsDeficit = NOT IsNewItem && ((StockFbo < 15) || (NOT ISBLANK(DaysLeft) && DaysLeft > 0 && DaysLeft < 7))
 			        VAR IsOverstock = NOT IsNewItem && NOT IsDeficit && StockFbo >= 15 && (ISBLANK(DaysLeft) || DaysLeft > 30 || OrdQty < 10)
 			        VAR PillBg = IF(IsNewItem, "#DBEAFE", IF(IsDeficit, "#F9C6C2", IF(IsOverstock, "#FDE68A", "#C6E7D1")))
@@ -2425,12 +2436,13 @@ table _Меры
 			VAR DrrTotal = [ДРР общий (TACoS) %]
 			VAR MarginPct = [Маржинальность %]
 			
-			VAR AllTimeBuyouts = CALCULATE([Продажи (выкупы) шт], ALL('mart dim_date')) + 0
 			VAR AllTimeOrders = CALCULATE([Заказано шт], ALL('mart dim_date')) + 0
+			VAR FirstOrderDate = CALCULATE(MIN('mart v_all_orders_daily'[order_date]), 'mart v_all_orders_daily'[ordered_units] > 0, ALL('mart dim_date'))
+			VAR DaysSinceFirstOrder = IF(ISBLANK(FirstOrderDate), 0, DATEDIFF(FirstOrderDate, TODAY(), DAY))
 			
 			VAR IsNewInTransit = (StockQty = 0 && OrdQty = 0 && InWayQty > 0)
 			VAR IsNewPending = (StockQty = 0 && OrdQty = 0 && InWayQty = 0)
-			VAR IsNewStart = (StockQty > 0 && AllTimeBuyouts = 0 && AllTimeOrders < 10)
+			VAR IsNewStart = (StockQty > 0 && AllTimeOrders < 15 && DaysSinceFirstOrder <= 21)
 			VAR IsDeficit = NOT IsNewInTransit && NOT IsNewPending && NOT IsNewStart && ((StockQty < 15) || (NOT ISBLANK(DaysLeft) && DaysLeft > 0 && DaysLeft < 7))
 			VAR IsOverstock = NOT IsDeficit && NOT IsNewInTransit && NOT IsNewPending && NOT IsNewStart && StockQty >= 15 && (ISBLANK(DaysLeft) || DaysLeft > 30 || OrdQty < 10)
 			VAR IsLoss = (NetUnit < 0) || (DrrTotal > MarginPct && MarginPct > 0)
